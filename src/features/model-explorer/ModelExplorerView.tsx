@@ -93,34 +93,34 @@ export function ModelExplorerView({
   }, [datasets, category, statusFilter, query, currentSimulation, modelsById, socsById, systemMemory, thresholds]);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4">
-      <div className="glass-panel rounded-2xl p-4">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 py-6 sm:px-8">
+      <div className="surface-card rounded-3xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-base font-bold text-zinc-900 dark:text-white">{t.explorer.title}</h1>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{t.explorer.subtitle}</p>
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">{t.explorer.title}</h1>
+            <p className="mt-1 text-base text-zinc-500 dark:text-zinc-400">{t.explorer.subtitle}</p>
           </div>
-          <div className="rounded-lg border border-blue-500/25 bg-blue-500/10 px-3 py-1.5 font-mono text-[11px] text-blue-600 dark:text-blue-300">
+          <div className="rounded-full bg-blue-500/12 px-4 py-2 font-mono text-xs font-medium text-blue-600 dark:text-blue-300">
             {locale === 'ja' ? '評価中のMac: ' : 'Evaluated on: '}
             {locale === 'ja' ? currentSimulation.config.labelJa : currentSimulation.config.label}
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <div className="relative min-w-[240px] flex-1">
-            <Search className="pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 text-zinc-400" />
+            <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.workloadStudio.searchPlaceholder}
-              className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-xs dark:border-white/15 dark:bg-zinc-900"
+              className="surface-soft w-full rounded-full py-2.5 pr-4 pl-10 text-sm text-zinc-900 focus:ring-2 focus:ring-blue-500 focus:outline-none dark:text-white"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'verified' | 'unverified')}
-            className="rounded-lg border border-zinc-300 bg-white px-2.5 py-2 text-xs dark:border-white/15 dark:bg-zinc-900"
+            className="surface-soft rounded-full px-4 py-2.5 text-sm text-zinc-900 dark:text-white"
           >
             <option value="all">{t.explorer.allStatuses}</option>
             <option value="verified">Apple Silicon Verified</option>
@@ -128,17 +128,17 @@ export function ModelExplorerView({
           </select>
         </div>
 
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCategory(c)}
               className={cn(
-                'rounded-lg px-2.5 py-1 text-xs font-medium transition',
+                'rounded-full px-4 py-1.5 text-sm font-medium transition',
                 category === c
                   ? 'bg-blue-600 text-white'
-                  : 'bg-zinc-200/70 text-zinc-700 hover:bg-zinc-300 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10',
+                  : 'surface-soft text-zinc-700 hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-white/12',
               )}
             >
               {c === 'all' ? t.explorer.allCategories : t.categories[c]}
@@ -148,55 +148,55 @@ export function ModelExplorerView({
       </div>
 
       {/* Model Grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {rows.map(({ model, mem, sim }) => {
           const inWorkload = selectedModelIds.has(model.id);
           const perf = sim.models[0]?.performance;
           return (
             <article
               key={model.id}
-              className="glass-panel flex flex-col justify-between rounded-xl p-4 transition hover:border-blue-500/40"
+              className="surface-card flex flex-col justify-between rounded-2xl p-6 transition hover:ring-1 hover:ring-blue-500/40"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-bold text-zinc-900 dark:text-white">{model.name}</h2>
-                    <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <h2 className="text-base font-bold text-zinc-900 dark:text-white">{model.name}</h2>
+                    <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                       {model.developer} · {model.releaseDate} · {model.license}
                     </div>
                   </div>
                   <StatusBadge status={sim.overallStatus} locale={locale} compact />
                 </div>
 
-                <div className="mt-2 flex flex-wrap gap-1">
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {model.categories.map((cat) => (
                     <CategoryBadge key={cat} category={cat} locale={locale} />
                   ))}
                   {model.isMoE && (
-                    <span className="rounded bg-violet-500/15 px-1.5 py-0.5 font-mono text-[10px] text-violet-600 dark:text-violet-300">
-                      MoE ({model.activeParamsB}B active / {model.totalParamsB}B total)
+                    <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 font-mono text-xs text-violet-700 dark:text-violet-300">
+                      MoE ({model.activeParamsB}B / {model.totalParamsB}B)
                     </span>
                   )}
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                   {locale === 'ja' ? model.descriptionJa : model.description}
                 </p>
 
-                <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-zinc-100/80 p-2.5 font-mono text-[11px] dark:bg-white/[0.03]">
+                <div className="surface-soft mt-4 grid grid-cols-3 gap-2 rounded-xl p-3 font-mono text-xs">
                   <div>
-                    <div className="text-[9px] text-zinc-500">{t.explorer.params}</div>
-                    <div className="font-semibold">
+                    <div className="text-zinc-500">{t.explorer.params}</div>
+                    <div className="mt-0.5 font-semibold text-zinc-900 dark:text-white">
                       {model.totalParamsB >= 1 ? `${model.totalParamsB}B` : `${Math.round(model.totalParamsB * 1000)}M`}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-zinc-500">Default RAM</div>
-                    <div className="font-semibold text-blue-500">{formatGiB(mem.totalModelGiB)}</div>
+                    <div className="text-zinc-500">Default RAM</div>
+                    <div className="mt-0.5 font-semibold text-blue-600 dark:text-blue-400">{formatGiB(mem.totalModelGiB)}</div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-zinc-500">Est. Speed</div>
-                    <div className="font-semibold text-cyan-500">
+                    <div className="text-zinc-500">Est. Speed</div>
+                    <div className="mt-0.5 font-semibold text-cyan-600 dark:text-cyan-400">
                       {perf?.primaryMetricValue
                         ? formatRange(perf.primaryMetricValue, perf.primaryMetricUnit)
                         : 'Unknown'}
@@ -204,19 +204,19 @@ export function ModelExplorerView({
                   </div>
                 </div>
 
-                <p className="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <p className="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                   {locale === 'ja' ? model.appleSiliconNotesJa : model.appleSiliconNotes}
                 </p>
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-3 dark:border-white/10">
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-3.5 dark:border-white/10">
                 <a
                   href={model.provenance.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-blue-500"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-blue-500"
                 >
-                  <ExternalLink className="h-3 w-3" />
+                  <ExternalLink className="h-3.5 w-3.5" />
                   {t.explorer.source}
                 </a>
                 <button
@@ -226,9 +226,9 @@ export function ModelExplorerView({
                     setAppMode('build');
                   }}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
+                    'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition',
                     inWorkload
-                      ? 'border border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                       : 'bg-blue-600 text-white hover:bg-blue-500',
                   )}
                 >

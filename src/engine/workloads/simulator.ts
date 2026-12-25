@@ -92,6 +92,11 @@ export function simulateWorkload(input: SimulateWorkloadInput): WorkloadSimulati
   } = input;
 
   const activeItems = items.filter((item) => item.enabled && modelsById.has(item.modelId));
+  // Official Apple M6 spec: 16GB configurations operate at 153 GB/s; 24GB/32GB at 170 GB/s
+  const effectiveSoc: SocSpec =
+    soc.generation === 'M6' && config.memoryGiB <= 16
+      ? { ...soc, memoryBandwidthGBs: 153 }
+      : soc;
   const { limitGiB: gpuLimitGiB, defaultLimitGiB, defaultRatio } = calculateMetalWorkingSetLimitGiB(
     config.memoryGiB,
     systemMemory,
@@ -282,7 +287,7 @@ export function simulateWorkload(input: SimulateWorkloadInput): WorkloadSimulati
       params: item.params,
       memory: mem,
       macFamily,
-      soc,
+      soc: effectiveSoc,
       storageGB: config.storageGB,
       benchmarks,
       socsById,
@@ -475,7 +480,7 @@ export function simulateWorkload(input: SimulateWorkloadInput): WorkloadSimulati
   return {
     config,
     macFamily,
-    soc,
+    soc: effectiveSoc,
     mode,
     overallStatus,
     overallConfidence,

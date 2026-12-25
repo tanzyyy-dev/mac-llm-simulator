@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Html, Line, OrbitControls } from '@react-three/drei';
+import { Line, OrbitControls } from '@react-three/drei';
 import type { Currency, LandscapePoint, Locale } from '@/types';
 import { formatPrice } from '@/utils/formatters';
 import { isRunnableStatus } from '@/engine';
+import { SceneLabel } from './SceneLabel';
 
 interface Props {
   landscape: LandscapePoint[];
@@ -93,21 +94,21 @@ export function PerformanceLandscape({
         <Line points={[[-span, -span * 0.85, -span], [-span, -span * 0.85, span]]} color={axisColor} lineWidth={1.2} />
 
         {/* Axis Labels */}
-        <Html position={[span + 0.15, -span * 0.85, -span]} center>
-          <div className="pointer-events-none whitespace-nowrap font-mono text-[10px] text-zinc-400">
+        <SceneLabel position={[span + 0.15, -span * 0.85, -span]} center>
+          <div className="pointer-events-none whitespace-nowrap font-mono text-xs text-zinc-400">
             {locale === 'ja' ? '価格 (X) →' : 'Price (X) →'}
           </div>
-        </Html>
-        <Html position={[-span, span * 0.95, -span]} center>
-          <div className="pointer-events-none whitespace-nowrap font-mono text-[10px] text-cyan-400">
+        </SceneLabel>
+        <SceneLabel position={[-span, span * 0.95, -span]} center>
+          <div className="pointer-events-none whitespace-nowrap font-mono text-xs text-cyan-400">
             {locale === 'ja' ? '↑ 推定性能 (Y)' : '↑ Perf (Y)'}
           </div>
-        </Html>
-        <Html position={[-span, -span * 0.85, span + 0.18]} center>
-          <div className="pointer-events-none whitespace-nowrap font-mono text-[10px] text-violet-400">
+        </SceneLabel>
+        <SceneLabel position={[-span, -span * 0.85, span + 0.18]} center>
+          <div className="pointer-events-none whitespace-nowrap font-mono text-xs text-violet-400">
             {locale === 'ja' ? 'メモリ余力 (Z) ↗' : 'Headroom (Z) ↗'}
           </div>
-        </Html>
+        </SceneLabel>
 
         {/* Pareto Frontier Connecting Line */}
         {paretoCurve.length >= 2 && (
@@ -162,8 +163,8 @@ export function PerformanceLandscape({
               </mesh>
 
               {(isSelected || isHovered) && (
-                <Html position={[0, 0.28, 0]} center>
-                  <div className="pointer-events-none w-52 rounded-lg border border-white/15 bg-zinc-950/94 p-2 font-mono text-[10px] text-zinc-100 shadow-2xl backdrop-blur">
+                <SceneLabel position={[0, 0.28, 0]} center>
+                  <div className="pointer-events-none w-56 rounded-lg border border-white/15 bg-zinc-950/94 p-2.5 font-mono text-xs text-zinc-100 shadow-2xl backdrop-blur">
                     <div className="truncate font-semibold text-white">
                       {locale === 'ja' ? point.config.labelJa : point.config.label}
                     </div>
@@ -174,12 +175,12 @@ export function PerformanceLandscape({
                       </span>
                     </div>
                     {point.isParetoOptimal && (
-                      <div className="mt-1 inline-block rounded bg-cyan-500/20 px-1.5 py-0.5 text-[9px] text-cyan-300">
+                      <div className="mt-1 inline-block rounded bg-cyan-500/20 px-1.5 py-0.5 text-xs text-cyan-300">
                         ★ Pareto Optimal
                       </div>
                     )}
                   </div>
-                </Html>
+                </SceneLabel>
               )}
             </group>
           );

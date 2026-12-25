@@ -1,268 +1,64 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "updatedAt": "2026-12-25",
   "benchmarks": [
     {
-      "id": "bench-qwen3-8b-m4max-mlx",
+      "id": "apple-mlx-m5-qwen3-8b-4bit",
       "modelId": "qwen3-8b",
-      "socId": "m4-max-16-40",
+      "socId": "m5-10-10",
       "backend": "mlx",
       "quantization": "mlx_4bit",
       "contextLength": 4096,
       "metrics": {
-        "prefillTokSec": 1480,
-        "decodeTokSec": 94,
-        "memoryPeakGiB": 5.4
+        "memoryPeakGiB": 5.22
       },
       "provenance": {
-        "sourceUrl": "https://github.com/ml-explore/mlx-lm",
-        "sourceName": "MLX-LM Community Benchmarks (M4 Max 40-core, 546 GB/s)",
+        "sourceUrl": "https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+        "sourceName": "Apple Machine Learning Research — Exploring LLMs with MLX and M5 Neural Accelerators (Table 1)",
         "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-05-15",
-        "license": "MIT / Public community report",
-        "methodology": "4-bit group-64 MLX weights, single batch, 512 prompt / 128 generation",
+        "measuredAt": "2025-11-19",
+        "license": "Apple ML Research public technical report",
+        "methodology": "mlx_lm.generate, 4096 prompt / 128 gen tokens on 24GB M5 MacBook Pro. Table 1 reports 5.61 GB (=5.22 GiB) memory, 3.97x TTFT speedup & 1.24x decode speedup vs M4.",
         "confidence": "measured"
       }
     },
     {
-      "id": "bench-qwen3-30b-a3b-m4max-mlx",
+      "id": "apple-mlx-m5-qwen3-30b-a3b-4bit",
       "modelId": "qwen3-30b-a3b",
-      "socId": "m4-max-16-40",
+      "socId": "m5-10-10",
       "backend": "mlx",
       "quantization": "mlx_4bit",
-      "contextLength": 8192,
-      "metrics": {
-        "prefillTokSec": 1220,
-        "decodeTokSec": 112,
-        "memoryPeakGiB": 17.8
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/ml-explore/mlx-lm",
-        "sourceName": "MLX-LM MoE Benchmarks (Qwen3-30B-A3B on M4 Max 546 GB/s)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-05-18",
-        "license": "MIT / Public community report",
-        "methodology": "4-bit MLX MoE sparse decode (3.3B active parameters)",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-qwen3-32b-m4max-mlx",
-      "modelId": "qwen3-32b",
-      "socId": "m4-max-16-40",
-      "backend": "mlx",
-      "quantization": "mlx_4bit",
-      "contextLength": 8192,
-      "metrics": {
-        "prefillTokSec": 365,
-        "decodeTokSec": 25.5,
-        "memoryPeakGiB": 20.4
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/ml-explore/mlx-lm",
-        "sourceName": "MLX-LM Benchmarks (Qwen3-32B 4-bit on M4 Max 546 GB/s)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-06-01",
-        "license": "MIT / Public community report",
-        "methodology": "4-bit MLX dense decode, 8K context window",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-qwen3-32b-m4pro-llama",
-      "modelId": "qwen3-32b",
-      "socId": "m4-pro-14-20",
-      "backend": "llama_cpp",
-      "quantization": "q4_k_m",
       "contextLength": 4096,
       "metrics": {
-        "prefillTokSec": 170,
-        "decodeTokSec": 11.8,
-        "memoryPeakGiB": 21.2
+        "memoryPeakGiB": 16.12
       },
       "provenance": {
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/discussions/4167",
-        "sourceName": "ggml-org/llama.cpp Discussion #4167 (M4 Pro 273 GB/s)",
+        "sourceUrl": "https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+        "sourceName": "Apple Machine Learning Research — Exploring LLMs with MLX and M5 Neural Accelerators (Table 1)",
         "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-06-10",
-        "license": "MIT / Public community report",
-        "methodology": "llama-bench -p 512 -n 128 -fa 1 Q4_K_M Metal",
+        "measuredAt": "2025-11-19",
+        "license": "Apple ML Research public technical report",
+        "methodology": "mlx_lm.generate, 4096 prompt / 128 gen tokens on 24GB M5 MacBook Pro. Table 1 reports 17.31 GB (=16.12 GiB) memory, 3.52x TTFT speedup (<3s TTFT) & 1.25x decode speedup vs M4.",
         "confidence": "measured"
       }
     },
     {
-      "id": "bench-llama33-70b-m3ultra-mlx",
-      "modelId": "llama-3.3-70b",
-      "socId": "m3-ultra-32-80",
+      "id": "apple-mlx-m5-gpt-oss-20b-4bit",
+      "modelId": "gpt-oss-20b",
+      "socId": "m5-10-10",
       "backend": "mlx",
       "quantization": "mlx_4bit",
-      "contextLength": 8192,
-      "metrics": {
-        "prefillTokSec": 265,
-        "decodeTokSec": 16.4,
-        "memoryPeakGiB": 42.1
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/discussions/4167",
-        "sourceName": "Apple Silicon M3 Ultra 819 GB/s 70B Reference Benchmarks",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-04-02",
-        "license": "Public community benchmark",
-        "methodology": "70B 4-bit full GPU residency on Mac Studio M3 Ultra",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-llama33-70b-m4max-llama",
-      "modelId": "llama-3.3-70b",
-      "socId": "m4-max-16-40",
-      "backend": "llama_cpp",
-      "quantization": "q4_k_m",
       "contextLength": 4096,
       "metrics": {
-        "prefillTokSec": 152,
-        "decodeTokSec": 10.6,
-        "memoryPeakGiB": 43.2
+        "memoryPeakGiB": 11.25
       },
       "provenance": {
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/discussions/4167",
-        "sourceName": "ggml-org/llama.cpp Discussion #4167 (M4 Max 546 GB/s)",
+        "sourceUrl": "https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+        "sourceName": "Apple Machine Learning Research — Exploring LLMs with MLX and M5 Neural Accelerators (Table 1)",
         "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-02-14",
-        "license": "MIT / Public community report",
-        "methodology": "llama-bench Q4_K_M Metal FlashAttention",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-deepseek-r1-m3ultra-mlx",
-      "modelId": "deepseek-r1-671b",
-      "socId": "m3-ultra-32-80",
-      "backend": "mlx",
-      "quantization": "mlx_4bit",
-      "contextLength": 8192,
-      "metrics": {
-        "prefillTokSec": 62,
-        "decodeTokSec": 17.5,
-        "memoryPeakGiB": 388.0
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/ml-explore/mlx-lm",
-        "sourceName": "Mac Studio M3 Ultra 512GB DeepSeek-R1 4-bit MLX Benchmark",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-03-20",
-        "license": "Public community benchmark",
-        "methodology": "4-bit MLX quantized DeepSeek-R1 671B-A37B with wired_limit_mb tuned on 512GB M3 Ultra",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-gemma3-27b-m4max-mlx",
-      "modelId": "gemma-3-27b-it",
-      "socId": "m4-max-16-40",
-      "backend": "mlx",
-      "quantization": "mlx_4bit",
-      "contextLength": 8192,
-      "metrics": {
-        "prefillTokSec": 410,
-        "decodeTokSec": 28.5,
-        "memoryPeakGiB": 17.9
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/Blaizzy/mlx-vlm",
-        "sourceName": "mlx-vlm Reference Benchmarks (Gemma 3 27B 4-bit on M4 Max)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-04-12",
-        "license": "MIT / Public community report",
-        "methodology": "Text+image inference at 4-bit via mlx-vlm",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-flux-schnell-m4max-mlx",
-      "modelId": "flux-1-schnell",
-      "socId": "m4-max-16-40",
-      "backend": "mlx",
-      "quantization": "mlx_4bit",
-      "resolution": "1024x1024",
-      "steps": 4,
-      "metrics": {
-        "generationSeconds": 6.4,
-        "memoryPeakGiB": 13.5
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/filipstrand/mflux",
-        "sourceName": "mflux Benchmarks (FLUX.1-schnell 4-bit on M4 Max 40-core)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-05-01",
-        "license": "MIT",
-        "methodology": "1024x1024, 4 steps, quantized 4-bit weights",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-flux-dev-m4max-mlx",
-      "modelId": "flux-1-dev",
-      "socId": "m4-max-16-40",
-      "backend": "mlx",
-      "quantization": "mlx_8bit",
-      "resolution": "1024x1024",
-      "steps": 24,
-      "metrics": {
-        "generationSeconds": 38.5,
-        "memoryPeakGiB": 19.2
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/filipstrand/mflux",
-        "sourceName": "mflux Benchmarks (FLUX.1-dev 8-bit on M4 Max 40-core)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-05-01",
-        "license": "MIT",
-        "methodology": "1024x1024, 24 steps, 8-bit MLX weights",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-whisper-turbo-m4max-mlx",
-      "modelId": "whisper-large-v3-turbo",
-      "socId": "m4-max-16-40",
-      "backend": "mlx",
-      "quantization": "fp16",
-      "durationSec": 60,
-      "metrics": {
-        "generationSeconds": 1.85,
-        "rtf": 0.031,
-        "memoryPeakGiB": 2.3
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/ml-explore/mlx-examples/tree/main/whisper",
-        "sourceName": "mlx-whisper Reference Benchmarks (M4 Max)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-03-10",
-        "license": "MIT",
-        "methodology": "60s English/Japanese audio transcription, FP16",
-        "confidence": "measured"
-      }
-    },
-    {
-      "id": "bench-kokoro-m4max-mlx",
-      "modelId": "kokoro-82m",
-      "socId": "m4-max-16-40",
-      "backend": "mlx",
-      "quantization": "fp16",
-      "durationSec": 30,
-      "metrics": {
-        "generationSeconds": 0.55,
-        "rtf": 0.018,
-        "memoryPeakGiB": 0.65
-      },
-      "provenance": {
-        "sourceUrl": "https://github.com/Blaizzy/mlx-audio",
-        "sourceName": "mlx-audio Benchmarks (Kokoro-82M on Apple Silicon)",
-        "retrievedAt": "2026-12-25",
-        "measuredAt": "2025-04-20",
-        "license": "MIT",
-        "methodology": "30s synthesized speech output, FP16",
+        "measuredAt": "2025-11-19",
+        "license": "Apple ML Research public technical report",
+        "methodology": "mlx_lm.generate, 4096 prompt / 128 gen tokens on 24GB M5 MacBook Pro (MXFP4/4-bit). Table 1 reports 12.08 GB (=11.25 GiB) memory, 3.33x TTFT speedup & 1.24x decode speedup vs M4.",
         "confidence": "measured"
       }
     }

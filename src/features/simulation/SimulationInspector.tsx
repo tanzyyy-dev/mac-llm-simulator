@@ -68,20 +68,20 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
       className="flex h-full flex-col gap-3 overflow-y-auto pl-0.5"
     >
       {/* Hero Summary Card */}
-      <div className="glass-panel rounded-xl p-3.5">
+      <div className="surface-card rounded-2xl p-5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
               {t.inspector.purchasePrice}
             </div>
             <div
               data-testid="inspector-price"
-              className="mt-0.5 font-mono text-2xl font-bold tracking-tight text-zinc-900 tabular-nums dark:text-white"
+              className="mt-0.5 font-mono text-3xl font-bold tracking-tight text-zinc-900 tabular-nums dark:text-white"
             >
               {formatPrice(config.priceUsd, config.priceJpy, currency, locale)}
             </div>
             {priceDeltaUsd !== null && priceDeltaUsd !== 0 && (
-              <div className="mt-0.5 font-mono text-[11px] text-zinc-500">
+              <div className="mt-0.5 font-mono text-xs text-zinc-500">
                 {t.inspector.priceDelta}:{' '}
                 <span className={priceDeltaUsd > 0 ? 'text-amber-500' : 'text-emerald-500'}>
                   {formatPriceDelta(priceDeltaUsd, priceDeltaJpy, currency)}
@@ -128,9 +128,9 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
             />
           </div>
 
-          <div className="mt-2 grid grid-cols-2 gap-2 font-mono text-[11px]">
+          <div className="mt-2 grid grid-cols-2 gap-2 font-mono text-xs">
             <div className="rounded-lg bg-zinc-100/80 p-2 dark:bg-white/[0.03]">
-              <div className="text-[10px] text-zinc-500">
+              <div className="text-xs text-zinc-500">
                 {memory.shortfallGiB > 0 ? t.inspector.shortfall : t.inspector.memoryHeadroom}
               </div>
               <div
@@ -149,7 +149,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
               </div>
             </div>
             <div className="rounded-lg bg-zinc-100/80 p-2 dark:bg-white/[0.03]">
-              <div className="text-[10px] text-zinc-500">{t.inspector.gpuLimit}</div>
+              <div className="text-xs text-zinc-500">{t.inspector.gpuLimit}</div>
               <div className="mt-0.5 text-sm font-bold text-sky-600 tabular-nums dark:text-sky-400">
                 {formatGiB(memory.gpuWorkingSetLimitGiB)}
               </div>
@@ -158,27 +158,33 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
         </div>
 
         {/* Key Hardware Telemetry Strip */}
-        <div className="mt-2.5 grid grid-cols-3 gap-1.5 border-t border-zinc-200/70 pt-2.5 font-mono text-[10px] text-zinc-500 dark:border-white/10 dark:text-zinc-400">
-          <div className="flex items-center gap-1">
-            <Zap className="h-3 w-3 text-cyan-500" />
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-2.5 font-mono text-xs text-zinc-500 dark:border-white/10 dark:text-zinc-400">
+          <div className="flex items-center gap-1 whitespace-nowrap">
+            <Zap className="h-3.5 w-3.5 text-cyan-500" />
             <span>{soc.memoryBandwidthGBs} GB/s</span>
           </div>
-          <div className="flex items-center gap-1">
-            <Fan className="h-3 w-3 shrink-0 text-blue-500" />
-            <span className="truncate">
-              {macFamily.cooling === 'fanless'
-                ? 'Fanless'
-                : macFamily.cooling === 'single-fan'
-                  ? '1-Fan'
-                  : macFamily.cooling === 'dual-fan'
-                    ? 'Dual Fan'
-                    : macFamily.cooling === 'workstation-active'
-                      ? 'Studio Active'
+          <div className="flex items-center gap-1 whitespace-nowrap">
+            <Fan className="h-3.5 w-3.5 shrink-0 text-blue-500" />
+            <span>
+              {locale === 'ja'
+                ? macFamily.cooling === 'fanless'
+                  ? 'ファンレス'
+                  : macFamily.cooling === 'single-fan'
+                    ? '1ファン'
+                    : macFamily.cooling === 'dual-fan'
+                      ? '2ファン'
+                      : 'アクティブ冷却'
+                : macFamily.cooling === 'fanless'
+                  ? 'Fanless'
+                  : macFamily.cooling === 'single-fan'
+                    ? '1-Fan'
+                    : macFamily.cooling === 'dual-fan'
+                      ? 'Dual Fan'
                       : 'Active'}
             </span>
           </div>
-          <div className="flex items-center gap-1">
-            <HardDrive className="h-3 w-3 text-violet-500" />
+          <div className="flex items-center gap-1 whitespace-nowrap">
+            <HardDrive className="h-3.5 w-3.5 text-violet-500" />
             <span>{memory.storageRequiredGB.toFixed(0)} GB</span>
           </div>
         </div>
@@ -232,7 +238,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
             <span>{t.inspector.caveats}</span>
           </div>
-          <ul className="space-y-1 text-[11px] leading-relaxed">
+          <ul className="space-y-1 text-xs leading-relaxed">
             {(locale === 'ja' ? simulation.warningsJa : simulation.warnings).map((w, idx) => (
               <li key={idx}>• {w}</li>
             ))}
@@ -241,18 +247,18 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
       )}
 
       {/* Per-Model Predictions */}
-      <div className="glass-panel rounded-xl p-3">
-        <div className="mb-1 flex items-center justify-between">
-          <h2 className="text-xs font-semibold text-zinc-800 dark:text-zinc-100">
+      <div className="surface-card rounded-2xl p-4">
+        <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             {t.inspector.modelPredictions}
           </h2>
           {simulation.totalWorkloadSec && (
-            <span className="font-mono text-[10px] text-cyan-500">
-              Total: {formatRange(simulation.totalWorkloadSec, 's')}
+            <span className="whitespace-nowrap font-mono text-xs font-semibold text-cyan-600 dark:text-cyan-400">
+              {locale === 'ja' ? '合計' : 'Total'}: {formatRange(simulation.totalWorkloadSec, 's')}
             </span>
           )}
         </div>
-        <p className="mb-2.5 text-[10px] text-zinc-500 dark:text-zinc-400">
+        <p className="mb-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
           {t.inspector.predictedRangeLabel}
         </p>
 
@@ -283,7 +289,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
                     </div>
                   </div>
                   <div className="text-right font-mono">
-                    <div className="text-[10px] text-zinc-500">
+                    <div className="text-xs text-zinc-500">
                       {locale === 'ja' ? perf.primaryMetricLabelJa : perf.primaryMetricLabel}
                     </div>
                     <div className="text-sm font-bold text-zinc-900 tabular-nums dark:text-white">
@@ -296,91 +302,91 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
                   </div>
                 </div>
 
-                {/* Category-Specific Secondary Telemetry Grid */}
-                <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-zinc-200/70 pt-2 font-mono text-[10px] dark:border-white/10">
-                  <div>
-                    <span className="text-zinc-500">VRAM/RAM: </span>
-                    <span className="font-semibold">{formatGiB(m.memory.totalModelGiB)}</span>
+                {/* Category-Specific Secondary Telemetry Rows (Clean 1-Col Key-Value Alignment) */}
+                <div className="mt-2.5 flex flex-col gap-1 border-t border-zinc-200/70 pt-2 font-mono text-xs dark:border-white/10">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-zinc-500">VRAM / RAM</span>
+                    <span className="font-semibold whitespace-nowrap">{formatGiB(m.memory.totalModelGiB)}</span>
                   </div>
 
                   {perf.prefillTokSec && (
-                    <div>
-                      <span className="text-zinc-500">Prefill: </span>
-                      <span>{formatRange(perf.prefillTokSec, 'tok/s', 0)}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Prefill</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.prefillTokSec, 'tok/s', 0)}</span>
                     </div>
                   )}
                   {perf.ttftSec && (
-                    <div>
-                      <span className="text-zinc-500">TTFT: </span>
-                      <span>{formatRange(perf.ttftSec, 's')}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">TTFT</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.ttftSec, 's')}</span>
                     </div>
                   )}
                   {perf.modelLoadSec && (
-                    <div>
-                      <span className="text-zinc-500">Load: </span>
-                      <span>{formatRange(perf.modelLoadSec, 's')}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Load</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.modelLoadSec, 's')}</span>
                     </div>
                   )}
                   {perf.maxPracticalContext !== undefined && (
-                    <div>
-                      <span className="text-zinc-500">Max Ctx: </span>
-                      <span>{perf.maxPracticalContext.toLocaleString()}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Max Ctx</span>
+                      <span className="whitespace-nowrap">{perf.maxPracticalContext.toLocaleString()}</span>
                     </div>
                   )}
                   {perf.imagesPerHour && (
-                    <div>
-                      <span className="text-zinc-500">Rate: </span>
-                      <span>{formatRange(perf.imagesPerHour, 'img/h', 0)}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Rate</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.imagesPerHour, 'img/h', 0)}</span>
                     </div>
                   )}
                   {perf.maxPracticalResolution && (
-                    <div>
-                      <span className="text-zinc-500">Max Res: </span>
-                      <span>{perf.maxPracticalResolution}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Max Res</span>
+                      <span className="whitespace-nowrap">{perf.maxPracticalResolution}</span>
                     </div>
                   )}
                   {perf.videoFrames !== undefined && (
-                    <div>
-                      <span className="text-zinc-500">Frames: </span>
-                      <span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Frames</span>
+                      <span className="whitespace-nowrap">
                         {perf.videoFrames} (max {perf.maxPracticalFrames ?? '—'})
                       </span>
                     </div>
                   )}
                   {perf.maxPracticalVideoRes && (
-                    <div>
-                      <span className="text-zinc-500">Max Res: </span>
-                      <span>{perf.maxPracticalVideoRes}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Max Res</span>
+                      <span className="whitespace-nowrap">{perf.maxPracticalVideoRes}</span>
                     </div>
                   )}
                   {perf.musicGenSec && (
-                    <div>
-                      <span className="text-zinc-500">Gen Time: </span>
-                      <span>{formatRange(perf.musicGenSec, 's')}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Gen Time</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.musicGenSec, 's')}</span>
                     </div>
                   )}
                   {perf.maxPracticalMusicSec !== undefined && (
-                    <div>
-                      <span className="text-zinc-500">Max Len: </span>
-                      <span>{perf.maxPracticalMusicSec}s</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Max Len</span>
+                      <span className="whitespace-nowrap">{perf.maxPracticalMusicSec}s</span>
                     </div>
                   )}
                   {perf.audioProcessSec && (
-                    <div>
-                      <span className="text-zinc-500">Time: </span>
-                      <span>{formatRange(perf.audioProcessSec, 's')}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Time</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.audioProcessSec, 's')}</span>
                     </div>
                   )}
                   {perf.streamingSupport && (
-                    <div>
-                      <span className="text-zinc-500">Stream: </span>
-                      <span className="text-emerald-500">{perf.streamingSupport}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Stream</span>
+                      <span className="whitespace-nowrap text-emerald-500">{perf.streamingSupport}</span>
                     </div>
                   )}
                   {perf.embedTotalSec && (
-                    <div>
-                      <span className="text-zinc-500">Batch: </span>
-                      <span>{formatRange(perf.embedTotalSec, 's')}</span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-zinc-500">Batch</span>
+                      <span className="whitespace-nowrap">{formatRange(perf.embedTotalSec, 's')}</span>
                     </div>
                   )}
                 </div>
@@ -389,7 +395,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
                 <button
                   type="button"
                   onClick={() => setExpandedModelId(isExpanded ? null : m.instanceId)}
-                  className="mt-1.5 flex w-full items-center justify-between text-[10px] font-medium text-blue-500 hover:underline"
+                  className="mt-1.5 flex w-full items-center justify-between text-xs font-medium text-blue-500 hover:underline"
                 >
                   <span className="flex items-center gap-1">
                     <Info className="h-3 w-3" />
@@ -399,8 +405,8 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
                 </button>
 
                 {isExpanded && (
-                  <div className="mt-2 space-y-1.5 border-t border-zinc-200/70 pt-2 text-[10px] text-zinc-600 dark:border-white/10 dark:text-zinc-300">
-                    <div className="grid grid-cols-2 gap-1 font-mono text-[10px]">
+                  <div className="mt-2 space-y-1.5 border-t border-zinc-200/70 pt-2 text-xs text-zinc-600 dark:border-white/10 dark:text-zinc-300">
+                    <div className="grid grid-cols-2 gap-1 font-mono text-xs">
                       <span>Weights: {formatGiB(m.memory.modelWeightsGiB)}</span>
                       <span>KV Cache: {formatGiB(m.memory.kvCacheGiB)}</span>
                       <span>Activations: {formatGiB(m.memory.activationsGiB)}</span>
@@ -435,7 +441,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
 
       {/* Pipeline Stage Timeline */}
       {mode === 'pipeline' && simulation.pipelineTimeline.length > 0 && (
-        <div className="glass-panel rounded-xl p-3">
+        <div className="surface-card rounded-2xl p-4">
           <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400">
             <Cpu className="h-3.5 w-3.5" />
             <span>{t.inspector.pipelineTitle}</span>
@@ -444,7 +450,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
             {simulation.pipelineTimeline.map((step) => (
               <div
                 key={step.instanceId}
-                className="flex items-center justify-between rounded-lg border border-zinc-200/70 px-2.5 py-1.5 font-mono text-[10px] dark:border-white/10"
+                className="flex items-center justify-between rounded-lg border border-zinc-200/70 px-2.5 py-1.5 font-mono text-xs dark:border-white/10"
               >
                 <div className="min-w-0">
                   <div className="truncate font-semibold text-zinc-800 dark:text-zinc-100">
@@ -458,7 +464,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
                   <div className="font-semibold text-cyan-500">
                     {step.stageDurationSec ? formatDuration(step.stageDurationSec.mid) : '—'}
                   </div>
-                  <div className="text-[9px] text-zinc-400">
+                  <div className="text-xs text-zinc-400">
                     {step.keepLoadedAfterStep ? 'KEEP' : 'UNLOAD'}
                   </div>
                 </div>
@@ -470,11 +476,11 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
 
       {/* Recommendation Rationale */}
       {recommendedBaseline && (
-        <div className="glass-panel rounded-xl p-3">
+        <div className="surface-card rounded-2xl p-4">
           <div className="mb-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-100">
             {t.inspector.rationale} ({t.profiles[recommendedBaseline.profile]})
           </div>
-          <ul className="space-y-1 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <ul className="space-y-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
             {(locale === 'ja' ? recommendedBaseline.rationaleJa : recommendedBaseline.rationale).map(
               (line, idx) => (
                 <li key={idx}>• {line}</li>
@@ -482,7 +488,7 @@ export function SimulationInspector({ simulation, recommendedBaseline }: Props) 
             )}
           </ul>
           {recommendedBaseline.caveats.length > 0 && (
-            <ul className="mt-2 space-y-1 border-t border-zinc-200/70 pt-2 text-[11px] text-amber-600 dark:border-white/10 dark:text-amber-300">
+            <ul className="mt-2 space-y-1 border-t border-zinc-200/70 pt-2 text-xs text-amber-600 dark:border-white/10 dark:text-amber-300">
               {(locale === 'ja' ? recommendedBaseline.caveatsJa : recommendedBaseline.caveats).map(
                 (c, idx) => (
                   <li key={idx}>⚠ {c}</li>

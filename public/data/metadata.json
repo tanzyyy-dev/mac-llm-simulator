@@ -22,11 +22,19 @@
       "retrievedAt": "2026-12-25"
     },
     {
+      "id": "apple-mlx-m5-research",
+      "name": "Apple Machine Learning Research — Exploring LLMs with MLX and M5 Neural Accelerators",
+      "url": "https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+      "license": "Public technical research article",
+      "scope": "Official M5 vs M4 MLX TTFT/decode speedups and measured memory footprints for Qwen3-8B, Qwen3-30B-A3B, gpt-oss-20b, and FLUX-dev",
+      "retrievedAt": "2026-12-25"
+    },
+    {
       "id": "llama-cpp-bench",
       "name": "ggml-org/llama.cpp Apple Silicon Benchmarks (Discussion #4167)",
       "url": "https://github.com/ggml-org/llama.cpp/discussions/4167",
       "license": "MIT (project) / Public community benchmark measurements",
-      "scope": "pp512 and tg128 throughput measurements across M1–M5 Ultra/Max/Pro/Base chips",
+      "scope": "Verbatim Llama 7B pp512 & tg128 throughput measurements across M1–M5 Ultra/Max/Pro/Base used for Roofline prefill & decode calibration",
       "retrievedAt": "2026-12-25"
     },
     {

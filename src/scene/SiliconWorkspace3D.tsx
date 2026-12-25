@@ -1,4 +1,4 @@
-import { Component, Suspense, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import type { Currency, LandscapePoint, Locale, WorkloadSimulationResult, WorkspaceView } from '@/types';
@@ -53,10 +53,26 @@ export default function SiliconWorkspace3D({
   metricScopeModelId,
   onWebGLError,
 }: SceneProps) {
-  const bg = theme === 'dark' ? '#090C12' : '#EDF0F5';
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inViewport, setInViewport] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) setInViewport(entry.isIntersecting);
+      },
+      { rootMargin: '120px', threshold: 0.01 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const bg = theme === 'dark' ? '#0B0F17' : '#F2F4F8';
   const cameraPos: [number, number, number] =
     view === 'mac3d'
-      ? [3.1, 2.0, 3.6]
+      ? [3.65, 2.05, 4.25]
       : view === 'memory3d'
         ? [3.8, 1.5, 4.6]
         : view === 'flow3d'
@@ -64,12 +80,13 @@ export default function SiliconWorkspace3D({
           : [4.3, 2.4, 4.9];
 
   return (
-    <SceneErrorBoundary onError={onWebGLError}>
-      <Canvas
-        shadows="percentage"
-        dpr={[1, 1.75]}
-        frameloop={documentVisible ? 'always' : 'never'}
-        camera={{ position: cameraPos, fov: 38, near: 0.1, far: 50 }}
+    <div ref={containerRef} className="h-full w-full">
+      <SceneErrorBoundary onError={onWebGLError}>
+        <Canvas
+          shadows
+          dpr={[1, 2]}
+          frameloop={documentVisible && inViewport ? 'always' : 'never'}
+        camera={{ position: cameraPos, fov: 34, near: 0.1, far: 50 }}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', (e) => {
@@ -80,20 +97,57 @@ export default function SiliconWorkspace3D({
         className="h-full w-full"
       >
         <color attach="background" args={[bg]} />
-        <ambientLight intensity={theme === 'dark' ? 0.55 : 0.85} />
+        <fog attach="fog" args={[bg, 8.5, 19]} />
+
+        {/* Calibrated 3-Point Apple Hardware Studio Lighting */}
+        <ambientLight intensity={theme === 'dark' ? 0.55 : 1.18} />
         <directionalLight
-          position={[5, 8, 5]}
-          intensity={theme === 'dark' ? 1.4 : 1.7}
+          position={[4.5, 7.5, 5.5]}
+          intensity={theme === 'dark' ? 1.65 : 1.9}
           castShadow
           shadow-mapSize={[1024, 1024]}
+          shadow-bias={-0.0004}
         />
-        <directionalLight position={[-4, 3, -3]} intensity={0.65} color="#93C5FD" />
+        <directionalLight position={[-5, 3.5, -2.5]} intensity={0.95} color="#DBEAFE" />
+        <directionalLight position={[0, 2.5, -6]} intensity={0.7} color="#E0E7FF" />
 
-        {/* 100% Procedural Studio Environment — Zero external HDRI network calls! */}
+        {/* 100% Procedural Multi-Softbox Studio Environment (Zero external CDN HDRI) */}
         <Environment resolution={256} frames={1}>
-          <Lightformer form="rect" intensity={2.2} position={[0, 5, 2]} scale={[8, 4, 1]} rotation={[Math.PI / 2, 0, 0]} />
-          <Lightformer form="rect" intensity={1.1} color="#60A5FA" position={[-5, 2, -2]} scale={[5, 3, 1]} rotation={[0, Math.PI / 2, 0]} />
-          <Lightformer form="rect" intensity={1.0} color="#C4B5FD" position={[5, 2, -2]} scale={[5, 3, 1]} rotation={[0, -Math.PI / 2, 0]} />
+          {/* Broad Overhead Softbox */}
+          <Lightformer
+            form="rect"
+            intensity={2.8}
+            color="#FFFFFF"
+            position={[0, 6, 1.5]}
+            scale={[9, 5, 1]}
+            rotation={[Math.PI / 2, 0, 0]}
+          />
+          {/* Left Metallic Bevel Strip Highlight */}
+          <Lightformer
+            form="rect"
+            intensity={2.0}
+            color="#E0F2FE"
+            position={[-6, 2.5, 1]}
+            scale={[5, 3.5, 1]}
+            rotation={[0, Math.PI / 2, 0]}
+          />
+          {/* Right Neutral Fill Softbox */}
+          <Lightformer
+            form="rect"
+            intensity={1.5}
+            color="#F1F5F9"
+            position={[6, 2, -1]}
+            scale={[5, 3.5, 1]}
+            rotation={[0, -Math.PI / 2, 0]}
+          />
+          {/* Front Rim Kicker */}
+          <Lightformer
+            form="ring"
+            intensity={1.1}
+            color="#93C5FD"
+            position={[0, 1.5, 6]}
+            scale={[4, 4, 1]}
+          />
         </Environment>
 
         <Suspense fallback={null}>
@@ -137,5 +191,6 @@ export default function SiliconWorkspace3D({
         </Suspense>
       </Canvas>
     </SceneErrorBoundary>
+    </div>
   );
 }

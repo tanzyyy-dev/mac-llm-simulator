@@ -58,54 +58,54 @@ export function ExploreMyMacMatrix({
   }, [datasets, simulation.config, simulation.macFamily, simulation.soc, modelsById, socsById, systemMemory, thresholds, onlyRunnable]);
 
   return (
-    <div className="glass-panel rounded-2xl p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="surface-card rounded-3xl p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             {t.exploreMyMac.compatibilityMatrix}
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
             {locale === 'ja' ? simulation.config.labelJa : simulation.config.label} ({simulation.soc.memoryBandwidthGBs} GB/s)
           </p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setOnlyRunnable(false)}
-            className={`rounded-lg px-2.5 py-1 text-xs font-medium ${!onlyRunnable ? 'bg-blue-600 text-white' : 'bg-zinc-200/70 text-zinc-700 dark:bg-white/10 dark:text-zinc-300'}`}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${!onlyRunnable ? 'bg-blue-600 text-white' : 'surface-soft text-zinc-700 dark:text-zinc-300'}`}
           >
             {t.exploreMyMac.showAll} ({datasets.models.length})
           </button>
           <button
             type="button"
             onClick={() => setOnlyRunnable(true)}
-            className={`rounded-lg px-2.5 py-1 text-xs font-medium ${onlyRunnable ? 'bg-emerald-600 text-white' : 'bg-zinc-200/70 text-zinc-700 dark:bg-white/10 dark:text-zinc-300'}`}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${onlyRunnable ? 'bg-emerald-600 text-white' : 'surface-soft text-zinc-700 dark:text-zinc-300'}`}
           >
             {t.exploreMyMac.filterFits}
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {evaluated.map(({ model, res }) => {
           const perf = res.models[0]?.performance;
           return (
             <div
               key={model.id}
-              className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/60 p-2.5 dark:border-white/10 dark:bg-white/[0.02]"
+              className="surface-soft flex items-center justify-between gap-3 rounded-2xl p-4"
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="truncate text-xs font-semibold text-zinc-900 dark:text-white">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="truncate text-sm font-semibold text-zinc-900 dark:text-white">
                     {model.shortName}
                   </span>
                   <CategoryBadge category={model.primaryCategory} locale={locale} />
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <StatusBadge status={res.overallStatus} locale={locale} compact />
                   {perf && <ConfidenceBadge confidence={perf.confidence} locale={locale} />}
                 </div>
-                <div className="mt-1 font-mono text-[10px] text-zinc-500">
+                <div className="mt-2 font-mono text-xs text-zinc-600 dark:text-zinc-300">
                   {formatGiB(res.models[0]!.memory.totalModelGiB)} ·{' '}
                   {perf?.primaryMetricValue
                     ? formatRange(perf.primaryMetricValue, perf.primaryMetricUnit)
@@ -116,9 +116,9 @@ export function ExploreMyMacMatrix({
                 type="button"
                 onClick={() => addModel(model.id)}
                 title={t.exploreMyMac.addToSimulator}
-                className="shrink-0 rounded-lg border border-blue-500/40 bg-blue-500/10 p-1.5 text-blue-600 hover:bg-blue-500 hover:text-white dark:text-blue-300"
+                className="shrink-0 rounded-full bg-blue-600/12 p-2.5 text-blue-600 hover:bg-blue-600 hover:text-white dark:text-blue-300"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4 w-4" />
               </button>
             </div>
           );

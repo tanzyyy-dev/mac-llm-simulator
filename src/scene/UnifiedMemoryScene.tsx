@@ -1,8 +1,9 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { ContactShadows, Html, OrbitControls } from '@react-three/drei';
+import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Locale, WorkloadSimulationResult } from '@/types';
+import { SceneLabel } from './SceneLabel';
 
 interface Props {
   simulation: WorkloadSimulationResult;
@@ -68,15 +69,15 @@ function AnimatedSlab({
         />
       </mesh>
       {showLabel && targetHeight > 0.16 && (
-        <Html position={[width * 0.92, targetY, 0]} center>
-          <div className="pointer-events-none whitespace-nowrap rounded border border-white/15 bg-zinc-950/90 px-2 py-0.5 font-mono text-[10px] text-zinc-100 shadow-lg backdrop-blur">
+        <SceneLabel position={[width * 0.92, targetY, 0]} center>
+          <div className="pointer-events-none whitespace-nowrap rounded border border-white/15 bg-zinc-950/90 px-2 py-0.5 font-mono text-xs text-zinc-100 shadow-lg backdrop-blur">
             <span
               className="mr-1.5 inline-block h-2 w-2 rounded-full"
               style={{ backgroundColor: slab.color }}
             />
             {slab.label}: <span className="font-semibold">{slab.giB.toFixed(1)} GiB</span>
           </div>
-        </Html>
+        </SceneLabel>
       )}
     </group>
   );
@@ -233,11 +234,11 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
         </lineSegments>
 
         {/* Physical Capacity Top Label */}
-        <Html position={[-CHAMBER_W * 0.96, CHAMBER_HEIGHT / 2 + 0.04, 0]} center>
-          <div className="pointer-events-none whitespace-nowrap rounded border border-zinc-500/45 bg-zinc-950/92 px-2 py-0.5 font-mono text-[10px] text-zinc-200">
+        <SceneLabel position={[-CHAMBER_W * 0.96, CHAMBER_HEIGHT / 2 + 0.04, 0]} center>
+          <div className="pointer-events-none whitespace-nowrap rounded border border-zinc-500/45 bg-zinc-950/92 px-2 py-0.5 font-mono text-xs text-zinc-200">
             {locale === 'ja' ? '物理メモリ上限' : 'Physical RAM'}: {physGiB} GiB
           </div>
-        </Html>
+        </SceneLabel>
 
         {/* Metal GPU Recommended Working Set Limit Plane */}
         <group position={[0, gpuLimitY, 0]}>
@@ -250,9 +251,9 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
               side={THREE.DoubleSide}
             />
           </mesh>
-          <Html position={[-CHAMBER_W * 0.98, 0, 0]} center>
+          <SceneLabel position={[-CHAMBER_W * 0.98, 0, 0]} center>
             <div
-              className={`pointer-events-none whitespace-nowrap rounded border px-2 py-0.5 font-mono text-[10px] shadow ${
+              className={`pointer-events-none whitespace-nowrap rounded border px-2 py-0.5 font-mono text-xs shadow ${
                 memory.gpuHeadroomGiB < 0
                   ? 'border-rose-500/60 bg-rose-950/92 text-rose-200'
                   : 'border-sky-400/50 bg-zinc-950/92 text-sky-300'
@@ -260,7 +261,7 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
             >
               Metal GPU: {memory.gpuWorkingSetLimitGiB.toFixed(1)} GiB
             </div>
-          </Html>
+          </SceneLabel>
         </group>
 
         {/* Animated Memory Slabs */}
@@ -290,11 +291,11 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
                 opacity={0.68}
               />
             </mesh>
-            <Html position={[0, Math.max(0.28, overflowHeight) / 2 + 0.2, 0]} center>
-              <div className="pointer-events-none whitespace-nowrap rounded-md border border-rose-400 bg-rose-950/95 px-2.5 py-0.5 font-mono text-[11px] font-bold text-rose-100 shadow-xl">
+            <SceneLabel position={[0, Math.max(0.28, overflowHeight) / 2 + 0.2, 0]} center>
+              <div className="pointer-events-none whitespace-nowrap rounded-md border border-rose-400 bg-rose-950/95 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-100 shadow-xl">
                 {locale === 'ja' ? 'メモリ不足' : 'SHORTFALL'} +{memory.shortfallGiB.toFixed(1)} GiB
               </div>
-            </Html>
+            </SceneLabel>
           </group>
         )}
       </group>

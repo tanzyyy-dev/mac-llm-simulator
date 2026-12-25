@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "updatedAt": "2026-12-25",
   "macs": [
     {
@@ -19,7 +19,7 @@
       "ssdReadGBsByStorageGB": { "512": 3.4, "1000": 5.0, "2000": 5.5 },
       "btoOptions": [
         {
-          "socId": "m5-10-10",
+          "socId": "m5-10-8",
           "allowedMemoryGiB": [16, 24, 32],
           "allowedStorageGB": [512, 1000, 2000],
           "baseMemoryGiB": 16,
@@ -32,12 +32,28 @@
           "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000 },
           "priceConfidence": "official",
           "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "Base price reflects Apple US/JP store; standard BTO upgrade increments applied."
+          "priceNotes": "Base price verified directly from apple.com/shop/buy-mac/macbook-air ($1,299) and apple.com/jp (¥224,800). Upgrade deltas reflect Apple standard tier increments."
+        },
+        {
+          "socId": "m5-10-10",
+          "allowedMemoryGiB": [16, 24, 32],
+          "allowedStorageGB": [512, 1000, 2000],
+          "baseMemoryGiB": 16,
+          "baseStorageGB": 512,
+          "basePriceUsd": 1399,
+          "basePriceJpy": 242800,
+          "memoryUpgradeUsd": { "16": 0, "24": 200, "32": 400 },
+          "memoryUpgradeJpy": { "16": 0, "24": 34000, "32": 68000 },
+          "storageUpgradeUsd": { "512": 0, "1000": 200, "2000": 600 },
+          "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000 },
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($1,399) and apple.com/jp (¥242,800)."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/macbook-air/specs/",
-        "sourceName": "Apple Official Technical Specifications (MacBook Air M5)",
+        "sourceName": "Apple Official Technical Specifications & Store (MacBook Air M5)",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official",
@@ -73,12 +89,13 @@
           "storageUpgradeUsd": { "512": 0, "1000": 200, "2000": 600 },
           "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($1,499) and apple.com/jp (¥264,800)."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/macbook-air/specs/",
-        "sourceName": "Apple Official Technical Specifications (MacBook Air 15\" M5)",
+        "sourceName": "Apple Official Technical Specifications & Store (MacBook Air 15\" M5)",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official"
@@ -113,23 +130,24 @@
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Verified directly from apple.com ($1,999) and apple.com/jp (¥339,800). Note: 16GB M6 runs at 153 GB/s; 24GB/32GB runs at 170 GB/s."
         },
         {
           "socId": "m5-pro-15-16",
-          "allowedMemoryGiB": [24, 48, 64],
+          "allowedMemoryGiB": [24, 48],
           "allowedStorageGB": [1000, 2000, 4000],
           "baseMemoryGiB": 24,
           "baseStorageGB": 1000,
-          "basePriceUsd": 2299,
-          "basePriceJpy": 389800,
-          "memoryUpgradeUsd": { "24": 0, "48": 400, "64": 600 },
-          "memoryUpgradeJpy": { "24": 0, "48": 68000, "64": 102000 },
+          "basePriceUsd": 2499,
+          "basePriceJpy": 429800,
+          "memoryUpgradeUsd": { "24": 0, "48": 400 },
+          "memoryUpgradeJpy": { "24": 0, "48": 68000 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000 },
-          "priceConfidence": "estimated",
+          "priceConfidence": "official",
           "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "Mid-2026 Apple BTO tier structure aligned to base MBP M5 Pro pricing."
+          "priceNotes": "Verified from apple.com/macbook-pro/specs/ & store ($2,499 / ¥429,800). 16-core GPU M5 Pro supports 24GB or 48GB only (64GB requires 20-core GPU)."
         },
         {
           "socId": "m5-pro-18-20",
@@ -137,14 +155,15 @@
           "allowedStorageGB": [1000, 2000, 4000],
           "baseMemoryGiB": 24,
           "baseStorageGB": 1000,
-          "basePriceUsd": 2499,
-          "basePriceJpy": 424800,
+          "basePriceUsd": 2699,
+          "basePriceJpy": 459800,
           "memoryUpgradeUsd": { "24": 0, "48": 400, "64": 600 },
           "memoryUpgradeJpy": { "24": 0, "48": 68000, "64": 102000 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000 },
-          "priceConfidence": "estimated",
-          "priceRetrievedAt": "2026-12-25"
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($2,699) and apple.com/jp (¥459,800)."
         },
         {
           "socId": "m5-max-18-32",
@@ -152,15 +171,15 @@
           "allowedStorageGB": [1000, 2000, 4000, 8000],
           "baseMemoryGiB": 36,
           "baseStorageGB": 1000,
-          "basePriceUsd": 3499,
-          "basePriceJpy": 599800,
+          "basePriceUsd": 4099,
+          "basePriceJpy": 699800,
           "memoryUpgradeUsd": { "36": 0 },
           "memoryUpgradeJpy": { "36": 0 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000, "8000": 2200 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000, "8000": 374000 },
           "priceConfidence": "official",
           "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "32-core GPU M5 Max is exclusively paired with 36GB unified memory (460 GB/s)."
+          "priceNotes": "Verified from apple.com ($4,099) and apple.com/jp (¥699,800). 32-core GPU M5 Max is exclusively paired with 36GB unified memory (460 GB/s)."
         },
         {
           "socId": "m5-max-18-40",
@@ -168,20 +187,20 @@
           "allowedStorageGB": [1000, 2000, 4000, 8000],
           "baseMemoryGiB": 48,
           "baseStorageGB": 1000,
-          "basePriceUsd": 3999,
-          "basePriceJpy": 684800,
+          "basePriceUsd": 4699,
+          "basePriceJpy": 807800,
           "memoryUpgradeUsd": { "48": 0, "64": 200, "128": 1000 },
           "memoryUpgradeJpy": { "48": 0, "64": 34000, "128": 170000 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000, "8000": 2200 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000, "8000": 374000 },
-          "priceConfidence": "estimated",
+          "priceConfidence": "official",
           "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "40-core GPU M5 Max unlocks 48/64/128GB unified memory at 614 GB/s."
+          "priceNotes": "Base price verified directly from apple.com ($4,699) and apple.com/jp (¥807,800). 40-core GPU unlocks 48/64/128GB at 614 GB/s."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/macbook-pro/specs/",
-        "sourceName": "Apple Official Technical Specifications (MacBook Pro 14\")",
+        "sourceName": "Apple Official Technical Specifications & Store (MacBook Pro 14\")",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official"
@@ -209,14 +228,15 @@
           "allowedStorageGB": [1000, 2000, 4000],
           "baseMemoryGiB": 24,
           "baseStorageGB": 1000,
-          "basePriceUsd": 2799,
-          "basePriceJpy": 474800,
+          "basePriceUsd": 2999,
+          "basePriceJpy": 519800,
           "memoryUpgradeUsd": { "24": 0, "48": 400, "64": 600 },
           "memoryUpgradeJpy": { "24": 0, "48": 68000, "64": 102000 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000 },
-          "priceConfidence": "estimated",
-          "priceRetrievedAt": "2026-12-25"
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($2,999) and apple.com/jp (¥519,800)."
         },
         {
           "socId": "m5-max-18-32",
@@ -224,14 +244,15 @@
           "allowedStorageGB": [1000, 2000, 4000, 8000],
           "baseMemoryGiB": 36,
           "baseStorageGB": 1000,
-          "basePriceUsd": 3799,
-          "basePriceJpy": 649800,
+          "basePriceUsd": 4399,
+          "basePriceJpy": 749800,
           "memoryUpgradeUsd": { "36": 0 },
           "memoryUpgradeJpy": { "36": 0 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000, "8000": 2200 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000, "8000": 374000 },
-          "priceConfidence": "estimated",
-          "priceRetrievedAt": "2026-12-25"
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($4,399) and apple.com/jp (¥749,800)."
         },
         {
           "socId": "m5-max-18-40",
@@ -239,19 +260,20 @@
           "allowedStorageGB": [1000, 2000, 4000, 8000],
           "baseMemoryGiB": 48,
           "baseStorageGB": 1000,
-          "basePriceUsd": 4299,
-          "basePriceJpy": 734800,
+          "basePriceUsd": 4999,
+          "basePriceJpy": 849800,
           "memoryUpgradeUsd": { "48": 0, "64": 200, "128": 1000 },
           "memoryUpgradeJpy": { "48": 0, "64": 34000, "128": 170000 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000, "8000": 2200 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000, "8000": 374000 },
-          "priceConfidence": "estimated",
-          "priceRetrievedAt": "2026-12-25"
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($4,999) and apple.com/jp (¥849,800)."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/macbook-pro/specs/",
-        "sourceName": "Apple Official Technical Specifications (MacBook Pro 16\")",
+        "sourceName": "Apple Official Technical Specifications & Store (MacBook Pro 16\")",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official",
@@ -287,7 +309,8 @@
           "storageUpgradeUsd": { "256": 0, "512": 200, "1000": 400, "2000": 800 },
           "storageUpgradeJpy": { "256": 0, "512": 34000, "1000": 68000, "2000": 136000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($899) and apple.com/jp (¥149,800). Note: 16GB M6 runs at 153 GB/s; 24GB/32GB runs at 170 GB/s."
         },
         {
           "socId": "m5-pro-15-16",
@@ -302,7 +325,8 @@
           "storageUpgradeUsd": { "512": 0, "1000": 200, "2000": 600, "4000": 1200 },
           "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000, "4000": 204000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($1,699) and apple.com/jp (¥299,800)."
         },
         {
           "socId": "m5-pro-18-20",
@@ -311,18 +335,19 @@
           "baseMemoryGiB": 24,
           "baseStorageGB": 512,
           "basePriceUsd": 1899,
-          "basePriceJpy": 334800,
+          "basePriceJpy": 335800,
           "memoryUpgradeUsd": { "24": 0, "48": 400, "64": 600 },
           "memoryUpgradeJpy": { "24": 0, "48": 68000, "64": 102000 },
           "storageUpgradeUsd": { "512": 0, "1000": 200, "2000": 600, "4000": 1200 },
           "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000, "4000": 204000 },
-          "priceConfidence": "estimated",
-          "priceRetrievedAt": "2026-12-25"
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($1,899) and apple.com/jp (¥335,800)."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/mac-mini/specs/",
-        "sourceName": "Apple Official Technical Specifications (Mac mini M6 / M5 Pro)",
+        "sourceName": "Apple Official Technical Specifications & Store (Mac mini M6 / M5 Pro)",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official"
@@ -345,24 +370,41 @@
       "ssdReadGBsByStorageGB": { "256": 2.9, "512": 4.2, "1000": 5.8, "2000": 6.2 },
       "btoOptions": [
         {
+          "socId": "m6-10-10",
+          "allowedMemoryGiB": [16, 24],
+          "allowedStorageGB": [256, 512, 1000],
+          "baseMemoryGiB": 16,
+          "baseStorageGB": 256,
+          "basePriceUsd": 1499,
+          "basePriceJpy": 249800,
+          "memoryUpgradeUsd": { "16": 0, "24": 200 },
+          "memoryUpgradeJpy": { "16": 0, "24": 34000 },
+          "storageUpgradeUsd": { "256": 0, "512": 200, "1000": 400 },
+          "storageUpgradeJpy": { "256": 0, "512": 34000, "1000": 68000 },
+          "priceConfidence": "official",
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Verified from apple.com/imac/specs/ & store ($1,499 / ¥249,800). 10-core M6 supports 16GB/24GB RAM and up to 1TB SSD."
+        },
+        {
           "socId": "m6-12-12",
           "allowedMemoryGiB": [16, 24, 32],
           "allowedStorageGB": [256, 512, 1000, 2000],
           "baseMemoryGiB": 16,
           "baseStorageGB": 256,
-          "basePriceUsd": 1499,
-          "basePriceJpy": 249800,
+          "basePriceUsd": 1699,
+          "basePriceJpy": 289800,
           "memoryUpgradeUsd": { "16": 0, "24": 200, "32": 400 },
           "memoryUpgradeJpy": { "16": 0, "24": 34000, "32": 68000 },
           "storageUpgradeUsd": { "256": 0, "512": 200, "1000": 400, "2000": 800 },
           "storageUpgradeJpy": { "256": 0, "512": 34000, "1000": 68000, "2000": 136000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Verified from apple.com ($1,699) and apple.com/jp (¥289,800)."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/imac/specs/",
-        "sourceName": "Apple Official Technical Specifications (iMac 24\" M6)",
+        "sourceName": "Apple Official Technical Specifications & Store (iMac 24\" M6)",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official"
@@ -397,7 +439,8 @@
           "storageUpgradeUsd": { "512": 0, "1000": 200, "2000": 600, "4000": 1200, "8000": 2400 },
           "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000, "4000": 204000, "8000": 408000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Base price verified directly from apple.com ($2,499) and apple.com/jp (¥419,800)."
         },
         {
           "socId": "m5-max-18-40",
@@ -405,30 +448,31 @@
           "allowedStorageGB": [512, 1000, 2000, 4000, 8000],
           "baseMemoryGiB": 48,
           "baseStorageGB": 512,
-          "basePriceUsd": 2999,
-          "basePriceJpy": 504800,
+          "basePriceUsd": 3099,
+          "basePriceJpy": 527800,
           "memoryUpgradeUsd": { "48": 0, "64": 200, "128": 1000 },
           "memoryUpgradeJpy": { "48": 0, "64": 34000, "128": 170000 },
           "storageUpgradeUsd": { "512": 0, "1000": 200, "2000": 600, "4000": 1200, "8000": 2400 },
           "storageUpgradeJpy": { "512": 0, "1000": 34000, "2000": 102000, "4000": 204000, "8000": 408000 },
-          "priceConfidence": "estimated",
+          "priceConfidence": "official",
           "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "40-core GPU M5 Max required for 48/64/128GB memory tiers and 614 GB/s bus."
+          "priceNotes": "Base price verified directly from apple.com ($3,099) and apple.com/jp (¥527,800). 40-core GPU unlocks 48/64/128GB at 614 GB/s."
         },
         {
           "socId": "m5-ultra-30-64",
-          "allowedMemoryGiB": [96, 256],
+          "allowedMemoryGiB": [96],
           "allowedStorageGB": [1000, 2000, 4000, 8000, 16000],
           "baseMemoryGiB": 96,
           "baseStorageGB": 1000,
           "basePriceUsd": 5499,
           "basePriceJpy": 949800,
-          "memoryUpgradeUsd": { "96": 0, "256": 1600 },
-          "memoryUpgradeJpy": { "96": 0, "256": 272000 },
+          "memoryUpgradeUsd": { "96": 0 },
+          "memoryUpgradeJpy": { "96": 0 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000, "8000": 2200, "16000": 4600 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000, "8000": 374000, "16000": 782000 },
           "priceConfidence": "official",
-          "priceRetrievedAt": "2026-12-25"
+          "priceRetrievedAt": "2026-12-25",
+          "priceNotes": "Verified from apple.com/mac-studio/specs/ & store ($5,499 / ¥949,800). 64-core GPU M5 Ultra pairs strictly with 96GB memory (256GB & 512GB require 80-core GPU)."
         },
         {
           "socId": "m5-ultra-36-80",
@@ -436,20 +480,20 @@
           "allowedStorageGB": [1000, 2000, 4000, 8000, 16000],
           "baseMemoryGiB": 96,
           "baseStorageGB": 1000,
-          "basePriceUsd": 6999,
-          "basePriceJpy": 1209800,
-          "memoryUpgradeUsd": { "96": 0, "256": 1600, "512": 4000 },
-          "memoryUpgradeJpy": { "96": 0, "256": 272000, "512": 680000 },
+          "basePriceUsd": 6799,
+          "basePriceJpy": 1183800,
+          "memoryUpgradeUsd": { "96": 0, "256": 2000, "512": 5000 },
+          "memoryUpgradeJpy": { "96": 0, "256": 340000, "512": 850000 },
           "storageUpgradeUsd": { "1000": 0, "2000": 400, "4000": 1000, "8000": 2200, "16000": 4600 },
           "storageUpgradeJpy": { "1000": 0, "2000": 68000, "4000": 170000, "8000": 374000, "16000": 782000 },
           "priceConfidence": "estimated",
           "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "512GB unified memory requires the 36-core CPU / 80-core GPU M5 Ultra bin."
+          "priceNotes": "Base 96GB SKU verified directly from apple.com ($6,799) and apple.com/jp (¥1,183,800). 256GB/512GB BTO upgrade deltas are estimates; verify final BTO checkout on apple.com."
         }
       ],
       "provenance": {
         "sourceUrl": "https://www.apple.com/mac-studio/specs/",
-        "sourceName": "Apple Official Technical Specifications (Mac Studio M5 Max / M5 Ultra)",
+        "sourceName": "Apple Official Technical Specifications & Store (Mac Studio M5 Max / M5 Ultra)",
         "retrievedAt": "2026-12-25",
         "license": "Public factual hardware specification",
         "confidence": "official"
@@ -500,8 +544,7 @@
           "storageUpgradeUsd": { "512": 0, "1000": 0, "2000": 0, "4000": 0, "8000": 0 },
           "storageUpgradeJpy": { "512": 0, "1000": 0, "2000": 0, "4000": 0, "8000": 0 },
           "priceConfidence": "unknown",
-          "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "Discontinued; originally launched from $2,499+."
+          "priceRetrievedAt": "2026-12-25"
         },
         {
           "socId": "m3-ultra-32-80",
@@ -516,8 +559,7 @@
           "storageUpgradeUsd": { "1000": 0, "2000": 0, "4000": 0, "8000": 0, "16000": 0 },
           "storageUpgradeJpy": { "1000": 0, "2000": 0, "4000": 0, "8000": 0, "16000": 0 },
           "priceConfidence": "unknown",
-          "priceRetrievedAt": "2026-12-25",
-          "priceNotes": "Discontinued; widely deployed 819 GB/s / 512GB local LLM workstation."
+          "priceRetrievedAt": "2026-12-25"
         }
       ],
       "provenance": {

@@ -88,7 +88,7 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
               {locale === 'ja' ? datasets.metadata.disclaimerJa : datasets.metadata.disclaimer}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-500">
+            <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs text-zinc-500">
               <span>Last Updated: {datasets.metadata.lastUpdatedAt}</span>
               <span>·</span>
               <span>{datasets.socs.length} SoCs</span>
@@ -114,13 +114,13 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                       href={src.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] text-blue-500 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs text-blue-500 hover:underline"
                     >
                       Source <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
-                  <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300">{src.scope}</p>
-                  <div className="mt-1 font-mono text-[10px] text-zinc-400">
+                  <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300">{src.scope}</p>
+                  <div className="mt-1 font-mono text-xs text-zinc-400">
                     License: {src.license} · Retrieved: {src.retrievedAt}
                   </div>
                 </div>
@@ -152,10 +152,10 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                 <div className="font-semibold text-zinc-900 dark:text-white">
                   1. {locale === 'ja' ? 'ユニファイドメモリ物理モデル (GiB)' : 'Unified Memory Physics (GiB)'}
                 </div>
-                <p className="mt-1 font-mono text-[11px]">
+                <p className="mt-1 font-mono text-xs">
                   Weights_GiB = (TotalParams × EffectiveBPW / 8) / 1024³ + AuxEncoders
                 </p>
-                <p className="mt-1 text-[11px]">
+                <p className="mt-1 text-xs">
                   {locale === 'ja'
                     ? 'MoEモデルも全パラメータをメモリ常駐として算出します。KVキャッシュは GQA/MHA（2·L·n_kv·d_head·S·B·b）およびDeepSeek MLA低ランク圧縮（L·(d_lora+d_rope)·S·B·b）を区別します。Metal推奨上限は macOS既定（66.7%〜75%）を反映し、SSDスワップをGPUメモリ代替としません。'
                     : 'MoE models allocate 100% of total parameters in unified memory. KV cache separates standard GQA/MHA from DeepSeek MLA compressed latents. Metal GPU working set limits follow macOS defaults (66.7%–75%); SSD swap is never treated as viable GPU RAM.'}
@@ -166,7 +166,7 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                 <div className="font-semibold text-zinc-900 dark:text-white">
                   2. {locale === 'ja' ? '性能推定の優先順位と信頼性区分' : 'Performance Estimation Hierarchy'}
                 </div>
-                <p className="mt-1 text-[11px]">
+                <p className="mt-1 text-xs">
                   {locale === 'ja'
                     ? '実測値（Measured）→ 帯域/演算比補間（Interpolated）→ カテゴリ別Roofline理論推定（Estimated）の順で評価し、検証データがないモデルはUnknown（推定不能）と明示します。数値は統計的信頼区間ではなく物理・実測スプレッドに基づく予測範囲です。'
                     : 'Priority order: Measured benchmark anchor → Bandwidth/compute-ratio Interpolated → Category Roofline Estimated. Unverified models return Unknown without fabricated numbers. Ranges represent model/benchmark spread, not statistical confidence intervals.'}
@@ -180,7 +180,7 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="flex flex-col gap-1">
-                    <span className="flex justify-between text-[11px]">
+                    <span className="flex justify-between text-xs">
                       <span>Comfortable LLM Decode</span>
                       <span className="font-mono">{thresholds.llmComfortableDecodeTokSec} tok/s</span>
                     </span>
@@ -196,7 +196,7 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="flex justify-between text-[11px]">
+                    <span className="flex justify-between text-xs">
                       <span>Constrained LLM Floor</span>
                       <span className="font-mono">{thresholds.llmConstrainedDecodeTokSec} tok/s</span>
                     </span>
@@ -212,7 +212,7 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="flex justify-between text-[11px]">
+                    <span className="flex justify-between text-xs">
                       <span>Tight Memory Threshold</span>
                       <span className="font-mono">{Math.round(thresholds.tightHeadroomRatio * 100)}%</span>
                     </span>
@@ -229,7 +229,7 @@ export function AppModals({ datasets }: { datasets: LoadedDatasets }) {
                     />
                   </label>
                   <label className="flex flex-col gap-1">
-                    <span className="flex justify-between text-[11px]">
+                    <span className="flex justify-between text-xs">
                       <span>Image Constrained Max</span>
                       <span className="font-mono">{thresholds.imageConstrainedSec}s</span>
                     </span>

@@ -8,36 +8,35 @@ Silicon Lab is an interactive, client-side 3D hardware simulator and local AI wo
 
 ---
 
-## Screenshots
+## Screenshots (Phase 2 — Standard Mode & Expert Mode)
 
-### Build My Mac — 3D Hardware & Simulation Cockpit (Dark / Light)
-| 3D Mac Studio & Auto-Recommendations | Schematic Exploded View |
+### Standard Mode — Guided Product-Page Experience (Dark / Light)
+| Opening Hero, Live Recommendation & Step 1 | Step 3 — Recommended Mac Studio 3D Showcase |
 | :---: | :---: |
-| ![Build My Mac Dark](./docs/screenshots/01-build-mac-3d-dark.png) | ![Exploded View 3D](./docs/screenshots/02-mac-3d-exploded.png) |
+| ![Standard Hero Dark](./docs/screenshots/after/after-01-standard-1440-hero-dark.png) | ![Mac Studio 3D](./docs/screenshots/after/after-02-standard-1440-studio-3d.png) |
 
-### Volumetric Unified Memory 3D & OOM Shortfall Detection
-| Unified Memory Space (96 GiB + Metal GPU Ceiling) | Insufficient Memory Overflow Visualization (16 GiB Air) |
+| Step 3 — MacBook Pro 14" Space Black 3D | Step 4 — Apple Store-Style Official BTO Customizer |
 | :---: | :---: |
-| ![Unified Memory 3D](./docs/screenshots/03-unified-memory-3d.png) | ![Memory OOM 3D](./docs/screenshots/04-memory-3d-oom.png) |
+| ![MacBook Pro 3D](./docs/screenshots/after/after-03-standard-1440-mbp-3d.png) | ![BTO Customizer](./docs/screenshots/after/after-04-standard-1440-bto-step.png) |
 
-### Conceptual Inference Flow & 3D Pareto Performance Landscape
-| Multi-Stage RAG Pipeline Inference Flow | 3D Pareto Frontier (Price × Perf × Headroom) |
+| Step 6 & 7 — Side-by-Side Compare & 3D Memory Deep Dive | Light Mode (1440px) |
 | :---: | :---: |
-| ![Inference Flow 3D](./docs/screenshots/05-inference-flow-3d.png) | ![Performance Landscape 3D](./docs/screenshots/06-performance-landscape-3d.png) |
+| ![Compare and 3D Memory](./docs/screenshots/after/after-05-standard-1440-details-3d.png) | ![Light Mode](./docs/screenshots/after/after-06-standard-1440-light.png) |
 
-### Cross-Configuration Comparison, Model Explorer, Light Mode & Mobile
-| Compare Macs (Side-by-Side Matrix & Chart) | Model Explorer (25 Curated Open-Weight Models) |
+### Refined Expert Mode & Multi-Viewport Responsiveness
+| Expert Mode — 3-Pane Cockpit with Collapsible Panes | Mobile Standard Mode (390px) |
 | :---: | :---: |
-| ![Compare Macs](./docs/screenshots/07-compare-macs.png) | ![Model Explorer](./docs/screenshots/08-model-explorer.png) |
+| ![Expert Mode 1440px](./docs/screenshots/after/after-09-expert-1440.png) | ![Mobile 390px](./docs/screenshots/after/after-10-mobile-390.png) |
 
-| Light Mode (English / USD) | Responsive Mobile Layout (390px) |
-| :---: | :---: |
-| ![Light Mode English](./docs/screenshots/09-light-mode-en.png) | ![Mobile Responsive](./docs/screenshots/10-mobile-responsive.png) |
+> Phase 1 "Before" screenshots are archived under [`docs/screenshots/before/`](./docs/screenshots/before/) alongside all Phase 2 "After" captures (`1280px`, `1440px`, `1920px`, and `390px`) under [`docs/screenshots/after/`](./docs/screenshots/after/).
 
 ---
 
 ## Key Capabilities
 
+- **Dual Interface Experiences Sharing 100% Live State (`Standard` | `Expert`)**:
+  - **Standard Mode (Default)**: Generous-whitespace, vertical-scroll product-page experience guiding users naturally from Step 1 (multi-model selection) → Step 2 (operational mode) → Step 3 (3D recommended Mac showcase) → Step 4 (official Apple BTO customizer) → Step 5 (live price/memory/speed delta) → Step 6 (side-by-side comparison) → Step 7 (collapsible 3D Memory Space, Inference Flow, Pareto Landscape & calculation traces).
+  - **Expert Mode**: High-density 3-pane hardware cockpit with readable typography (`>= 12px`), collapsible left/right side panels, and instant switching across `Mac 3D`, `Memory 3D`, `Inference Flow`, `Performance Landscape 3D`, and `2D Charts`.
 - **4 Integrated Modes Sharing Live State**:
   - **Build My Mac**: Compose multi-model workloads, receive 7 Pareto-optimized recommendations (`Minimum Cost`, `Best Value`, `Balanced`, `Performance`, `Headroom`, `Portable`, `Desktop`), and customize official BTO specs in real time.
   - **Explore My Mac**: Select any current or legacy Apple Silicon Mac (`M1` through `M6` / `M5 Pro` / `M5 Max` / `M5 Ultra` / `M3 Ultra` / `M2 Ultra`) and inspect compatibility across the entire 25-model catalog.
@@ -122,6 +121,7 @@ Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/
 - [Implementation Plan](./docs/implementation-plan.md)
 - [Simulation Formulas & Known Limitations](./docs/simulation-formulas.md)
 - [Data Sources, Licensing & Update Strategy](./docs/data-sources.md)
+- [Primary-Source Data Quality Audit Report](./docs/data-audit-report.md)
 - [Adding Models, Macs & Benchmarks](./docs/extending-data.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Third-Party Notices](./THIRD_PARTY_NOTICES.md)

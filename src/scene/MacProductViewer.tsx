@@ -1,9 +1,10 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { ContactShadows, Html, OrbitControls } from '@react-three/drei';
+import { ContactShadows, OrbitControls, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import type { CompatibilityStatus } from '@/schemas';
 import type { Locale, WorkloadSimulationResult } from '@/types';
+import { SceneLabel } from './SceneLabel';
 
 interface Props {
   simulation: WorkloadSimulationResult;
@@ -15,29 +16,89 @@ interface Props {
 
 const STATUS_ACCENT: Record<CompatibilityStatus, string> = {
   comfortable: '#10B981',
-  runnable: '#06B6D4',
+  runnable: '#0EA5E9',
   tight: '#F59E0B',
   constrained: '#F97316',
   insufficient_memory: '#EF4444',
   unsupported: '#64748B',
-  unverified: '#A78BFA',
+  unverified: '#8B5CF6',
 };
+
+function UsbCPort({
+  position,
+  rotation = [0, 0, 0],
+}: {
+  position: [number, number, number];
+  rotation?: [number, number, number];
+}) {
+  return (
+    <group position={position} rotation={rotation}>
+      <RoundedBox args={[0.09, 0.03, 0.016]} radius={0.006} smoothness={3}>
+        <meshStandardMaterial color="#14161C" metalness={0.5} roughness={0.4} />
+      </RoundedBox>
+      <mesh position={[0, 0, 0.004]}>
+        <boxGeometry args={[0.056, 0.008, 0.01]} />
+        <meshStandardMaterial color="#52525B" metalness={0.85} roughness={0.25} />
+      </mesh>
+    </group>
+  );
+}
+
+function KeyboardArray({ width, depth, y }: { width: number; depth: number; y: number }) {
+  const keys = useMemo(() => {
+    const arr: Array<[number, number, number]> = [];
+    const rows = 5;
+    const cols = 13;
+    const stepX = (width - 0.14) / cols;
+    const stepZ = (depth - 0.1) / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (r === rows - 1 && c >= 4 && c <= 8) continue;
+        arr.push([
+          -width / 2 + 0.07 + stepX * (c + 0.5),
+          y,
+          -depth / 2 + 0.05 + stepZ * (r + 0.5),
+        ]);
+      }
+    }
+    return {
+      arr,
+      keyW: stepX * 0.82,
+      keyD: stepZ * 0.78,
+      spaceZ: -depth / 2 + 0.05 + stepZ * (rows - 0.5),
+      spaceW: stepX * 4.8,
+    };
+  }, [width, depth, y]);
+
+  return (
+    <group>
+      {keys.arr.map((pos, i) => (
+        <mesh key={i} position={pos}>
+          <boxGeometry args={[keys.keyW, 0.008, keys.keyD]} />
+          <meshStandardMaterial color="#181A20" roughness={0.55} metalness={0.18} />
+        </mesh>
+      ))}
+      <mesh position={[0, y, keys.spaceZ]}>
+        <boxGeometry args={[keys.spaceW, 0.008, keys.keyD]} />
+        <meshStandardMaterial color="#181A20" roughness={0.55} metalness={0.18} />
+      </mesh>
+    </group>
+  );
+}
 
 function SchematicInternals({
   simulation,
-  exploded,
   reducedMotion,
   locale,
   scale = 1,
 }: {
   simulation: WorkloadSimulationResult;
-  exploded: boolean;
   reducedMotion: boolean;
   locale: Locale;
   scale?: number;
 }) {
-  const fanLeftRef = useRef<THREE.Mesh>(null);
-  const fanRightRef = useRef<THREE.Mesh>(null);
+  const fanLeftRef = useRef<THREE.Group>(null);
+  const fanRightRef = useRef<THREE.Group>(null);
   const socGlowRef = useRef<THREE.MeshStandardMaterial>(null);
 
   const isUltra = simulation.soc.tier === 'ultra';
@@ -54,151 +115,160 @@ function SchematicInternals({
     for (let i = 0; i < count; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       const row = Math.floor(i / 2) - (Math.ceil(count / 2) - 1) / 2;
-      positions.push([side * (isUltra ? 0.42 : 0.3), 0.045, row * 0.14]);
+      positions.push([side * (isUltra ? 0.42 : 0.3), 0.046, row * 0.145]);
     }
     return positions;
   }, [isUltra, isMax, simulation.soc.tier]);
 
   useFrame((_, delta) => {
     if (reducedMotion) return;
-    const speed = exploded ? 3.5 : 1.5;
-    if (fanLeftRef.current) fanLeftRef.current.rotation.y += delta * speed;
-    if (fanRightRef.current) fanRightRef.current.rotation.y -= delta * speed;
+    if (fanLeftRef.current) fanLeftRef.current.rotation.y += delta * 3.8;
+    if (fanRightRef.current) fanRightRef.current.rotation.y -= delta * 3.8;
     if (socGlowRef.current) {
       socGlowRef.current.emissiveIntensity =
-        0.45 + Math.sin(performance.now() * 0.0025) * 0.15;
+        0.5 + Math.sin(performance.now() * 0.0025) * 0.14;
     }
   });
 
+  const renderBlower = (ref: React.RefObject<THREE.Group | null>, x: number) => (
+    <group position={[x, 0.06, 0]}>
+      <mesh>
+        <cylinderGeometry args={[0.21, 0.21, 0.042, 28]} />
+        <meshStandardMaterial color="#272D38" metalness={0.78} roughness={0.32} />
+      </mesh>
+      <group ref={ref} position={[0, 0.022, 0]}>
+        {[0, 1, 2, 3, 4, 5].map((b) => (
+          <mesh key={b} rotation={[0, (b * Math.PI) / 3, 0]}>
+            <boxGeometry args={[0.32, 0.01, 0.028]} />
+            <meshStandardMaterial color="#475569" metalness={0.85} roughness={0.22} />
+          </mesh>
+        ))}
+        <mesh>
+          <cylinderGeometry args={[0.052, 0.052, 0.018, 16]} />
+          <meshStandardMaterial color="#94A3B8" metalness={0.9} roughness={0.18} />
+        </mesh>
+      </group>
+    </group>
+  );
+
   return (
     <group scale={scale}>
-      {/* Logic Board Substrate */}
-      <mesh position={[0, 0, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.55, 0.04, 1.05]} />
-        <meshStandardMaterial color="#0F172A" metalness={0.35} roughness={0.55} />
-      </mesh>
+      {/* Precision Matte Black Logic Board */}
+      <RoundedBox args={[1.54, 0.04, 1.04]} radius={0.015} smoothness={4} castShadow receiveShadow>
+        <meshStandardMaterial color="#101520" metalness={0.35} roughness={0.55} />
+      </RoundedBox>
 
-      {/* Apple Silicon Package Substrate */}
-      <mesh position={[0, 0.035, 0]} castShadow>
-        <boxGeometry args={[isUltra ? 0.65 : 0.46, 0.03, isUltra ? 0.62 : 0.42]} />
-        <meshStandardMaterial color="#1E293B" metalness={0.7} roughness={0.28} />
-      </mesh>
+      {/* Apple Silicon Interposer Package */}
+      <RoundedBox
+        args={[isUltra ? 0.68 : 0.48, 0.032, isUltra ? 0.64 : 0.44]}
+        radius={0.012}
+        smoothness={4}
+        position={[0, 0.034, 0]}
+        castShadow
+      >
+        <meshStandardMaterial color="#1E293B" metalness={0.78} roughness={0.24} />
+      </RoundedBox>
 
-      {/* Silicon Die (Dual die for UltraFusion!) */}
+      {/* Silicon Die */}
       {isUltra ? (
         <>
-          <mesh position={[0, 0.058, -0.11]}>
-            <boxGeometry args={[0.38, 0.02, 0.18]} />
+          <RoundedBox args={[0.38, 0.022, 0.19]} radius={0.008} smoothness={3} position={[0, 0.06, -0.115]}>
             <meshStandardMaterial
               ref={socGlowRef}
               color="#0B1324"
               emissive={accentColor}
-              emissiveIntensity={0.45}
-              metalness={0.92}
-              roughness={0.14}
+              emissiveIntensity={0.5}
+              metalness={0.95}
+              roughness={0.12}
             />
-          </mesh>
-          <mesh position={[0, 0.058, 0.11]}>
-            <boxGeometry args={[0.38, 0.02, 0.18]} />
+          </RoundedBox>
+          <RoundedBox args={[0.38, 0.022, 0.19]} radius={0.008} smoothness={3} position={[0, 0.06, 0.115]}>
             <meshStandardMaterial
               color="#0B1324"
               emissive={accentColor}
-              emissiveIntensity={0.45}
-              metalness={0.92}
-              roughness={0.14}
+              emissiveIntensity={0.5}
+              metalness={0.95}
+              roughness={0.12}
             />
-          </mesh>
-          {/* UltraFusion Interconnect Bridge */}
-          <mesh position={[0, 0.055, 0]}>
-            <boxGeometry args={[0.32, 0.015, 0.05]} />
-            <meshStandardMaterial color="#38BDF8" emissive="#06B6D4" emissiveIntensity={0.8} />
+          </RoundedBox>
+          <mesh position={[0, 0.058, 0]}>
+            <boxGeometry args={[0.32, 0.016, 0.05]} />
+            <meshStandardMaterial color="#38BDF8" emissive="#06B6D4" emissiveIntensity={0.9} />
           </mesh>
         </>
       ) : (
-        <mesh position={[0, 0.058, 0]}>
-          <boxGeometry args={[isMax ? 0.34 : 0.24, 0.02, isMax ? 0.28 : 0.2]} />
+        <RoundedBox
+          args={[isMax ? 0.35 : 0.25, 0.022, isMax ? 0.29 : 0.21]}
+          radius={0.008}
+          smoothness={3}
+          position={[0, 0.06, 0]}
+        >
           <meshStandardMaterial
             ref={socGlowRef}
             color="#0B1324"
             emissive={accentColor}
-            emissiveIntensity={0.45}
-            metalness={0.92}
-            roughness={0.14}
+            emissiveIntensity={0.5}
+            metalness={0.95}
+            roughness={0.12}
           />
-        </mesh>
+        </RoundedBox>
       )}
 
       {/* Unified Memory LPDDR5X Packages */}
       {dramStacks.map((pos, idx) => (
-        <mesh key={idx} position={pos}>
-          <boxGeometry args={[0.11, 0.025, 0.1]} />
+        <RoundedBox key={idx} args={[0.115, 0.026, 0.105]} radius={0.008} smoothness={3} position={pos}>
           <meshStandardMaterial
             color="#1E3A5F"
             emissive="#3B82F6"
-            emissiveIntensity={0.28}
-            metalness={0.6}
-            roughness={0.3}
+            emissiveIntensity={0.32}
+            metalness={0.65}
+            roughness={0.28}
           />
-        </mesh>
+        </RoundedBox>
       ))}
 
       {/* NVMe NAND Storage Modules */}
-      <mesh position={[0.56, 0.035, 0.26]}>
-        <boxGeometry args={[0.24, 0.022, 0.16]} />
-        <meshStandardMaterial color="#18181B" metalness={0.5} roughness={0.4} />
-      </mesh>
-      <mesh position={[0.56, 0.035, -0.26]}>
-        <boxGeometry args={[0.24, 0.022, 0.16]} />
-        <meshStandardMaterial color="#18181B" metalness={0.5} roughness={0.4} />
-      </mesh>
+      <RoundedBox args={[0.25, 0.024, 0.17]} radius={0.008} smoothness={3} position={[0.56, 0.036, 0.27]}>
+        <meshStandardMaterial color="#1F242D" metalness={0.55} roughness={0.38} />
+      </RoundedBox>
+      <RoundedBox args={[0.25, 0.024, 0.17]} radius={0.008} smoothness={3} position={[0.56, 0.036, -0.27]}>
+        <meshStandardMaterial color="#1F242D" metalness={0.55} roughness={0.38} />
+      </RoundedBox>
 
-      {/* Thermal Solution: Active Blowers vs Fanless Spreader */}
+      {/* Thermal Solution */}
       {hasFan ? (
         <>
-          <mesh ref={fanLeftRef} position={[-0.56, 0.07, 0]}>
-            <cylinderGeometry args={[0.21, 0.21, 0.05, 16]} />
-            <meshStandardMaterial color="#334155" metalness={0.75} roughness={0.3} wireframe={false} />
-          </mesh>
-          {dualFan && (
-            <mesh ref={fanRightRef} position={[0.56, 0.07, 0]}>
-              <cylinderGeometry args={[0.21, 0.21, 0.05, 16]} />
-              <meshStandardMaterial color="#334155" metalness={0.75} roughness={0.3} />
-            </mesh>
-          )}
+          {renderBlower(fanLeftRef, -0.55)}
+          {dualFan && renderBlower(fanRightRef, 0.55)}
         </>
       ) : (
-        <mesh position={[0, 0.075, 0]}>
-          <boxGeometry args={[1.1, 0.012, 0.55]} />
-          <meshStandardMaterial color="#27272A" metalness={0.85} roughness={0.25} transparent opacity={0.75} />
-        </mesh>
+        <RoundedBox args={[1.12, 0.014, 0.56]} radius={0.005} smoothness={2} position={[0, 0.072, 0]}>
+          <meshStandardMaterial color="#27272A" metalness={0.88} roughness={0.22} transparent opacity={0.78} />
+        </RoundedBox>
       )}
 
-      {/* Exploded Callouts */}
-      {exploded && (
-        <>
-          <Html position={[0, 0.36, 0]} center>
-            <div className="pointer-events-none whitespace-nowrap rounded-md border border-blue-400/50 bg-zinc-950/92 px-2 py-0.5 font-mono text-[10px] text-blue-200 shadow-lg backdrop-blur">
-              {simulation.soc.shortName} · {simulation.soc.memoryBandwidthGBs} GB/s
-            </div>
-          </Html>
-          <Html position={[-0.78, 0.16, 0.48]} center>
-            <div className="pointer-events-none whitespace-nowrap rounded-md border border-cyan-400/50 bg-zinc-950/92 px-2 py-0.5 font-mono text-[10px] text-cyan-200 shadow-lg backdrop-blur">
-              {simulation.config.memoryGiB} GB {locale === 'ja' ? 'ユニファイドメモリ' : 'Unified Memory'}
-            </div>
-          </Html>
-          <Html position={[0.78, 0.16, -0.45]} center>
-            <div className="pointer-events-none whitespace-nowrap rounded-md border border-zinc-500/50 bg-zinc-950/92 px-2 py-0.5 font-mono text-[10px] text-zinc-200 shadow-lg backdrop-blur">
-              {hasFan
-                ? locale === 'ja'
-                  ? 'アクティブ冷却'
-                  : 'Active Cooling'
-                : locale === 'ja'
-                  ? 'ファンレス放熱'
-                  : 'Fanless Spreader'}
-            </div>
-          </Html>
-        </>
-      )}
+      {/* Exploded Callouts (Crash-proof SceneLabel) */}
+      <SceneLabel position={[0, 0.36, 0]}>
+        <div className="whitespace-nowrap rounded-lg border border-blue-400/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-blue-100 shadow-lg backdrop-blur">
+          {simulation.soc.shortName} · {simulation.soc.memoryBandwidthGBs} GB/s
+        </div>
+      </SceneLabel>
+      <SceneLabel position={[-0.78, 0.18, 0.5]}>
+        <div className="whitespace-nowrap rounded-lg border border-cyan-400/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-cyan-100 shadow-lg backdrop-blur">
+          {simulation.config.memoryGiB} GB {locale === 'ja' ? 'ユニファイドメモリ' : 'Unified Memory'}
+        </div>
+      </SceneLabel>
+      <SceneLabel position={[0.78, 0.18, -0.46]}>
+        <div className="whitespace-nowrap rounded-lg border border-zinc-500/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-zinc-100 shadow-lg backdrop-blur">
+          {hasFan
+            ? locale === 'ja'
+              ? 'アクティブ冷却ファン'
+              : 'Active Cooling'
+            : locale === 'ja'
+              ? 'ファンレス放熱設計'
+              : 'Fanless Spreader'}
+        </div>
+      </SceneLabel>
     </group>
   );
 }
@@ -214,6 +284,7 @@ export function MacProductViewer({
   const topShellRef = useRef<THREE.Group>(null);
   const screenRef = useRef<THREE.Group>(null);
   const explodeProgress = useRef(0);
+  const swapProgress = useRef(1);
 
   const formFactor = simulation.macFamily.formFactor;
   const accentColor = STATUS_ACCENT[simulation.overallStatus];
@@ -223,28 +294,52 @@ export function MacProductViewer({
   const isStudio = formFactor === 'mac-studio';
   const isImac = formFactor === 'imac';
   const isMacPro = formFactor === 'mac-pro';
+  const isLargeBook = (simulation.macFamily.displaySizeInches ?? 14) > 15;
 
-  const metalColor = isPro ? '#525760' : '#C8CDD4';
-  const metalRoughness = isPro ? 0.24 : 0.19;
-  const memRatio = Math.min(1, simulation.memory.totalAllocatedGiB / Math.max(1, simulation.memory.physicalMemoryGiB));
+  // Smooth transition when Mac family changes
+  useEffect(() => {
+    if (!reducedMotion) {
+      swapProgress.current = 0.88;
+    }
+  }, [simulation.macFamily.id, reducedMotion]);
+
+  // Calibrated Apple industrial finishes
+  const aluminumSilver = theme === 'dark' ? '#D9DEE7' : '#D5DBE5';
+  const spaceBlack = theme === 'dark' ? '#363C46' : '#3C424E';
+  const bodyColor = isPro ? spaceBlack : aluminumSilver;
+  const bodyRoughness = isPro ? 0.24 : 0.18;
+  const memRatio = Math.min(
+    1,
+    simulation.memory.totalAllocatedGiB / Math.max(1, simulation.memory.physicalMemoryGiB),
+  );
+  const laptopW = isLargeBook ? 2.52 : 2.24;
+  const laptopD = isLargeBook ? 1.66 : 1.52;
 
   useFrame((state, delta) => {
+    const dt = Math.min(0.05, delta);
     const targetExplode = exploded ? 1 : 0;
     explodeProgress.current = THREE.MathUtils.lerp(
       explodeProgress.current,
       targetExplode,
-      reducedMotion ? 1 : Math.min(1, delta * 5.5),
+      reducedMotion ? 1 : dt * 5.5,
     );
-    const e = explodeProgress.current;
+    swapProgress.current = THREE.MathUtils.lerp(
+      swapProgress.current,
+      1,
+      reducedMotion ? 1 : dt * 6.5,
+    );
 
-    if (rootRef.current && !reducedMotion) {
-      rootRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.9) * 0.03;
+    const e = explodeProgress.current;
+    if (rootRef.current) {
+      rootRef.current.scale.setScalar(swapProgress.current);
+      rootRef.current.position.y =
+        -0.24 + (reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.85) * 0.018);
     }
     if (topShellRef.current) {
-      topShellRef.current.position.y = e * (isMacPro ? 1.25 : isStudio ? 1.08 : isMini ? 0.78 : 0.65);
+      topShellRef.current.position.y = e * (isMacPro ? 1.2 : isStudio ? 1.08 : isMini ? 0.82 : 0.68);
     }
     if (screenRef.current && isImac) {
-      screenRef.current.position.z = e * 0.62;
+      screenRef.current.position.z = e * 0.65;
     }
   });
 
@@ -252,187 +347,447 @@ export function MacProductViewer({
     <>
       <OrbitControls
         enablePan={false}
-        minDistance={2.2}
-        maxDistance={7.5}
-        maxPolarAngle={Math.PI / 2 - 0.05}
+        minDistance={2.8}
+        maxDistance={7.8}
+        maxPolarAngle={Math.PI / 2 - 0.04}
         autoRotate={!reducedMotion && !exploded}
-        autoRotateSpeed={0.55}
+        autoRotateSpeed={0.42}
       />
 
-      <group ref={rootRef} position={[0, -0.2, 0]}>
-        {/* MACBOOK AIR & MACBOOK PRO */}
+      <group ref={rootRef} position={[0, -0.24, 0]}>
+        {/* MACBOOK AIR & MACBOOK PRO (Precision Rounded Unibody) */}
         {(isAir || isPro) && (
           <group>
-            {/* Bottom Chassis */}
-            <mesh position={[0, 0, 0]} castShadow receiveShadow>
-              <boxGeometry args={[isPro && (simulation.macFamily.displaySizeInches ?? 14) > 15 ? 2.55 : 2.25, isAir ? 0.065 : 0.11, 1.55]} />
+            {/* Slim Rubber Feet */}
+            {[-laptopW * 0.38, laptopW * 0.38].map((x) =>
+              [-laptopD * 0.36, laptopD * 0.36].map((z) => (
+                <mesh key={`${x}-${z}`} position={[x, -0.048, z]}>
+                  <cylinderGeometry args={[0.072, 0.072, 0.02, 20]} />
+                  <meshStandardMaterial color="#111317" roughness={0.85} />
+                </mesh>
+              )),
+            )}
+
+            {/* Sculpted Lower Unibody Chassis */}
+            <RoundedBox
+              args={[laptopW, isAir ? 0.068 : 0.108, laptopD]}
+              radius={isAir ? 0.026 : 0.042}
+              smoothness={6}
+              castShadow
+              receiveShadow
+            >
               <meshPhysicalMaterial
-                color={metalColor}
-                metalness={0.86}
-                roughness={metalRoughness}
-                clearcoat={0.25}
+                color={bodyColor}
+                metalness={0.88}
+                roughness={bodyRoughness}
+                clearcoat={0.32}
+                clearcoatRoughness={0.2}
               />
-            </mesh>
+            </RoundedBox>
 
-            {/* Internal Schematic Board */}
-            <group position={[0, 0.05, 0]}>
-              <SchematicInternals
-                simulation={simulation}
-                exploded={exploded}
-                reducedMotion={reducedMotion}
-                locale={locale}
-                scale={1.08}
-              />
-            </group>
+            {/* Left Side Ports (MagSafe + Dual Thunderbolt) */}
+            <UsbCPort position={[-laptopW / 2 - 0.002, 0, -0.24]} rotation={[0, Math.PI / 2, 0]} />
+            <UsbCPort position={[-laptopW / 2 - 0.002, 0, -0.07]} rotation={[0, Math.PI / 2, 0]} />
+            {isPro && (
+              <>
+                {/* Right Side Ports (HDMI + Thunderbolt + SDXC) */}
+                <UsbCPort position={[laptopW / 2 + 0.002, 0, -0.22]} rotation={[0, Math.PI / 2, 0]} />
+                <RoundedBox
+                  args={[0.014, 0.022, 0.19]}
+                  radius={0.005}
+                  position={[laptopW / 2 + 0.002, 0, 0.02]}
+                >
+                  <meshStandardMaterial color="#111317" roughness={0.6} />
+                </RoundedBox>
+                {/* Side Thermal Intake Vents */}
+                <RoundedBox
+                  args={[0.012, 0.016, 0.42]}
+                  radius={0.004}
+                  position={[-laptopW / 2 + 0.004, -0.032, 0.3]}
+                >
+                  <meshStandardMaterial color="#090B0E" roughness={0.8} />
+                </RoundedBox>
+                <RoundedBox
+                  args={[0.012, 0.016, 0.42]}
+                  radius={0.004}
+                  position={[laptopW / 2 - 0.004, -0.032, 0.3]}
+                >
+                  <meshStandardMaterial color="#090B0E" roughness={0.8} />
+                </RoundedBox>
+              </>
+            )}
 
-            {/* Top Deck + Hinged Display Lid (lifts during Exploded View) */}
+            {/* Internal Schematic Hardware (Only mounted in Exploded View so closed deck stays 100% clean) */}
+            {exploded && (
+              <group position={[0, 0.045, 0]}>
+                <SchematicInternals
+                  simulation={simulation}
+                  reducedMotion={reducedMotion}
+                  locale={locale}
+                  scale={isLargeBook ? 1.1 : 1.0}
+                />
+              </group>
+            )}
+
+            {/* Top Deck + Precision Keyboard + Hinged Display Lid */}
             <group ref={topShellRef}>
-              {/* Top Keyboard Deck */}
-              <mesh position={[0, isAir ? 0.045 : 0.072, 0]} castShadow>
-                <boxGeometry args={[isPro && (simulation.macFamily.displaySizeInches ?? 14) > 15 ? 2.53 : 2.23, 0.022, 1.53]} />
-                <meshPhysicalMaterial color={metalColor} metalness={0.85} roughness={0.22} />
-              </mesh>
-              {/* Recessed Keyboard Well */}
-              <mesh position={[0, isAir ? 0.058 : 0.086, -0.14]}>
-                <boxGeometry args={[1.76, 0.008, 0.68]} />
-                <meshStandardMaterial color="#111318" roughness={0.6} metalness={0.2} />
-              </mesh>
-              {/* Force Touch Trackpad */}
-              <mesh position={[0, isAir ? 0.058 : 0.086, 0.44]}>
-                <boxGeometry args={[0.78, 0.006, 0.48]} />
-                <meshStandardMaterial color={isPro ? '#3F444C' : '#B5BBC4'} metalness={0.75} roughness={0.25} />
+              <RoundedBox
+                args={[laptopW - 0.012, 0.024, laptopD - 0.012]}
+                radius={0.009}
+                smoothness={4}
+                position={[0, isAir ? 0.032 : 0.056, 0]}
+                castShadow
+              >
+                <meshPhysicalMaterial
+                  color={bodyColor}
+                  metalness={0.86}
+                  roughness={bodyRoughness}
+                  clearcoat={0.25}
+                />
+              </RoundedBox>
+
+              {/* Front Thumb-Scoop Notch */}
+              <RoundedBox
+                args={[0.36, 0.02, 0.04]}
+                radius={0.008}
+                position={[0, isAir ? 0.038 : 0.062, laptopD / 2 - 0.01]}
+              >
+                <meshStandardMaterial color="#181B22" metalness={0.5} roughness={0.45} />
+              </RoundedBox>
+
+              {/* Anodized Black Keyboard Well + Individual Key Matrix */}
+              <RoundedBox
+                args={[1.72, 0.012, 0.66]}
+                radius={0.004}
+                position={[0, isAir ? 0.046 : 0.07, -0.14]}
+              >
+                <meshStandardMaterial color="#0D0F14" roughness={0.65} metalness={0.2} />
+              </RoundedBox>
+              <KeyboardArray width={1.7} depth={0.64} y={isAir ? 0.054 : 0.078} />
+
+              {/* Flanking Speaker Grilles on MacBook Pro */}
+              {isPro && (
+                <>
+                  <mesh position={[-laptopW * 0.42, 0.07, -0.14]}>
+                    <boxGeometry args={[0.14, 0.005, 0.6]} />
+                    <meshStandardMaterial color="#232730" roughness={0.75} metalness={0.4} />
+                  </mesh>
+                  <mesh position={[laptopW * 0.42, 0.07, -0.14]}>
+                    <boxGeometry args={[0.14, 0.005, 0.6]} />
+                    <meshStandardMaterial color="#232730" roughness={0.75} metalness={0.4} />
+                  </mesh>
+                </>
+              )}
+
+              {/* Precision Force Touch Trackpad */}
+              <RoundedBox
+                args={[0.8, 0.009, 0.48]}
+                radius={0.003}
+                position={[0, isAir ? 0.045 : 0.069, 0.43]}
+              >
+                <meshPhysicalMaterial
+                  color={isPro ? '#30353F' : '#C6CCD6'}
+                  metalness={0.72}
+                  roughness={0.18}
+                  clearcoat={0.6}
+                />
+              </RoundedBox>
+
+              {/* Cylindrical Black Hinge Clutch */}
+              <mesh
+                position={[0, isAir ? 0.055 : 0.082, -laptopD / 2 + 0.05]}
+                rotation={[0, 0, Math.PI / 2]}
+              >
+                <cylinderGeometry args={[0.022, 0.022, laptopW * 0.72, 16]} />
+                <meshStandardMaterial color="#111317" roughness={0.4} metalness={0.6} />
               </mesh>
 
               {/* Hinged Display Assembly */}
-              <group position={[0, isAir ? 0.06 : 0.09, -0.76]} rotation={[-0.26, 0, 0]}>
-                {/* Lid Aluminum Shell */}
-                <mesh position={[0, 0.75, -0.025]} castShadow>
-                  <boxGeometry args={[isPro && (simulation.macFamily.displaySizeInches ?? 14) > 15 ? 2.54 : 2.24, 1.48, 0.032]} />
-                  <meshPhysicalMaterial color={metalColor} metalness={0.88} roughness={0.2} clearcoat={0.3} />
-                </mesh>
-                {/* Display Glass Bezel */}
-                <mesh position={[0, 0.75, -0.005]}>
-                  <planeGeometry args={[isPro && (simulation.macFamily.displaySizeInches ?? 14) > 15 ? 2.46 : 2.16, 1.41]} />
-                  <meshPhysicalMaterial color="#05070B" roughness={0.08} metalness={0.1} clearcoat={1} />
-                </mesh>
-                {/* Active Display Telemetry Bar (Synced with live memory usage!) */}
-                <mesh position={[0, 0.75, -0.002]}>
-                  <planeGeometry args={[1.86, 1.1]} />
+              <group position={[0, isAir ? 0.06 : 0.088, -laptopD / 2 + 0.04]} rotation={[-0.2, 0, 0]}>
+                <RoundedBox
+                  args={[laptopW, isLargeBook ? 1.56 : 1.42, 0.036]}
+                  radius={0.015}
+                  smoothness={6}
+                  position={[0, isLargeBook ? 0.78 : 0.71, -0.022]}
+                  castShadow
+                >
+                  <meshPhysicalMaterial
+                    color={bodyColor}
+                    metalness={0.9}
+                    roughness={bodyRoughness}
+                    clearcoat={0.35}
+                  />
+                </RoundedBox>
+                {/* Edge-to-Edge Glossy Display Glass */}
+                <RoundedBox
+                  args={[laptopW - 0.045, (isLargeBook ? 1.56 : 1.42) - 0.045, 0.009]}
+                  radius={0.003}
+                  position={[0, isLargeBook ? 0.78 : 0.71, -0.003]}
+                >
+                  <meshPhysicalMaterial color="#05070B" roughness={0.06} metalness={0.15} clearcoat={1} />
+                </RoundedBox>
+                {/* Subtle Luminous Silicon Lab Screen Surface */}
+                <mesh position={[0, isLargeBook ? 0.78 : 0.71, 0.003]}>
+                  <planeGeometry args={[laptopW - 0.14, (isLargeBook ? 1.56 : 1.42) - 0.14]} />
                   <meshStandardMaterial
-                    color="#090D16"
-                    emissive="#1E3A8A"
+                    color="#0A1224"
+                    emissive="#1D4ED8"
                     emissiveIntensity={0.28}
                     roughness={0.15}
                   />
                 </mesh>
-                {/* Live Memory Telemetry Strip on Screen */}
-                <mesh position={[-0.75 + memRatio * 0.75, 0.45, 0.002]}>
-                  <planeGeometry args={[Math.max(0.06, memRatio * 1.5), 0.08]} />
-                  <meshStandardMaterial
-                    color={accentColor}
-                    emissive={accentColor}
-                    emissiveIntensity={1.1}
-                  />
+                {/* Camera Notch */}
+                <mesh position={[0, isLargeBook ? 1.485 : 1.345, 0.005]}>
+                  <boxGeometry args={[0.26, 0.052, 0.004]} />
+                  <meshStandardMaterial color="#05070B" roughness={0.2} />
+                </mesh>
+                {/* Live Memory Load Indicator Bar on Display */}
+                <mesh position={[0, 0.42, 0.005]}>
+                  <planeGeometry args={[1.4, 0.05]} />
+                  <meshStandardMaterial color="#1E293B" />
+                </mesh>
+                <mesh position={[-0.7 + memRatio * 0.7, 0.42, 0.006]}>
+                  <planeGeometry args={[Math.max(0.06, memRatio * 1.4), 0.05]} />
+                  <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.2} />
                 </mesh>
               </group>
             </group>
           </group>
         )}
 
-        {/* MAC MINI */}
+        {/* MAC MINI (Sculpted 127mm Rounded Aluminum Cube) */}
         {isMini && (
           <group>
-            {/* Black Base Pedestal */}
-            <mesh position={[0, -0.06, 0]} castShadow receiveShadow>
-              <cylinderGeometry args={[0.62, 0.56, 0.08, 32]} />
-              <meshStandardMaterial color="#14161A" roughness={0.5} metalness={0.2} />
+            {/* Recessed Circular Black Intake Base */}
+            <mesh position={[0, -0.055, 0]} castShadow receiveShadow>
+              <cylinderGeometry args={[0.58, 0.54, 0.08, 44]} />
+              <meshStandardMaterial color="#12141A" roughness={0.55} metalness={0.25} />
             </mesh>
-            {/* Internal Hardware */}
-            <group position={[0, 0.08, 0]}>
-              <SchematicInternals
-                simulation={simulation}
-                exploded={exploded}
-                reducedMotion={reducedMotion}
-                locale={locale}
-                scale={0.78}
-              />
-            </group>
-            {/* Unibody Enclosure */}
-            <group ref={topShellRef}>
-              <mesh position={[0, 0.25, 0]} castShadow receiveShadow>
-                <boxGeometry args={[1.45, 0.54, 1.45]} />
-                <meshPhysicalMaterial
-                  color="#D2D6DC"
-                  metalness={0.88}
-                  roughness={0.18}
-                  clearcoat={0.3}
-                  transparent={exploded}
-                  opacity={exploded ? 0.55 : 1}
+            <mesh position={[0, -0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.56, 0.012, 12, 48]} />
+              <meshStandardMaterial color="#07080B" roughness={0.8} />
+            </mesh>
+
+            {exploded && (
+              <group position={[0, 0.08, 0]}>
+                <SchematicInternals
+                  simulation={simulation}
+                  reducedMotion={reducedMotion}
+                  locale={locale}
+                  scale={0.76}
                 />
+              </group>
+            )}
+
+            <group ref={topShellRef}>
+              <RoundedBox
+                args={[1.42, 0.56, 1.42]}
+                radius={0.13}
+                smoothness={7}
+                position={[0, 0.26, 0]}
+                castShadow
+                receiveShadow
+              >
+                <meshPhysicalMaterial
+                  color={aluminumSilver}
+                  metalness={0.9}
+                  roughness={0.18}
+                  clearcoat={0.35}
+                  clearcoatRoughness={0.16}
+                  transparent={exploded}
+                  opacity={exploded ? 0.48 : 1}
+                />
+              </RoundedBox>
+              {/* Front Dual USB-C + 3.5mm Audio Jack + Pinpoint LED */}
+              <UsbCPort position={[-0.28, 0.16, 0.71]} />
+              <UsbCPort position={[-0.13, 0.16, 0.71]} />
+              <mesh position={[0.04, 0.16, 0.712]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.022, 0.022, 0.01, 16]} />
+                <meshStandardMaterial color="#18181B" metalness={0.7} roughness={0.3} />
               </mesh>
-              {/* Front Ports & Status LED */}
-              <mesh position={[-0.36, 0.16, 0.728]}>
-                <boxGeometry args={[0.08, 0.03, 0.01]} />
-                <meshStandardMaterial color="#18181B" />
-              </mesh>
-              <mesh position={[-0.22, 0.16, 0.728]}>
-                <boxGeometry args={[0.08, 0.03, 0.01]} />
-                <meshStandardMaterial color="#18181B" />
-              </mesh>
-              <mesh position={[0.45, 0.12, 0.728]}>
-                <sphereGeometry args={[0.022, 16, 16]} />
-                <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.8} />
+              <mesh position={[0.4, 0.14, 0.712]}>
+                <sphereGeometry args={[0.02, 16, 16]} />
+                <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.0} />
               </mesh>
             </group>
           </group>
         )}
 
-        {/* MAC STUDIO */}
+        {/* MAC STUDIO (Sculpted 197mm Machined Aluminum Monolith — Clean Flat Crown) */}
         {isStudio && (
           <group>
-            {/* Circular Dark Base Intake */}
-            <mesh position={[0, -0.05, 0]} castShadow receiveShadow>
-              <cylinderGeometry args={[0.92, 0.86, 0.1, 40]} />
-              <meshStandardMaterial color="#111318" roughness={0.45} metalness={0.3} />
+            {/* Precision Circular Intake Base Foot */}
+            <mesh position={[0, -0.055, 0]} castShadow receiveShadow>
+              <cylinderGeometry args={[0.84, 0.8, 0.1, 48]} />
+              <meshStandardMaterial color="#111319" roughness={0.48} metalness={0.35} />
             </mesh>
-            {/* High-power Internal Stack */}
-            <group position={[0, 0.14, 0]}>
-              <SchematicInternals
-                simulation={simulation}
-                exploded={exploded}
-                reducedMotion={reducedMotion}
-                locale={locale}
-                scale={1.08}
-              />
-            </group>
-            {/* Tall Machined Aluminum Cube */}
+            {/* Subtle Metallic Base Collar */}
+            <mesh position={[0, -0.005, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.83, 0.014, 12, 56]} />
+              <meshStandardMaterial color="#272C36" metalness={0.8} roughness={0.28} />
+            </mesh>
+
+            {/* Internal Stacked Workstation Architecture (Only rendered in Exploded View) */}
+            {exploded && (
+              <group position={[0, 0.14, 0]}>
+                <SchematicInternals
+                  simulation={simulation}
+                  reducedMotion={reducedMotion}
+                  locale={locale}
+                  scale={1.04}
+                />
+              </group>
+            )}
+
             <group ref={topShellRef}>
-              <mesh position={[0, 0.48, 0]} castShadow receiveShadow>
-                <boxGeometry args={[1.95, 0.96, 1.95]} />
+              {/* Iconic Rounded-Square Single-Block Aluminum Enclosure */}
+              <RoundedBox
+                args={[1.9, 0.92, 1.9]}
+                radius={0.14}
+                smoothness={8}
+                position={[0, 0.46, 0]}
+                castShadow
+                receiveShadow
+              >
                 <meshPhysicalMaterial
-                  color="#CFD4DC"
+                  color={aluminumSilver}
                   metalness={0.9}
                   roughness={0.17}
+                  clearcoat={0.38}
+                  clearcoatRoughness={0.16}
+                  transparent={exploded}
+                  opacity={exploded ? 0.46 : 1}
+                />
+              </RoundedBox>
+
+              {/* Front Twin Thunderbolt 5 / USB-C Ports + SDXC Slot + Pinpoint LED */}
+              <UsbCPort position={[-0.42, 0.21, 0.95]} />
+              <UsbCPort position={[-0.26, 0.21, 0.95]} />
+              <RoundedBox args={[0.23, 0.026, 0.016]} radius={0.006} position={[-0.01, 0.21, 0.95]}>
+                <meshStandardMaterial color="#14161C" roughness={0.5} metalness={0.4} />
+              </RoundedBox>
+              <mesh position={[0.62, 0.17, 0.952]}>
+                <sphereGeometry args={[0.022, 16, 16]} />
+                <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.2} />
+              </mesh>
+
+              {/* Rear Perforated Exhaust Grid Strip */}
+              <RoundedBox args={[1.34, 0.34, 0.016]} radius={0.006} position={[0, 0.6, -0.952]}>
+                <meshStandardMaterial color="#1F232C" roughness={0.75} metalness={0.4} />
+              </RoundedBox>
+            </group>
+          </group>
+        )}
+
+        {/* iMAC 24" (Razor-Thin All-in-One) */}
+        {isImac && (
+          <group position={[0, 0.1, 0]}>
+            <RoundedBox
+              args={[0.76, 0.032, 0.64]}
+              radius={0.012}
+              smoothness={4}
+              position={[0, -0.18, 0.06]}
+              castShadow
+              receiveShadow
+            >
+              <meshPhysicalMaterial color={aluminumSilver} metalness={0.9} roughness={0.18} clearcoat={0.3} />
+            </RoundedBox>
+            <RoundedBox
+              args={[0.54, 1.02, 0.036]}
+              radius={0.014}
+              smoothness={4}
+              position={[0, 0.34, -0.22]}
+              castShadow
+            >
+              <meshPhysicalMaterial color={aluminumSilver} metalness={0.9} roughness={0.18} clearcoat={0.3} />
+            </RoundedBox>
+            {/* Deep Cobalt Anodized Rear Panel */}
+            <RoundedBox
+              args={[2.46, 1.66, 0.056]}
+              radius={0.024}
+              smoothness={5}
+              position={[0, 0.94, -0.05]}
+              castShadow
+            >
+              <meshPhysicalMaterial color="#2563EB" metalness={0.68} roughness={0.24} clearcoat={0.35} />
+            </RoundedBox>
+            {exploded && (
+              <group position={[0, 0.36, 0.01]} rotation={[Math.PI / 2, 0, 0]}>
+                <SchematicInternals
+                  simulation={simulation}
+                  reducedMotion={reducedMotion}
+                  locale={locale}
+                  scale={0.72}
+                />
+              </group>
+            )}
+            <group ref={screenRef}>
+              <RoundedBox args={[2.44, 1.38, 0.018]} radius={0.006} position={[0, 1.08, 0.0]}>
+                <meshPhysicalMaterial color="#F1F5F9" roughness={0.15} metalness={0.05} clearcoat={0.9} />
+              </RoundedBox>
+              <mesh position={[0, 1.08, 0.012]}>
+                <planeGeometry args={[2.28, 1.22]} />
+                <meshStandardMaterial color="#0A1224" emissive="#1E40AF" emissiveIntensity={0.28} roughness={0.1} />
+              </mesh>
+              <mesh position={[-0.82 + memRatio * 0.82, 0.8, 0.016]}>
+                <planeGeometry args={[Math.max(0.08, memRatio * 1.64), 0.075]} />
+                <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.2} />
+              </mesh>
+              <RoundedBox args={[2.44, 0.27, 0.02]} radius={0.006} position={[0, 0.24, 0.0]}>
+                <meshPhysicalMaterial color="#93C5FD" metalness={0.35} roughness={0.32} clearcoat={0.25} />
+              </RoundedBox>
+            </group>
+          </group>
+        )}
+
+        {/* MAC PRO TOWER (Brushed Stainless Frame + Aluminum Enclosure) */}
+        {isMacPro && (
+          <group position={[0, 0.04, 0]}>
+            {[-0.42, 0.42].map((x) =>
+              [-0.64, 0.64].map((z) => (
+                <mesh key={`${x}-${z}`} position={[x, -0.04, z]} castShadow>
+                  <cylinderGeometry args={[0.042, 0.042, 0.14, 20]} />
+                  <meshStandardMaterial color="#E4E4E7" metalness={0.96} roughness={0.1} />
+                </mesh>
+              )),
+            )}
+            {exploded && (
+              <group position={[0, 0.72, 0]} rotation={[0, 0, Math.PI / 2]}>
+                <SchematicInternals
+                  simulation={simulation}
+                  reducedMotion={reducedMotion}
+                  locale={locale}
+                  scale={1.0}
+                />
+              </group>
+            )}
+            <group ref={topShellRef}>
+              <RoundedBox
+                args={[0.98, 1.62, 1.62]}
+                radius={0.08}
+                smoothness={6}
+                position={[0, 0.82, 0]}
+                castShadow
+                receiveShadow
+              >
+                <meshPhysicalMaterial
+                  color={aluminumSilver}
+                  metalness={0.92}
+                  roughness={0.18}
                   clearcoat={0.35}
                   transparent={exploded}
-                  opacity={exploded ? 0.52 : 1}
+                  opacity={exploded ? 0.44 : 1}
                 />
-              </mesh>
-              {/* Front Thunderbolt 5 + SDXC Slot */}
-              <mesh position={[-0.45, 0.22, 0.978]}>
-                <boxGeometry args={[0.1, 0.035, 0.01]} />
-                <meshStandardMaterial color="#111318" />
-              </mesh>
-              <mesh position={[-0.28, 0.22, 0.978]}>
-                <boxGeometry args={[0.1, 0.035, 0.01]} />
-                <meshStandardMaterial color="#111318" />
-              </mesh>
-              <mesh position={[-0.02, 0.22, 0.978]}>
-                <boxGeometry args={[0.24, 0.025, 0.01]} />
-                <meshStandardMaterial color="#111318" />
-              </mesh>
-              {/* Status LED */}
-              <mesh position={[0.66, 0.16, 0.978]}>
+              </RoundedBox>
+              {[-0.36, 0.36].map((x) => (
+                <RoundedBox key={x} args={[0.055, 0.16, 1.52]} radius={0.022} position={[x, 1.7, 0]}>
+                  <meshStandardMaterial color="#E4E4E7" metalness={0.96} roughness={0.1} />
+                </RoundedBox>
+              ))}
+              <RoundedBox args={[0.72, 1.24, 0.018]} radius={0.006} position={[0, 0.82, 0.81]}>
+                <meshStandardMaterial color="#272B35" roughness={0.65} metalness={0.55} />
+              </RoundedBox>
+              <mesh position={[0, 1.56, 0.815]}>
                 <sphereGeometry args={[0.026, 16, 16]} />
                 <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.0} />
               </mesh>
@@ -440,123 +795,36 @@ export function MacProductViewer({
           </group>
         )}
 
-        {/* iMAC 24" */}
-        {isImac && (
-          <group position={[0, 0.15, 0]}>
-            {/* L-shaped Aluminum Stand */}
-            <mesh position={[0, -0.18, 0.05]} castShadow receiveShadow>
-              <boxGeometry args={[0.76, 0.035, 0.65]} />
-              <meshPhysicalMaterial color="#C8CDD4" metalness={0.88} roughness={0.18} />
-            </mesh>
-            <mesh position={[0, 0.35, -0.22]} castShadow>
-              <boxGeometry args={[0.58, 1.05, 0.04]} />
-              <meshPhysicalMaterial color="#C8CDD4" metalness={0.88} roughness={0.18} />
-            </mesh>
-            {/* Rear Chassis */}
-            <mesh position={[0, 0.95, -0.06]} castShadow>
-              <boxGeometry args={[2.55, 1.72, 0.06]} />
-              <meshPhysicalMaterial color="#2563EB" metalness={0.62} roughness={0.28} />
-            </mesh>
-            {/* Compact Logic Board inside Chin */}
-            <group position={[0, 0.36, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
-              <SchematicInternals
-                simulation={simulation}
-                exploded={exploded}
-                reducedMotion={reducedMotion}
-                locale={locale}
-                scale={0.75}
-              />
-            </group>
-            {/* Front Glass Display (floats forward on Exploded View) */}
-            <group ref={screenRef}>
-              <mesh position={[0, 1.06, 0.0]} castShadow>
-                <boxGeometry args={[2.52, 1.42, 0.02]} />
-                <meshPhysicalMaterial color="#0A0D14" roughness={0.1} metalness={0.1} clearcoat={1} />
-              </mesh>
-              <mesh position={[0, 0.22, 0.0]}>
-                <boxGeometry args={[2.52, 0.26, 0.022]} />
-                <meshPhysicalMaterial color="#93C5FD" metalness={0.4} roughness={0.35} />
-              </mesh>
-              <mesh position={[-0.9 + memRatio * 0.9, 0.8, 0.015]}>
-                <planeGeometry args={[Math.max(0.08, memRatio * 1.8), 0.1]} />
-                <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.0} />
-              </mesh>
-            </group>
-          </group>
-        )}
-
-        {/* MAC PRO TOWER */}
-        {isMacPro && (
-          <group position={[0, 0.05, 0]}>
-            {/* Stainless Frame Feet */}
-            {[-0.45, 0.45].map((x) =>
-              [-0.65, 0.65].map((z) => (
-                <mesh key={`${x}-${z}`} position={[x, -0.04, z]} castShadow>
-                  <cylinderGeometry args={[0.045, 0.045, 0.14, 16]} />
-                  <meshStandardMaterial color="#D4D4D8" metalness={0.95} roughness={0.12} />
-                </mesh>
-              )),
-            )}
-            {/* Internal Workstation Core */}
-            <group position={[0, 0.72, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <SchematicInternals
-                simulation={simulation}
-                exploded={exploded}
-                reducedMotion={reducedMotion}
-                locale={locale}
-                scale={1.05}
-              />
-            </group>
-            {/* Outer Aluminum Enclosure */}
-            <group ref={topShellRef}>
-              <mesh position={[0, 0.85, 0]} castShadow receiveShadow>
-                <boxGeometry args={[0.98, 1.68, 1.65]} />
-                <meshPhysicalMaterial
-                  color="#D2D6DC"
-                  metalness={0.9}
-                  roughness={0.18}
-                  transparent={exploded}
-                  opacity={exploded ? 0.45 : 1}
-                />
-              </mesh>
-              {/* Top Handles */}
-              <mesh position={[-0.36, 1.78, 0]}>
-                <boxGeometry args={[0.06, 0.18, 1.55]} />
-                <meshStandardMaterial color="#E4E4E7" metalness={0.95} roughness={0.1} />
-              </mesh>
-              <mesh position={[0.36, 1.78, 0]}>
-                <boxGeometry args={[0.06, 0.18, 1.55]} />
-                <meshStandardMaterial color="#E4E4E7" metalness={0.95} roughness={0.1} />
-              </mesh>
-              {/* Status LED */}
-              <mesh position={[0, 1.64, 0.83]}>
-                <sphereGeometry args={[0.03, 16, 16]} />
-                <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={1.8} />
-              </mesh>
-            </group>
-          </group>
-        )}
-
-        {/* Base Telemetry Ring synced to memory usage */}
-        <mesh position={[0, -0.14, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[1.65, 1.69, 64]} />
+        {/* Subtle Architectural Status Halo on Studio Floor */}
+        <mesh position={[0, -0.135, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[1.64, 1.665, 80]} />
           <meshStandardMaterial
             color={accentColor}
             emissive={accentColor}
             emissiveIntensity={0.65}
             transparent
-            opacity={0.55}
+            opacity={theme === 'dark' ? 0.46 : 0.35}
             side={THREE.DoubleSide}
           />
         </mesh>
       </group>
 
+      {/* Grounded Studio Pedestal Plane for Crisp Contrast */}
+      <mesh position={[0, -0.385, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[5.8, 64]} />
+        <meshStandardMaterial
+          color={theme === 'dark' ? '#0E131D' : '#F6F8FB'}
+          roughness={0.94}
+          metalness={0.04}
+        />
+      </mesh>
+
       <ContactShadows
-        position={[0, -0.35, 0]}
-        opacity={theme === 'dark' ? 0.55 : 0.28}
-        scale={8}
-        blur={2.4}
-        far={3}
+        position={[0, -0.375, 0]}
+        opacity={theme === 'dark' ? 0.65 : 0.36}
+        scale={7.8}
+        blur={2.1}
+        far={3.2}
       />
     </>
   );

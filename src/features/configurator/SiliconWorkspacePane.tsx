@@ -164,7 +164,7 @@ export function SiliconWorkspacePane({
   return (
     <section aria-label="Silicon Workspace" className="flex h-full flex-col gap-3">
       {/* 3D / 2D Interactive Stage */}
-      <div className="glass-panel relative flex flex-col overflow-hidden rounded-2xl">
+      <div className="surface-card relative flex flex-col overflow-hidden rounded-3xl">
         {/* Top Stage Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/70 px-3 py-2 dark:border-white/10">
           <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Workspace visualization mode">
@@ -209,7 +209,7 @@ export function SiliconWorkspacePane({
                 data-testid="toggle-exploded"
                 onClick={() => setExplodedView(!explodedView)}
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition',
+                  'inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium transition',
                   explodedView
                     ? 'border-cyan-500 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'
                     : 'border-zinc-300/70 text-zinc-600 hover:bg-zinc-100 dark:border-white/15 dark:text-zinc-300 dark:hover:bg-white/5',
@@ -225,7 +225,7 @@ export function SiliconWorkspacePane({
                 value={landscapeMetricScope}
                 onChange={(e) => setLandscapeMetricScope(e.target.value)}
                 aria-label="Landscape metric scope"
-                className="rounded-lg border border-zinc-300/70 bg-white px-2 py-1 text-[11px] dark:border-white/15 dark:bg-zinc-900"
+                className="rounded-lg border border-zinc-300/70 bg-white px-2 py-1 text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
               >
                 <option value="overall">
                   {locale === 'ja' ? '総合ワークロード指数' : 'Overall Workload Index'}
@@ -242,7 +242,7 @@ export function SiliconWorkspacePane({
               type="button"
               data-testid="toggle-2d-mode"
               onClick={() => setForce2D(!force2D)}
-              className="rounded-lg border border-zinc-300/70 px-2 py-1 font-mono text-[10px] font-medium text-zinc-600 hover:bg-zinc-100 dark:border-white/15 dark:text-zinc-300 dark:hover:bg-white/5"
+              className="rounded-lg border border-zinc-300/70 px-2 py-1 font-mono text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:border-white/15 dark:text-zinc-300 dark:hover:bg-white/5"
             >
               {force2D || !webglSupported ? t.nav.enable3D : t.nav.force2D}
             </button>
@@ -313,23 +313,23 @@ export function SiliconWorkspacePane({
 
           {/* Contextual Scientific Honesty Overlays */}
           <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex flex-wrap items-end justify-between gap-2">
-            <div className="rounded-lg border border-white/10 bg-zinc-950/75 px-2.5 py-1 text-[10px] font-mono text-zinc-200 backdrop-blur">
+            <div className="rounded-lg border border-white/10 bg-zinc-950/75 px-2.5 py-1 text-xs font-mono text-zinc-200 backdrop-blur">
               {locale === 'ja' ? simulation.config.labelJa : simulation.config.label}
               <span className="ml-2 text-cyan-400">{simulation.soc.memoryBandwidthGBs} GB/s</span>
             </div>
 
             {workspaceView === 'mac3d' && explodedView && (
-              <div className="rounded-lg border border-amber-400/30 bg-zinc-950/85 px-2 py-1 text-[10px] text-amber-200 backdrop-blur">
+              <div className="rounded-lg border border-amber-400/30 bg-zinc-950/85 px-2 py-1 text-xs text-amber-200 backdrop-blur">
                 {t.configurator.schematicBadge}
               </div>
             )}
             {workspaceView === 'flow3d' && (
-              <div className="rounded-lg border border-cyan-400/30 bg-zinc-950/85 px-2 py-1 text-[10px] text-cyan-200 backdrop-blur">
+              <div className="rounded-lg border border-cyan-400/30 bg-zinc-950/85 px-2 py-1 text-xs text-cyan-200 backdrop-blur">
                 {t.configurator.conceptualFlowBadge}
               </div>
             )}
             {!webglSupported && workspaceView !== 'charts2d' && (
-              <div className="rounded-lg border border-zinc-500/40 bg-zinc-950/85 px-2 py-1 text-[10px] text-zinc-300">
+              <div className="rounded-lg border border-zinc-500/40 bg-zinc-950/85 px-2 py-1 text-xs text-zinc-300">
                 WebGL Unavailable — 2D Interactive Fallback Active
               </div>
             )}
@@ -338,7 +338,7 @@ export function SiliconWorkspacePane({
       </div>
 
       {/* Auto-Recommendation Profile Switcher */}
-      <div className="glass-panel rounded-xl p-3">
+      <div className="surface-card rounded-2xl p-4">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-100">
             <Sparkles className="h-3.5 w-3.5 text-cyan-500" />
@@ -348,7 +348,7 @@ export function SiliconWorkspacePane({
             <button
               type="button"
               onClick={() => selectRecommendationProfile(activeProfile)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-500 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-blue-500 hover:underline"
             >
               <RotateCcw className="h-3 w-3" />
               {t.configurator.resetToRecommended}
@@ -377,26 +377,26 @@ export function SiliconWorkspacePane({
                 )}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[10px] font-semibold leading-tight text-zinc-700 dark:text-zinc-200">
+                  <span className="text-xs font-semibold leading-tight text-zinc-700 dark:text-zinc-200">
                     {t.profiles[profile]}
                   </span>
                   {rec?.isParetoOptimal && (
-                    <span title={t.configurator.paretoFrontier} className="shrink-0 text-[10px] text-cyan-500">
+                    <span title={t.configurator.paretoFrontier} className="shrink-0 text-xs text-cyan-500">
                       ★
                     </span>
                   )}
                 </div>
                 {rec ? (
                   <>
-                    <div className="mt-1 truncate font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                    <div className="mt-1 truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
                       {socLabel} · {rec.config.memoryGiB}G
                     </div>
-                    <div className="mt-0.5 font-mono text-[11px] font-semibold text-zinc-900 tabular-nums dark:text-white">
+                    <div className="mt-0.5 font-mono text-xs font-semibold text-zinc-900 tabular-nums dark:text-white">
                       {formatPrice(rec.config.priceUsd, rec.config.priceJpy, currency, locale)}
                     </div>
                   </>
                 ) : (
-                  <div className="mt-1 text-[10px] text-zinc-400">—</div>
+                  <div className="mt-1 text-xs text-zinc-400">—</div>
                 )}
               </button>
             );
@@ -405,13 +405,13 @@ export function SiliconWorkspacePane({
       </div>
 
       {/* Mac BTO Configurator */}
-      <div className="glass-panel rounded-xl p-3">
+      <div className="surface-card rounded-2xl p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-100">
             <Cpu className="h-3.5 w-3.5 text-blue-500" />
             <span>{t.configurator.title}</span>
           </div>
-          <label className="flex cursor-pointer items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
             <input
               type="checkbox"
               checked={includeLegacy}
@@ -423,7 +423,7 @@ export function SiliconWorkspacePane({
         </div>
 
         {/* Non-upgradeable BTO Disclaimer */}
-        <div className="mb-3 flex items-center gap-1.5 rounded-lg border border-blue-500/20 bg-blue-500/5 px-2.5 py-1.5 text-[11px] text-blue-700 dark:text-blue-300">
+        <div className="mb-3 flex items-center gap-1.5 rounded-lg border border-blue-500/20 bg-blue-500/5 px-2.5 py-1.5 text-xs text-blue-700 dark:text-blue-300">
           <Lock className="h-3.5 w-3.5 shrink-0" />
           <span>{t.configurator.btoNotice}</span>
         </div>
@@ -431,14 +431,14 @@ export function SiliconWorkspacePane({
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {/* Mac Family Selector */}
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
               {t.configurator.macFamily}
             </span>
             <select
               data-testid="select-mac-family"
               value={simulation.macFamily.id}
               onChange={(e) => handleSelectFamily(e.target.value)}
-              className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium dark:border-white/15 dark:bg-zinc-900"
+              className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
             >
               <optgroup label={t.configurator.currentLineup}>
                 {availableMacs
@@ -465,14 +465,14 @@ export function SiliconWorkspacePane({
 
           {/* SoC / Core Bin Selector */}
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
               {t.configurator.socBin}
             </span>
             <select
               data-testid="select-mac-soc"
               value={simulation.soc.id}
               onChange={(e) => handleSelectSoc(e.target.value)}
-              className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+              className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
             >
               {simulation.macFamily.btoOptions.map((bto) => {
                 const s = socsById.get(bto.socId);
@@ -490,9 +490,9 @@ export function SiliconWorkspacePane({
         {/* Valid Unified Memory Tiers */}
         <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
           <div>
-            <div className="mb-1 flex items-center justify-between text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="mb-1 flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               <span>{t.configurator.unifiedMemory}</span>
-              <span className="font-mono text-[10px] text-cyan-500">
+              <span className="font-mono text-xs text-cyan-500">
                 {simulation.soc.memoryBandwidthGBs} GB/s
               </span>
             </div>
@@ -521,9 +521,9 @@ export function SiliconWorkspacePane({
 
           {/* Valid SSD Storage Tiers */}
           <div>
-            <div className="mb-1 flex items-center justify-between text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="mb-1 flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
               <span>{t.configurator.ssdStorage}</span>
-              <span className="font-mono text-[10px] text-zinc-400">
+              <span className="font-mono text-xs text-zinc-400">
                 {locale === 'ja' ? 'モデル要' : 'Models'}: {simulation.memory.storageRequiredGB.toFixed(0)} GB
               </span>
             </div>
@@ -559,7 +559,7 @@ export function SiliconWorkspacePane({
                 <Info className="h-3.5 w-3.5 text-cyan-500" />
                 {t.configurator.upgradeImpactTitle}
               </span>
-              <div className="flex items-center gap-2 font-mono text-[11px]">
+              <div className="flex items-center gap-2 font-mono text-xs">
                 <span className="text-zinc-500">
                   {formatPriceDelta(upgradeImpact.priceDeltaUsd, upgradeImpact.priceDeltaJpy, currency)}
                 </span>
@@ -579,14 +579,14 @@ export function SiliconWorkspacePane({
             </div>
 
             {upgradeImpact.newlyRunnableModels.length > 0 && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs">
                 <span className="font-medium text-emerald-600 dark:text-emerald-400">
                   +{t.configurator.newlyUnlocked}:
                 </span>
                 {upgradeImpact.newlyRunnableModels.slice(0, 6).map((m) => (
                   <span
                     key={m.id}
-                    className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-300"
+                    className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-xs text-emerald-700 dark:text-emerald-300"
                   >
                     {m.shortName}
                   </span>
@@ -595,14 +595,14 @@ export function SiliconWorkspacePane({
             )}
 
             {upgradeImpact.newlyUnrunnableModels.length > 0 && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs">
                 <span className="font-medium text-rose-600 dark:text-rose-400">
                   -{t.configurator.newlyBlocked}:
                 </span>
                 {upgradeImpact.newlyUnrunnableModels.slice(0, 6).map((m) => (
                   <span
                     key={m.id}
-                    className="rounded bg-rose-500/15 px-1.5 py-0.5 font-mono text-[10px] text-rose-700 dark:text-rose-300"
+                    className="rounded bg-rose-500/15 px-1.5 py-0.5 font-mono text-xs text-rose-700 dark:text-rose-300"
                   >
                     {m.shortName}
                   </span>

@@ -125,28 +125,28 @@ export function Fallback2DWorkspace({
           <div className="rounded-xl border border-zinc-700/60 bg-zinc-900/60 p-3 text-center">
             <HardDrive className="mx-auto mb-1.5 h-6 w-6 text-zinc-400" />
             <div className="text-xs font-semibold">NVMe SSD</div>
-            <div className="font-mono text-[11px] text-zinc-400">
+            <div className="font-mono text-xs text-zinc-400">
               {memory.storageRequiredGB.toFixed(1)} GB
             </div>
           </div>
           <div className="rounded-xl border border-cyan-500/40 bg-cyan-950/20 p-3 text-center">
             <Layers className="mx-auto mb-1.5 h-6 w-6 text-cyan-400" />
             <div className="text-xs font-semibold">{locale === 'ja' ? 'ユニファイドメモリ' : 'Unified Memory'}</div>
-            <div className="font-mono text-[11px] text-cyan-300">
+            <div className="font-mono text-xs text-cyan-300">
               {usedPct.toFixed(0)}% ({memory.totalAllocatedGiB.toFixed(1)} GiB)
             </div>
           </div>
           <div className="rounded-xl border border-blue-500/40 bg-blue-950/20 p-3 text-center">
             <Cpu className="mx-auto mb-1.5 h-6 w-6 text-blue-400" />
             <div className="text-xs font-semibold">{soc.shortName}</div>
-            <div className="font-mono text-[11px] text-blue-300">{soc.memoryBandwidthGBs} GB/s</div>
+            <div className="font-mono text-xs text-blue-300">{soc.memoryBandwidthGBs} GB/s</div>
           </div>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           {models.map((m, i) => (
             <span
               key={m.instanceId}
-              className="flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/70 px-2.5 py-1 font-mono text-[11px]"
+              className="flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/70 px-2.5 py-1 font-mono text-xs"
             >
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: m.color }} />
               {mode === 'pipeline' ? `${i + 1}. ` : ''}
@@ -170,7 +170,7 @@ export function Fallback2DWorkspace({
           {soc.name} · {simulation.config.memoryGiB} GB · {soc.memoryBandwidthGBs} GB/s
         </div>
         {exploded && (
-          <div className="mt-4 grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center font-mono text-[11px]">
+          <div className="mt-4 grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center font-mono text-xs">
             <div className="rounded-lg bg-white/[0.03] p-2">
               <Cpu className="mx-auto mb-1 h-4 w-4 text-blue-400" />
               <div>{soc.gpuCores}c GPU</div>

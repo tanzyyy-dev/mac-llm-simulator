@@ -1,8 +1,9 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { ContactShadows, Html, OrbitControls } from '@react-three/drei';
+import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Locale, WorkloadSimulationResult } from '@/types';
+import { SceneLabel } from './SceneLabel';
 
 interface Props {
   simulation: WorkloadSimulationResult;
@@ -79,14 +80,14 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
             <boxGeometry args={[0.72, 0.06, 0.92]} />
             <meshStandardMaterial color="#334155" emissive="#64748B" emissiveIntensity={0.3} />
           </mesh>
-          <Html position={[0, 0.72, 0]} center>
-            <div className="pointer-events-none whitespace-nowrap rounded border border-zinc-600/50 bg-zinc-950/92 px-2 py-0.5 text-center font-mono text-[10px] text-zinc-200">
+          <SceneLabel position={[0, 0.72, 0]} center>
+            <div className="pointer-events-none whitespace-nowrap rounded border border-zinc-600/50 bg-zinc-950/92 px-2 py-0.5 text-center font-mono text-xs text-zinc-200">
               <div className="font-semibold">NVMe SSD</div>
               <div className="text-zinc-400">
                 {memory.storageRequiredGB.toFixed(1)} / {simulation.config.storageGB} GB
               </div>
             </div>
-          </Html>
+          </SceneLabel>
         </group>
 
         {/* NODE 2: Unified Memory Pool */}
@@ -112,8 +113,8 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
               opacity={0.78}
             />
           </mesh>
-          <Html position={[0, 1.02, 0]} center>
-            <div className="pointer-events-none whitespace-nowrap rounded border border-cyan-400/50 bg-zinc-950/92 px-2 py-0.5 text-center font-mono text-[10px] text-cyan-100">
+          <SceneLabel position={[0, 1.02, 0]} center>
+            <div className="pointer-events-none whitespace-nowrap rounded border border-cyan-400/50 bg-zinc-950/92 px-2 py-0.5 text-center font-mono text-xs text-cyan-100">
               <div className="font-semibold">
                 {locale === 'ja' ? 'ユニファイドメモリ' : 'Unified Memory'}
               </div>
@@ -121,7 +122,7 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
                 {memory.totalAllocatedGiB.toFixed(1)} / {memory.physicalMemoryGiB} GiB
               </div>
             </div>
-          </Html>
+          </SceneLabel>
         </group>
 
         {/* NODE 3: Apple Silicon SoC (GPU + CPU + Neural Accelerators) */}
@@ -151,14 +152,14 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
               </mesh>
             );
           })}
-          <Html position={[0, 0.72, 0]} center>
-            <div className="pointer-events-none whitespace-nowrap rounded border border-blue-400/50 bg-zinc-950/92 px-2 py-0.5 text-center font-mono text-[10px] text-blue-100">
+          <SceneLabel position={[0, 0.72, 0]} center>
+            <div className="pointer-events-none whitespace-nowrap rounded border border-blue-400/50 bg-zinc-950/92 px-2 py-0.5 text-center font-mono text-xs text-blue-100">
               <div className="font-semibold">{soc.shortName}</div>
               <div className="text-blue-300">
                 {soc.gpuCores}c GPU · {soc.memoryBandwidthGBs} GB/s
               </div>
             </div>
-          </Html>
+          </SceneLabel>
         </group>
 
         {/* Conduit Tracks: SSD -> UMA */}
@@ -225,8 +226,8 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
 
         {/* Pipeline Stage Indicators along front edge */}
         {models.length > 0 && (
-          <Html position={[0, -0.78, 1.3]} center>
-            <div className="pointer-events-none flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-zinc-950/92 px-2.5 py-1 font-mono text-[10px] text-zinc-200 shadow-lg backdrop-blur">
+          <SceneLabel position={[0, -0.78, 1.3]} center>
+            <div className="pointer-events-none flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-zinc-200 shadow-lg backdrop-blur">
               <span className="rounded bg-blue-500/20 px-1.5 py-0.5 text-blue-300 uppercase">
                 {mode}
               </span>
@@ -238,7 +239,7 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
                 </span>
               ))}
             </div>
-          </Html>
+          </SceneLabel>
         )}
       </group>
 

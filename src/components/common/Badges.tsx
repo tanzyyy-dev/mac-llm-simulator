@@ -14,28 +14,30 @@ import { cn } from '@/utils/cn';
 
 const STATUS_STYLES: Record<CompatibilityStatus, string> = {
   comfortable:
-    'border-emerald-500/35 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
-  runnable: 'border-cyan-500/35 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300',
-  tight: 'border-amber-500/35 bg-amber-500/12 text-amber-700 dark:text-amber-300',
+    'bg-emerald-500/14 text-emerald-700 dark:bg-emerald-500/18 dark:text-emerald-300',
+  runnable: 'bg-sky-500/14 text-sky-700 dark:bg-sky-500/18 dark:text-sky-300',
+  tight: 'bg-amber-500/16 text-amber-800 dark:bg-amber-500/18 dark:text-amber-300',
   constrained:
-    'border-orange-500/35 bg-orange-500/12 text-orange-700 dark:text-orange-300',
+    'bg-orange-500/16 text-orange-800 dark:bg-orange-500/18 dark:text-orange-300',
   insufficient_memory:
-    'border-rose-500/40 bg-rose-500/14 text-rose-700 dark:text-rose-300',
+    'bg-rose-500/16 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',
   unsupported:
-    'border-zinc-500/35 bg-zinc-500/12 text-zinc-600 dark:text-zinc-300',
+    'bg-zinc-500/15 text-zinc-700 dark:bg-zinc-500/20 dark:text-zinc-300',
   unverified:
-    'border-violet-500/35 bg-violet-500/12 text-violet-700 dark:text-violet-300',
+    'bg-violet-500/16 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300',
 };
 
 export function StatusBadge({
   status,
   locale,
   compact = false,
+  size = 'sm',
   className,
 }: {
   status: CompatibilityStatus;
   locale: Locale;
   compact?: boolean;
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
   const t = TRANSLATIONS[locale].statuses[status];
@@ -55,22 +57,27 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-full font-medium whitespace-nowrap',
+        size === 'lg'
+          ? 'px-3.5 py-1.5 text-sm font-semibold'
+          : size === 'md'
+            ? 'px-3 py-1 text-xs font-semibold'
+            : 'px-2.5 py-0.5 text-xs',
         STATUS_STYLES[status],
         className,
       )}
     >
-      <Icon className="h-3 w-3 shrink-0" />
+      <Icon className={cn('shrink-0', size === 'lg' ? 'h-4 w-4' : 'h-3.5 w-3.5')} />
       <span>{compact ? t.short : t.label}</span>
     </span>
   );
 }
 
 const CONFIDENCE_STYLES: Record<ConfidenceLevel, string> = {
-  measured: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  interpolated: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  estimated: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
-  unknown: 'border-zinc-500/30 bg-zinc-500/10 text-zinc-600 dark:text-zinc-400',
+  measured: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
+  interpolated: 'bg-sky-500/12 text-sky-700 dark:text-sky-300',
+  estimated: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
+  unknown: 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-300',
 };
 
 export function ConfidenceBadge({
@@ -85,12 +92,12 @@ export function ConfidenceBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-medium whitespace-nowrap',
         CONFIDENCE_STYLES[confidence],
         className,
       )}
     >
-      <FlaskConical className="h-2.5 w-2.5 shrink-0" />
+      <FlaskConical className="h-3 w-3 shrink-0" />
       {TRANSLATIONS[locale].confidences[confidence]}
     </span>
   );
@@ -104,7 +111,7 @@ export function CategoryBadge({
   locale: Locale;
 }) {
   return (
-    <span className="inline-flex items-center rounded border border-zinc-400/25 bg-zinc-500/10 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:text-zinc-300">
+    <span className="inline-flex items-center rounded-full bg-zinc-500/10 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
       {TRANSLATIONS[locale].categories[category]}
     </span>
   );

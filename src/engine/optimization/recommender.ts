@@ -290,12 +290,21 @@ export function computeLandscapeAndRecommendations(args: OptimizeArgs): {
     const caveats: string[] = [];
     const caveatsJa: string[] = [];
 
+    const modeTitle =
+      sim.mode === 'sequential'
+        ? 'Sequential'
+        : sim.mode === 'resident'
+          ? 'Resident'
+          : sim.mode === 'concurrent'
+            ? 'Concurrent'
+            : 'Pipeline';
+
     if (sim.overallStatus === 'comfortable') {
       rationale.push(
-        `Runs all selected models comfortably under ${sim.mode} mode with ${sim.memory.freeMemoryGiB.toFixed(1)} GiB free memory.`,
+        `Runs all selected models comfortably under ${modeTitle} mode with ${sim.memory.freeMemoryGiB.toFixed(1)} GiB free memory.`,
       );
       rationaleJa.push(
-        `${sim.mode}運用で選択モデル全体を快適に実行でき、${sim.memory.freeMemoryGiB.toFixed(1)} GiBの空きメモリ余力があります。`,
+        `${modeTitle}運用で選択モデル全体を快適に実行でき、${sim.memory.freeMemoryGiB.toFixed(1)} GiBの空きメモリ余力があります。`,
       );
     } else if (sim.overallStatus === 'runnable') {
       rationale.push(

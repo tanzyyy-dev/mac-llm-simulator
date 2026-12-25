@@ -43,11 +43,11 @@ Users may optionally toggle the `sysctl iogpu.wired_limit_mb` override in Worklo
 
 ## 4. Performance Estimation Hierarchy (`src/engine/performance/estimator.ts`)
 
-1. **`measured` (±8–10% range)**: Direct match against cited Apple Silicon benchmark anchor `(model, soc, backend, quant)`.
-2. **`interpolated` (±16–18% range)**: Anchored to a measured benchmark of the same model on another Apple Silicon SoC, scaled by unified memory bandwidth ratio, quantization bit-width ratio, backend efficiency, and GPU compute ratio.
-3. **`estimated` (±22–28% range)**: Category-specific analytical Roofline model:
+1. **`measured` (±8–10% range)**: Direct match against a verbatim primary-source Apple Silicon benchmark anchor `(model, soc, backend, quant)` (e.g., Apple ML Research Table 1 M5 MLX 4-bit measurements).
+2. **`interpolated` (±16–18% range)**: Anchored to a verbatim measured benchmark of the same model on another Apple Silicon SoC, scaled by unified memory bandwidth ratio (including M6's official memory-dependent bandwidth: `153 GB/s` at 16GB vs `170 GB/s` at 24GB/32GB), quantization bit-width ratio, backend efficiency, and GPU compute ratio.
+3. **`estimated` (±22–28% range)**: Category-specific analytical Roofline model (used honestly whenever no verbatim primary-source tok/s measurement exists on the cited page):
    - **LLM/VLM Decode**: Memory-bandwidth limited using **active parameters** ($P_{\text{active}}$) + active KV cache read per generated token.
-   - **LLM/VLM Prefill**: Compute-bound Roofline utilizing GPU FP16 TFLOPS × M5/M6 per-GPU-core Neural Accelerator multiplier (standalone Neural Engine TOPS are **never** added to MLX/llama.cpp!).
+   - **LLM/VLM Prefill**: Compute-bound Roofline utilizing GPU FP16 TFLOPS × M5/M6 per-GPU-core Neural Accelerator multiplier (`3.4–3.6×`, calibrated against Apple ML Research TTFT results; standalone Neural Engine TOPS are **never** added to MLX/llama.cpp!).
    - **Image / Video Diffusion**: Spatio-temporal pixel & frame scaling mixed across GPU compute (65–72%) and memory bandwidth (28–35%), with fanless thermal derating on long generations.
    - **Music / Audio / Embedding**: Category-native metrics (Real-time Factor, streaming mode, batch tokens/sec).
 4. **`unknown`**: Returned whenever a model is marked `unverified` on Apple Silicon (e.g., HunyuanVideo 13B) or the selected backend/precision is unsupported.

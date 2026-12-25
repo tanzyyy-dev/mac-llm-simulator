@@ -30,6 +30,7 @@ import type {
   SimulationThresholds,
   SystemMemorySettings,
   ThemeMode,
+  UiExperience,
   WorkloadItem,
   WorkloadItemParams,
   WorkspaceView,
@@ -42,6 +43,7 @@ interface PersistedSlice {
   locale: Locale;
   currency: Currency;
   theme: ThemeMode;
+  uiExperience: UiExperience;
   appMode: AppMode;
   workspaceView: WorkspaceView;
   operationalMode: OperationalMode;
@@ -67,6 +69,7 @@ export interface LabStoreState {
   locale: Locale;
   currency: Currency;
   theme: ThemeMode;
+  uiExperience: UiExperience;
   appMode: AppMode;
   workspaceView: WorkspaceView;
   explodedView: boolean;
@@ -96,6 +99,7 @@ export interface LabStoreState {
   setLocale: (locale: Locale) => void;
   setCurrency: (currency: Currency) => void;
   setTheme: (theme: ThemeMode) => void;
+  setUiExperience: (exp: UiExperience) => void;
   setAppMode: (mode: AppMode) => void;
   setWorkspaceView: (view: WorkspaceView) => void;
   setExplodedView: (v: boolean) => void;
@@ -209,6 +213,7 @@ function saveToStorage(state: LabStoreState): void {
       locale: state.locale,
       currency: state.currency,
       theme: state.theme,
+      uiExperience: state.uiExperience,
       appMode: state.appMode,
       workspaceView: state.workspaceView,
       operationalMode: state.operationalMode,
@@ -266,6 +271,7 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
   locale: 'ja',
   currency: 'JPY',
   theme: 'dark',
+  uiExperience: 'standard',
   appMode: 'build',
   workspaceView: 'mac3d',
   explodedView: false,
@@ -441,6 +447,7 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
         locale,
         currency,
         theme,
+        uiExperience: saved?.uiExperience ?? 'standard',
         appMode,
         workspaceView: saved?.workspaceView ?? 'mac3d',
         operationalMode,
@@ -474,6 +481,10 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
   setTheme: (theme) => {
     applyThemeToDom(theme);
     set({ theme });
+    saveToStorage(get());
+  },
+  setUiExperience: (uiExperience) => {
+    set({ uiExperience });
     saveToStorage(get());
   },
   setAppMode: (appMode) => {

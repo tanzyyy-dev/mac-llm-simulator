@@ -63,17 +63,27 @@ function makeConfig(macFamilyId: string, socId: string, memoryGiB: number, stora
 describe('Dataset Schema & Integrity', () => {
   it('loads all verified datasets with provenance and valid BTO options', () => {
     expect(metadata.sources.length).toBeGreaterThanOrEqual(4);
-    expect(socs.length).toBeGreaterThanOrEqual(15);
+    expect(socs.length).toBeGreaterThanOrEqual(18);
     expect(macs.length).toBeGreaterThanOrEqual(10);
     expect(models.length).toBeGreaterThanOrEqual(20);
-    expect(benchmarks.length).toBeGreaterThanOrEqual(10);
+    expect(benchmarks.length).toBeGreaterThanOrEqual(3);
     expect(presets.length).toBeGreaterThanOrEqual(9);
   });
 
-  it('never generates invalid SoC + Memory BTO combinations (e.g. M5 Max 32c only 36GB; 512GB only M5 Ultra 80c)', () => {
+  it('never generates invalid SoC + Memory BTO combinations (verified against apple.com specs)', () => {
     const configs = generateValidMacConfigurations(macs, socsById, { includeDiscontinued: false });
     const invalidM5Max32 = configs.filter((c) => c.socId === 'm5-max-18-32' && c.memoryGiB !== 36);
     expect(invalidM5Max32).toHaveLength(0);
+
+    // MacBook Pro 14" M5 Pro 16-core GPU supports 24GB/48GB only (no 64GB)
+    const invalidMbpM5Pro16 = configs.filter(
+      (c) => c.macFamilyId === 'macbook-pro-14-current' && c.socId === 'm5-pro-15-16' && c.memoryGiB === 64,
+    );
+    expect(invalidMbpM5Pro16).toHaveLength(0);
+
+    // Mac Studio M5 Ultra 64-core GPU supports 96GB only (256GB & 512GB require 80-core GPU)
+    const invalidM5Ultra64 = configs.filter((c) => c.socId === 'm5-ultra-30-64' && c.memoryGiB !== 96);
+    expect(invalidM5Ultra64).toHaveLength(0);
 
     const configs512 = configs.filter((c) => c.memoryGiB === 512);
     expect(configs512.length).toBeGreaterThan(0);
@@ -194,13 +204,14 @@ describe('Multi-Model Operational Modes & Category Performance', () => {
     expect(sim.totalWorkloadSec).toBeNull();
   });
 
-  it('uses Measured confidence when matching an exact benchmark anchor', () => {
-    const cfgM4Max = makeConfig('mac-studio-2025-legacy', 'm4-max-16-40', 64, 1000);
-    const sim = simulateWorkload({
-      config: cfgM4Max,
-      macFamily: macsById.get(cfgM4Max.macFamilyId)!,
-      soc: socsById.get(cfgM4Max.socId)!,
-      items: [makeItem('qwen3-32b')],
+  it('reflects official M6 memory-dependent bandwidth (153 GB/s at 16GB vs 170 GB/s at 24GB+) and honest Estimated confidence when no verbatim tok/s anchor exists', () => {
+    const cfgM6_16 = makeConfig('mac-mini-current', 'm6-12-12', 16, 512);
+    const cfgM6_24 = makeConfig('mac-mini-current', 'm6-12-12', 24, 512);
+    const sim16 = simulateWorkload({
+      config: cfgM6_16,
+      macFamily: macsById.get(cfgM6_16.macFamilyId)!,
+      soc: socsById.get(cfgM6_16.socId)!,
+      items: [makeItem('qwen3-8b')],
       mode: 'sequential',
       modelsById,
       socsById,
@@ -208,8 +219,24 @@ describe('Multi-Model Operational Modes & Category Performance', () => {
       systemMemory: DEFAULT_SYSTEM_MEMORY,
       thresholds: DEFAULT_THRESHOLDS,
     });
-    expect(sim.models[0]!.performance.confidence).toBe('measured');
-    expect(sim.models[0]!.performance.decodeTokSec!.mid).toBeGreaterThan(20);
+    const sim24 = simulateWorkload({
+      config: cfgM6_24,
+      macFamily: macsById.get(cfgM6_24.macFamilyId)!,
+      soc: socsById.get(cfgM6_24.socId)!,
+      items: [makeItem('qwen3-8b')],
+      mode: 'sequential',
+      modelsById,
+      socsById,
+      benchmarks,
+      systemMemory: DEFAULT_SYSTEM_MEMORY,
+      thresholds: DEFAULT_THRESHOLDS,
+    });
+    expect(sim16.soc.memoryBandwidthGBs).toBe(153);
+    expect(sim24.soc.memoryBandwidthGBs).toBe(170);
+    expect(sim24.models[0]!.performance.decodeTokSec!.mid).toBeGreaterThan(
+      sim16.models[0]!.performance.decodeTokSec!.mid,
+    );
+    expect(sim16.models[0]!.performance.confidence).toBe('estimated');
   });
 });
 

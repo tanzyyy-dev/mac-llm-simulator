@@ -77,11 +77,11 @@ export function MemoryBreakdownChart({
       axisPointer: { type: 'shadow' },
       backgroundColor: theme === 'dark' ? '#0F172A' : '#FFFFFF',
       borderColor: theme === 'dark' ? '#334155' : '#CBD5E1',
-      textStyle: { color: textColor, fontSize: 11 },
+      textStyle: { color: textColor, fontSize: 12 },
     },
     legend: {
       bottom: 0,
-      textStyle: { color: textColor, fontSize: 10 },
+      textStyle: { color: textColor, fontSize: 12 },
       itemWidth: 10,
       itemHeight: 10,
     },
@@ -90,13 +90,13 @@ export function MemoryBreakdownChart({
       type: 'value',
       name: 'GiB',
       max: Math.ceil(Math.max(memory.physicalMemoryGiB, memory.totalAllocatedGiB) * 1.05),
-      axisLabel: { color: textColor, fontSize: 10 },
+      axisLabel: { color: textColor, fontSize: 12 },
       splitLine: { lineStyle: { color: gridColor } },
     },
     yAxis: {
       type: 'category',
       data: [locale === 'ja' ? 'メモリ構成' : 'Allocation'],
-      axisLabel: { color: textColor, fontSize: 11 },
+      axisLabel: { color: textColor, fontSize: 12 },
     },
     series: [
       {
@@ -140,12 +140,12 @@ export function MemoryBreakdownChart({
             {
               xAxis: memory.gpuWorkingSetLimitGiB,
               lineStyle: { color: '#38BDF8' },
-              label: { formatter: `GPU ${memory.gpuWorkingSetLimitGiB.toFixed(0)}G`, color: '#38BDF8', fontSize: 10 },
+              label: { formatter: `GPU ${memory.gpuWorkingSetLimitGiB.toFixed(0)}G`, color: '#38BDF8', fontSize: 12 },
             },
             {
               xAxis: memory.physicalMemoryGiB,
               lineStyle: { color: '#F43F5E' },
-              label: { formatter: `RAM ${memory.physicalMemoryGiB}G`, color: '#F43F5E', fontSize: 10 },
+              label: { formatter: `RAM ${memory.physicalMemoryGiB}G`, color: '#F43F5E', fontSize: 12 },
             },
           ],
         },
@@ -215,7 +215,7 @@ export function ParetoScatter2DChart({
       trigger: 'item',
       backgroundColor: theme === 'dark' ? '#0F172A' : '#FFFFFF',
       borderColor: theme === 'dark' ? '#334155' : '#CBD5E1',
-      textStyle: { color: textColor, fontSize: 11 },
+      textStyle: { color: textColor, fontSize: 12 },
       formatter: (params: { data?: { point?: LandscapePoint } }) => {
         const pt = params.data?.point;
         if (!pt) return '';
@@ -235,7 +235,7 @@ export function ParetoScatter2DChart({
       name: currency,
       axisLabel: {
         color: textColor,
-        fontSize: 10,
+        fontSize: 12,
         formatter: (v: number) => (currency === 'JPY' ? `¥${Math.round(v / 10000)}万` : `$${v}`),
       },
       splitLine: { lineStyle: { color: gridColor } },
@@ -243,7 +243,7 @@ export function ParetoScatter2DChart({
     yAxis: {
       type: 'value',
       name: locale === 'ja' ? '性能指数' : 'Perf Index',
-      axisLabel: { color: textColor, fontSize: 10 },
+      axisLabel: { color: textColor, fontSize: 12 },
       splitLine: { lineStyle: { color: gridColor } },
     },
     series: [
@@ -286,14 +286,14 @@ export function CompareMetricsChart({
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
       backgroundColor: theme === 'dark' ? '#0F172A' : '#FFFFFF',
-      textStyle: { color: textColor, fontSize: 11 },
+      textStyle: { color: textColor, fontSize: 12 },
     },
-    legend: { bottom: 0, textStyle: { color: textColor, fontSize: 11 } },
+    legend: { bottom: 0, textStyle: { color: textColor, fontSize: 12 } },
     grid: { left: 16, right: 16, top: 20, bottom: 42, containLabel: true },
-    xAxis: { type: 'category', data: labels, axisLabel: { color: textColor, fontSize: 10 } },
+    xAxis: { type: 'category', data: labels, axisLabel: { color: textColor, fontSize: 12 } },
     yAxis: {
       type: 'value',
-      axisLabel: { color: textColor, fontSize: 10 },
+      axisLabel: { color: textColor, fontSize: 12 },
       splitLine: { lineStyle: { color: gridColor } },
     },
     series: [

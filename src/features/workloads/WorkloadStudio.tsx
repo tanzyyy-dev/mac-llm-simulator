@@ -34,11 +34,14 @@ const OP_MODES: OperationalMode[] = ['sequential', 'resident', 'concurrent', 'pi
 export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
   const locale = useLabStore((s) => s.locale);
   const currency = useLabStore((s) => s.currency);
+  const datasets = useLabStore((s) => s.datasets);
+  const activePresetId = useLabStore((s) => s.activePresetId);
   const items = useLabStore((s) => s.items);
   const operationalMode = useLabStore((s) => s.operationalMode);
   const systemMemory = useLabStore((s) => s.systemMemory);
   const maxBudgetUsd = useLabStore((s) => s.maxBudgetUsd);
 
+  const applyPreset = useLabStore((s) => s.applyPreset);
   const addModel = useLabStore((s) => s.addModel);
   const removeWorkloadItem = useLabStore((s) => s.removeWorkloadItem);
   const updateWorkloadParams = useLabStore((s) => s.updateWorkloadParams);
@@ -83,19 +86,46 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
       className="flex h-full flex-col gap-3 overflow-y-auto pr-0.5"
     >
       {/* Header */}
-      <div className="glass-panel rounded-xl p-3">
+      <div className="surface-card rounded-2xl p-4">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-500 dark:text-blue-400">
             <Layers className="h-3.5 w-3.5" />
             <span>{t.workloadStudio.title}</span>
           </div>
-          <span className="rounded-full bg-blue-500/15 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-600 dark:text-blue-300">
+          <span className="rounded-full bg-blue-500/15 px-2 py-0.5 font-mono text-xs font-medium text-blue-600 dark:text-blue-300">
             {items.length} {locale === 'ja' ? 'モデル' : 'models'}
           </span>
         </div>
 
+        {/* Scenario Preset Selector (kept inside Workload Studio so top header stays clean & single-row) */}
+        {datasets && datasets.presets.length > 0 && (
+          <div className="mb-3">
+            <label className="mb-1 block text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              {t.nav.presets}
+            </label>
+            <select
+              aria-label={t.nav.presets}
+              data-testid="preset-selector"
+              value={activePresetId ?? ''}
+              onChange={(e) => {
+                if (e.target.value) applyPreset(e.target.value);
+              }}
+              className="surface-soft w-full rounded-xl px-3 py-2 text-xs font-medium text-zinc-900 dark:text-zinc-100"
+            >
+              <option value="" disabled>
+                {t.nav.presets}…
+              </option>
+              {datasets.presets.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {locale === 'ja' ? p.nameJa : p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         {/* Operational Mode Selector */}
-        <div className="mb-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+        <div className="mb-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
           {t.workloadStudio.operationalMode}
         </div>
         <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label={t.workloadStudio.operationalMode}>
@@ -119,19 +149,19 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
             );
           })}
         </div>
-        <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
           {t.opModes[operationalMode].desc}
         </p>
       </div>
 
       {/* Active Workload Stack */}
-      <div className="glass-panel rounded-xl p-3">
+      <div className="surface-card rounded-2xl p-4">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-xs font-semibold text-zinc-800 dark:text-zinc-100">
             {t.workloadStudio.activeModels}
           </h2>
           {operationalMode === 'pipeline' && (
-            <span className="font-mono text-[10px] text-cyan-500">
+            <span className="font-mono text-xs text-cyan-500">
               {locale === 'ja' ? '順序・保持設定可' : 'Ordered Stages'}
             </span>
           )}
@@ -164,7 +194,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         {operationalMode === 'pipeline' && (
-                          <span className="rounded bg-cyan-500/20 px-1 font-mono text-[10px] font-bold text-cyan-600 dark:text-cyan-300">
+                          <span className="rounded bg-cyan-500/20 px-1 font-mono text-xs font-bold text-cyan-600 dark:text-cyan-300">
                             #{index + 1}
                           </span>
                         )}
@@ -172,17 +202,17 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                           {model.shortName}
                         </span>
                         {model.isMoE && (
-                          <span className="rounded bg-violet-500/15 px-1 font-mono text-[9px] text-violet-600 dark:text-violet-300">
+                          <span className="rounded bg-violet-500/15 px-1 font-mono text-xs text-violet-600 dark:text-violet-300">
                             MoE
                           </span>
                         )}
                         {model.appleSiliconStatus === 'unverified' && (
-                          <span className="rounded bg-amber-500/20 px-1 font-mono text-[9px] text-amber-600 dark:text-amber-300">
+                          <span className="rounded bg-amber-500/20 px-1 font-mono text-xs text-amber-600 dark:text-amber-300">
                             Unverified
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
                         <span>{quantSpec.label}</span>
                         <span>·</span>
                         <span>{backendSpec.label}</span>
@@ -261,7 +291,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                         type="button"
                         onClick={() => toggleKeepLoaded(item.instanceId)}
                         className={cn(
-                          'w-full rounded px-2 py-1 text-left font-mono text-[10px] transition',
+                          'w-full rounded px-2 py-1 text-left font-mono text-xs transition',
                           item.keepLoadedAfterStep
                             ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'
                             : 'bg-zinc-500/10 text-zinc-500 dark:text-zinc-400',
@@ -276,7 +306,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
 
                   {/* Category-Specific Parameter Editor */}
                   {expanded && (
-                    <div className="space-y-2.5 border-t border-zinc-200/80 p-2.5 text-[11px] dark:border-white/10">
+                    <div className="space-y-2.5 border-t border-zinc-200/80 p-2.5 text-xs dark:border-white/10">
                       <div className="grid grid-cols-2 gap-2">
                         <label className="flex flex-col gap-1">
                           <span className="text-zinc-500 dark:text-zinc-400">{t.workloadStudio.quantization}</span>
@@ -287,7 +317,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                 quantization: e.target.value as QuantizationId,
                               })
                             }
-                            className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-xs dark:border-white/15 dark:bg-zinc-900"
+                            className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                           >
                             {model.supportedQuantizations.map((q) => (
                               <option key={q} value={q}>
@@ -305,7 +335,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                 backend: e.target.value as BackendId,
                               })
                             }
-                            className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-xs dark:border-white/15 dark:bg-zinc-900"
+                            className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                           >
                             {model.supportedBackends.map((b) => (
                               <option key={b} value={b}>
@@ -332,7 +362,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                     contextLength: Number(e.target.value),
                                   })
                                 }
-                                className="rounded-md border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                                className="rounded-md border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                               >
                                 {[2048, 4096, 8192, 16384, 32768, 65536, 131072]
                                   .filter((c) => c <= (model.transformerConfig?.maxContextLength ?? 131072))
@@ -352,7 +382,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                     kvCachePrecision: e.target.value as KvCachePrecision,
                                   })
                                 }
-                                className="rounded-md border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                                className="rounded-md border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                               >
                                 <option value="fp16">FP16 (100%)</option>
                                 <option value="q8_0">Q8_0 (~53%)</option>
@@ -362,7 +392,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                           </div>
                           <div className="grid grid-cols-3 gap-2">
                             <label className="flex flex-col gap-1">
-                              <span className="text-[10px] text-zinc-500">{t.workloadStudio.inputTokens}</span>
+                              <span className="text-xs text-zinc-500">{t.workloadStudio.inputTokens}</span>
                               <input
                                 type="number"
                                 min={128}
@@ -374,11 +404,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                     inputTokens: Math.max(128, Number(e.target.value) || 512),
                                   })
                                 }
-                                className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                                className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                               />
                             </label>
                             <label className="flex flex-col gap-1">
-                              <span className="text-[10px] text-zinc-500">{t.workloadStudio.outputTokens}</span>
+                              <span className="text-xs text-zinc-500">{t.workloadStudio.outputTokens}</span>
                               <input
                                 type="number"
                                 min={32}
@@ -390,11 +420,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                     outputTokens: Math.max(32, Number(e.target.value) || 256),
                                   })
                                 }
-                                className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                                className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                               />
                             </label>
                             <label className="flex flex-col gap-1">
-                              <span className="text-[10px] text-zinc-500">{t.workloadStudio.batchSize}</span>
+                              <span className="text-xs text-zinc-500">{t.workloadStudio.batchSize}</span>
                               <input
                                 type="number"
                                 min={1}
@@ -405,7 +435,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                     batchSize: Math.max(1, Math.min(16, Number(e.target.value) || 1)),
                                   })
                                 }
-                                className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                                className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                               />
                             </label>
                           </div>
@@ -423,7 +453,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                       imageCount: Math.max(0, Math.min(16, Number(e.target.value) || 0)),
                                     })
                                   }
-                                  className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                                  className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                                 />
                               </label>
                               <label className="flex flex-col gap-1">
@@ -435,7 +465,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                       imageResolution: e.target.value as '512' | '1024' | 'high',
                                     })
                                   }
-                                  className="rounded border border-zinc-300 bg-white px-2 py-1 text-xs dark:border-white/15 dark:bg-zinc-900"
+                                  className="rounded border border-zinc-300 bg-white px-2 py-1 text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                                 >
                                   <option value="512">512px</option>
                                   <option value="1024">1024px</option>
@@ -451,14 +481,14 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                       {model.primaryCategory === 'image_generation' && (
                         <div className="grid grid-cols-3 gap-2">
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.resolution}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.resolution}</span>
                             <select
                               value={`${item.params.imageWidth}x${item.params.imageHeight}`}
                               onChange={(e) => {
                                 const [w, h] = e.target.value.split('x').map(Number);
                                 updateWorkloadParams(item.instanceId, { imageWidth: w!, imageHeight: h! });
                               }}
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             >
                               <option value="512x512">512²</option>
                               <option value="768x768">768²</option>
@@ -468,7 +498,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                             </select>
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.steps}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.steps}</span>
                             <input
                               type="number"
                               min={1}
@@ -479,11 +509,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   inferenceSteps: Math.max(1, Math.min(60, Number(e.target.value) || 4)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.batchSize}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.batchSize}</span>
                             <input
                               type="number"
                               min={1}
@@ -494,7 +524,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   batchSize: Math.max(1, Math.min(8, Number(e.target.value) || 1)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                         </div>
@@ -504,14 +534,14 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                       {model.primaryCategory === 'video_generation' && (
                         <div className="grid grid-cols-2 gap-2">
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.resolution}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.resolution}</span>
                             <select
                               value={`${item.params.videoWidth}x${item.params.videoHeight}`}
                               onChange={(e) => {
                                 const [w, h] = e.target.value.split('x').map(Number);
                                 updateWorkloadParams(item.instanceId, { videoWidth: w!, videoHeight: h! });
                               }}
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             >
                               <option value="512x320">512×320</option>
                               <option value="768x512">768×512</option>
@@ -520,7 +550,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                             </select>
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.steps}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.steps}</span>
                             <input
                               type="number"
                               min={10}
@@ -531,11 +561,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   videoSteps: Math.max(10, Math.min(50, Number(e.target.value) || 30)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.durationSec}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.durationSec}</span>
                             <input
                               type="number"
                               min={2}
@@ -546,17 +576,17 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   videoDurationSec: Math.max(2, Math.min(12, Number(e.target.value) || 4)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.fps}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.fps}</span>
                             <select
                               value={item.params.videoFps}
                               onChange={(e) =>
                                 updateWorkloadParams(item.instanceId, { videoFps: Number(e.target.value) })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             >
                               <option value={16}>16 fps</option>
                               <option value={24}>24 fps</option>
@@ -570,7 +600,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                       {model.primaryCategory === 'music_generation' && (
                         <div className="grid grid-cols-2 gap-2">
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.durationSec}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.durationSec}</span>
                             <input
                               type="number"
                               min={10}
@@ -582,11 +612,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   musicDurationSec: Math.max(10, Math.min(240, Number(e.target.value) || 60)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.sampleRate}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.sampleRate}</span>
                             <select
                               value={item.params.musicSampleRateHz}
                               onChange={(e) =>
@@ -594,7 +624,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   musicSampleRateHz: Number(e.target.value),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             >
                               <option value={32000}>32 kHz</option>
                               <option value={44100}>44.1 kHz</option>
@@ -608,7 +638,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                       {model.primaryCategory === 'audio_speech' && (
                         <div className="grid grid-cols-2 gap-2">
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.durationSec}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.durationSec}</span>
                             <input
                               type="number"
                               min={5}
@@ -620,11 +650,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   audioDurationSec: Math.max(5, Number(e.target.value) || 60),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.batchSize}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.batchSize}</span>
                             <input
                               type="number"
                               min={1}
@@ -635,7 +665,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   batchSize: Math.max(1, Math.min(16, Number(e.target.value) || 1)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-2 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                         </div>
@@ -645,7 +675,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                       {model.primaryCategory === 'embedding_reranking' && (
                         <div className="grid grid-cols-3 gap-2">
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.docCount}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.docCount}</span>
                             <input
                               type="number"
                               min={10}
@@ -657,11 +687,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   embedDocCount: Math.max(10, Number(e.target.value) || 500),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.inputTokensPerDoc}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.inputTokensPerDoc}</span>
                             <input
                               type="number"
                               min={64}
@@ -673,11 +703,11 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   embedInputTokens: Math.max(64, Number(e.target.value) || 512),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                           <label className="flex flex-col gap-1">
-                            <span className="text-[10px] text-zinc-500">{t.workloadStudio.batchSize}</span>
+                            <span className="text-xs text-zinc-500">{t.workloadStudio.batchSize}</span>
                             <input
                               type="number"
                               min={1}
@@ -688,7 +718,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                                   embedBatchSize: Math.max(1, Math.min(128, Number(e.target.value) || 16)),
                                 })
                               }
-                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 dark:bg-zinc-900"
+                              className="rounded border border-zinc-300 bg-white px-1.5 py-1 font-mono text-xs dark:border-white/15 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
                             />
                           </label>
                         </div>
@@ -703,7 +733,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
       </div>
 
       {/* Add Models Picker */}
-      <div className="glass-panel flex flex-col gap-2 rounded-xl p-3">
+      <div className="surface-card flex flex-col gap-3 rounded-2xl p-4">
         <div className="relative">
           <Search className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-zinc-400" />
           <input
@@ -722,7 +752,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
               type="button"
               onClick={() => setSelectedCat(cat)}
               className={cn(
-                'rounded-md px-2 py-0.5 text-[10px] font-medium transition',
+                'rounded-md px-2 py-0.5 text-xs font-medium transition',
                 selectedCat === cat
                   ? 'bg-blue-600 text-white'
                   : 'bg-zinc-200/70 text-zinc-600 hover:bg-zinc-300/80 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10',
@@ -744,16 +774,16 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                   <span className="truncate text-xs font-medium text-zinc-800 dark:text-zinc-100">
                     {m.shortName}
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-400">
+                  <span className="font-mono text-xs text-zinc-400">
                     {m.totalParamsB >= 1 ? `${m.totalParamsB}B` : `${Math.round(m.totalParamsB * 1000)}M`}
                   </span>
                   {m.appleSiliconStatus === 'unverified' && (
-                    <span className="rounded bg-violet-500/20 px-1 text-[9px] text-violet-400">
+                    <span className="rounded bg-violet-500/20 px-1 text-xs text-violet-400">
                       Unverified
                     </span>
                   )}
                 </div>
-                <div className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+                <div className="truncate text-xs text-zinc-500 dark:text-zinc-400">
                   {m.developer} · {t.categories[m.primaryCategory]}
                 </div>
               </div>
@@ -761,7 +791,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                 type="button"
                 data-testid={`add-model-${m.id}`}
                 onClick={() => addModel(m.id)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-blue-500/40 bg-blue-500/10 px-2 py-1 text-[10px] font-semibold text-blue-600 transition hover:bg-blue-500 hover:text-white dark:text-blue-300"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-blue-500/40 bg-blue-500/10 px-2 py-1 text-xs font-semibold text-blue-600 transition hover:bg-blue-500 hover:text-white dark:text-blue-300"
               >
                 <Plus className="h-3 w-3" />
                 {t.workloadStudio.addModel}
@@ -772,7 +802,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
       </div>
 
       {/* Budget & System Memory Controls */}
-      <div className="glass-panel rounded-xl p-3">
+      <div className="surface-card rounded-2xl p-4">
         <div className="mb-2 flex items-center justify-between text-xs">
           <span className="font-medium text-zinc-700 dark:text-zinc-200">{t.workloadStudio.budgetLimit}</span>
           <span className="font-mono font-semibold text-blue-500 dark:text-blue-400">{budgetDisplay}</span>
@@ -790,7 +820,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
           aria-label={t.workloadStudio.budgetLimit}
           className="w-full accent-blue-500"
         />
-        <div className="mt-0.5 flex justify-between font-mono text-[9px] text-zinc-400">
+        <div className="mt-0.5 flex justify-between font-mono text-xs text-zinc-400">
           <span>{t.workloadStudio.noBudgetLimit}</span>
           <span>$4,000</span>
           <span>$12,000</span>
@@ -809,7 +839,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
         </button>
 
         {showSystemControls && (
-          <div className="mt-2.5 space-y-2.5 border-t border-zinc-200/70 pt-2.5 text-[11px] dark:border-white/10">
+          <div className="mt-2.5 space-y-2.5 border-t border-zinc-200/70 pt-2.5 text-xs dark:border-white/10">
             <div>
               <div className="flex justify-between">
                 <span className="text-zinc-500">{t.workloadStudio.osMemory}</span>
@@ -867,7 +897,7 @@ export function WorkloadStudio({ models }: { models: AIModelSpec[] }) {
                 <div className="font-medium text-amber-700 dark:text-amber-300">
                   {t.workloadStudio.wiredLimitOverride}
                 </div>
-                <p className="mt-0.5 text-[10px] leading-snug text-zinc-500 dark:text-zinc-400">
+                <p className="mt-0.5 text-xs leading-snug text-zinc-500 dark:text-zinc-400">
                   {t.workloadStudio.wiredLimitHint}
                 </p>
               </div>
