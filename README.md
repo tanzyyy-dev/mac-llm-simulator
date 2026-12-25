@@ -8,35 +8,32 @@ Silicon Lab is an interactive, 100% browser-native **3D Apple Silicon AI Hardwar
 
 ---
 
-## Screenshots & Real Exported Video Frames (Phase 3)
+## Screenshots & Before/After Video Quality Comparison (Phase 4)
 
-### Race Mode & Live Simulation (Instrument Cockpit)
-| Dual-Mac Synchronized Coding Agent Race (1440px) | Thermal View & 24GB vs 64GB Memory Pressure / Swap |
+### Before (Phase 3) vs. After (Phase 4) — Real Exported 1080p30 MP4 Contact Sheets
+| Before — Phase 3 Baseline (1080p30, -49.9 dB audio) | After — Phase 4 Cinematic Overhaul (1080p30, -19.1 dB / -0.9 dBFS) |
 | :---: | :---: |
-| ![Race Mode 1440px](./docs/screenshots/phase3/p3-01-race-mode-1440.png) | ![Race Thermal & Memory Stress](./docs/screenshots/phase3/p3-02-race-thermal-oom.png) |
+| ![Before Contact Sheet](./docs/screenshots/phase4/p4-before-contact-sheet.png) | ![After Contact Sheet](./docs/screenshots/phase4/p4-after-contact-sheet.png) |
 
-| Live Simulate — 10-Step Coding Agent + Hardware Telemetry | 3D Airflow View (Conceptual Fan & Convection) |
+### Flagship Exported 1080p30 & 9:16 Vertical Shorts MP4 Frames (Original ACE Music BGM + SA3 SFX/Fan + JA Narration)
+| Opening Product Reveal — PMREM Studio Aluminum (`1.2s`) | Synchronized Live Race — Syntax-Colored Agent Stream (`14.5s`) |
 | :---: | :---: |
-| ![Live Simulate Agent 1440px](./docs/screenshots/phase3/p3-03-simulate-agent-1440.png) | ![Airflow 3D View](./docs/screenshots/phase3/p3-04-simulate-airflow-3d.png) |
+| ![Phase 4 Intro](./docs/screenshots/phase4/p4-video-01-intro.png) | ![Phase 4 Live Race](./docs/screenshots/phase4/p4-video-04-live-race.png) |
 
-### Video Studio & Real Browser-Exported MP4 Frames (Mediabunny + WebCodecs + OfflineAudioContext)
-| Video Studio — 16:9 Hardware Race Editor (1440px) | Video Studio — 9:16 Vertical Shorts Preview |
+| Inside the Machine — Translucent X-Ray & Airflow (`20.2s`) | Final Result — Smartphone-Legible Verdict Banner (`26.5s`) |
 | :---: | :---: |
-| ![Video Studio 16:9](./docs/screenshots/phase3/p3-05-video-studio-1440.png) | ![Video Studio 9:16](./docs/screenshots/phase3/p3-06-video-studio-9x16.png) |
+| ![Phase 4 Inside X-Ray](./docs/screenshots/phase4/p4-video-05-inside-xray.png) | ![Phase 4 Verdict](./docs/screenshots/phase4/p4-video-06-verdict.png) |
 
-| Exported 1080p30 MP4 Frame — 3D Intro (`1.5s`) | Exported 1080p30 MP4 Frame — Synchronized Live Race (`14.0s`) |
+| 9:16 Vertical Shorts Contact Sheet (`720×1280`, 30s MP4) | 9:16 Vertical Verdict Frame (`26.5s`, SNS Safe Zones) |
 | :---: | :---: |
-| ![Exported MP4 Intro](./docs/screenshots/phase3/p3-video-frame-01-intro.png) | ![Exported MP4 Live Race](./docs/screenshots/phase3/p3-video-frame-02-live-race.png) |
+| ![Phase 4 9x16 Sheet](./docs/screenshots/phase4/p4-after-9x16-contact-sheet.png) | ![Phase 4 9x16 Verdict](./docs/screenshots/phase4/p4-video-07-vertical-verdict.png) |
 
-| Exported 1080p30 MP4 Frame — Memory, Thermal & Power (`22.0s`) | Exported 1080p30 MP4 Frame — Final Verdict (`26.5s`) |
+### Upgraded Interactive Cockpit & Quick-Export Video Studio
+| Translucent Smoked-Glass Thermal X-Ray View (1440px) | Video Studio — Quick Export, ACE Music BGM & Narration (1440px) |
 | :---: | :---: |
-| ![Exported MP4 Telemetry](./docs/screenshots/phase3/p3-video-frame-03-telemetry.png) | ![Exported MP4 Verdict](./docs/screenshots/phase3/p3-video-frame-04-verdict.png) |
+| ![Phase 4 Thermal X-Ray](./docs/screenshots/phase4/p4-02-race-thermal-xray-1440.png) | ![Phase 4 Video Studio](./docs/screenshots/phase4/p4-04-video-studio-1440.png) |
 
-| Exported 9:16 Vertical Shorts MP4 Frame (`7.0s`) | Mobile Race Mode (390px, Zero Overflow) |
-| :---: | :---: |
-| ![Exported 9:16 Vertical Frame](./docs/screenshots/phase3/p3-video-frame-05-vertical-9x16.png) | ![Mobile 390px](./docs/screenshots/phase3/p3-08-mobile-race-390.png) |
-
-> Raw exported `.mp4` binaries are intentionally kept out of Git to keep the repository lightweight. Every frame above was extracted via `ffmpeg` from actual browser-exported `1920×1080 @ 30fps (30.0s, H.264 + 48kHz stereo AAC)` and `720×1280 @ 30fps (15.0s, H.264 + AAC)` MP4 files rendered 100% client-side. Earlier Phase 1 & Phase 2 archives remain under [`docs/screenshots/`](./docs/screenshots/).
+> Raw exported `.mp4` binaries are intentionally kept out of Git. Every Phase 4 frame and contact sheet above was extracted via `ffmpeg` from actual browser-rendered `1920×1080 @ 30fps (30.04s, H.264 + 48kHz stereo AAC, mean -19.1 dB / peak -0.9 dBFS)` and `720×1280 @ 30fps (30.04s, H.264 + AAC)` MP4 files with zero server or FFmpeg runtime requirements. Earlier Phase 1–3 archives remain under [`docs/screenshots/`](./docs/screenshots/).
 
 ---
 
@@ -123,7 +120,9 @@ Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/
 
 ## Documentation
 
+- [Phase 4: Product Polish, Sound Design & Cinematic Video Engine](./docs/phase4-polish-and-audio.md)
 - [Phase 3: Live Simulation, Race Mode & Video Studio](./docs/phase3-simulation-and-video.md)
+- [Static Audio Asset Manifest (`public/assets/audio/manifest.json`)](./public/assets/audio/manifest.json)
 - [Architecture Overview](./docs/architecture.md)
 - [Implementation Plan](./docs/implementation-plan.md)
 - [Simulation Formulas & Known Limitations](./docs/simulation-formulas.md)

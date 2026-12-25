@@ -344,5 +344,41 @@ describe('Phase 3 Race Mode & Video Storyboard Integrity', () => {
         expect(d.height % 2).toBe(0);
       }
     }
+
+    // Phase 4: Hardware Race directs 9 choreographed scenes & detects airflow focus (Air vs Studio)
+    expect(sb.segments.length).toBe(9);
+    expect(sb.segments.map((s) => s.kind)).toEqual([
+      'intro',
+      'specs',
+      'workload',
+      'start',
+      'live_exec',
+      'inside',
+      'finish',
+      'verdict',
+      'outro',
+    ]);
+    expect(sb.dominantFocus).toBe('airflow');
+  });
+
+  it('validates all 23 Phase 4 static audio assets exist and fan dual-layer crossfade stays silent on fanless', () => {
+    const manifestPath = path.resolve(process.cwd(), 'public/assets/audio/manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
+      assets: Array<{ path: string; redistributable: boolean }>;
+    };
+    expect(manifest.assets.length).toBe(23);
+    for (const a of manifest.assets) {
+      expect(a.redistributable).toBe(true);
+      const fullPath = path.resolve(process.cwd(), 'public/assets/audio', a.path);
+      expect(fs.existsSync(fullPath), `Missing audio asset ${a.path}`).toBe(true);
+      expect(fs.statSync(fullPath).size).toBeGreaterThan(4096);
+    }
+
+    // Active fan low->high crossfade check
+    const low = computeFanAcousticParams(true, 20, 1200);
+    const high = computeFanAcousticParams(true, 90, 4200);
+    expect(high.highMix).toBeGreaterThan(low.highMix);
+    expect(high.gain).toBeGreaterThan(low.gain);
+    expect(computeFanAcousticParams(false, 90, 4200).gain).toBe(0);
   });
 });

@@ -1,5 +1,6 @@
 import type { Currency, Locale } from '@/types';
 import type { SimulationEvent, SimulationTimeline } from '@/sim';
+import type { BgmTrackId } from '@/audio/assetLoader';
 
 export type VideoTemplateId =
   | 'hardware_race'
@@ -30,6 +31,12 @@ export interface VideoExportSettings {
   enableFanAudio: boolean;
   enableSfx: boolean;
   enableBgm: boolean;
+  bgmTrack: BgmTrackId;
+  enableNarration: boolean;
+  bgmVolume: number;
+  sfxVolume: number;
+  fanVolume: number;
+  narrationVolume: number;
   showWatermark: boolean;
   background: VideoBackgroundStyle;
   cameraMotion: VideoCameraMotion;
@@ -43,10 +50,27 @@ export type VideoSceneKind =
   | 'intro'
   | 'specs'
   | 'workload'
+  | 'start'
   | 'live_exec'
+  | 'inside'
   | 'telemetry'
+  | 'finish'
   | 'verdict'
   | 'outro';
+
+export type InsideMachineFocus = 'memory' | 'thermal' | 'airflow' | 'bandwidth';
+
+export type VideoCameraPreset =
+  | 'product_reveal'
+  | 'contenders_orbit'
+  | 'workload_dolly'
+  | 'start_lock'
+  | 'race_side_by_side'
+  | 'xray_flythrough'
+  | 'thermal_closeup'
+  | 'finish_punch'
+  | 'verdict_sweep'
+  | 'outro_pull';
 
 export interface VideoSceneSegment {
   id: string;
@@ -60,7 +84,8 @@ export interface VideoSceneSegment {
   titleJa: string;
   caption: string;
   captionJa: string;
-  cameraPreset: 'hero_orbit' | 'specs_side' | 'work_push' | 'race_wide' | 'thermal_close' | 'verdict_sweep' | 'outro_pull';
+  cameraPreset: VideoCameraPreset;
+  insideFocus?: InsideMachineFocus;
 }
 
 export interface VideoExtractedEvent {
@@ -73,8 +98,10 @@ export interface VideoStoryboard {
   templateId: VideoTemplateId;
   durationSec: number;
   simDurationSec: number;
-  /** Uniform time-scale applied equally to ALL machines during live_exec */
+  /** Uniform time-scale applied equally to ALL machines during live execution (never distorted!) */
   timeScaleFactor: number;
+  /** Dominant physical phenomenon selected automatically from real simulation events */
+  dominantFocus: InsideMachineFocus;
   segments: VideoSceneSegment[];
   extractedEvents: VideoExtractedEvent[];
 }
@@ -157,6 +184,20 @@ export function resolveVideoDimensions(
   return { width: longSide, height: shortSide };
 }
 
+export function getRecommendedBgmForTemplate(templateId: VideoTemplateId): BgmTrackId {
+  switch (templateId) {
+    case 'hardware_race':
+      return 'hardware_race';
+    case 'cinematic_comparison':
+      return 'cinematic_technology';
+    case 'memory_stress':
+    case 'thermal_endurance':
+      return 'scientific_ambient';
+    case 'local_ai_agent':
+      return 'minimal_electronic';
+  }
+}
+
 export const DEFAULT_VIDEO_SETTINGS: VideoExportSettings = {
   templateId: 'hardware_race',
   aspectRatio: '16:9',
@@ -165,13 +206,19 @@ export const DEFAULT_VIDEO_SETTINGS: VideoExportSettings = {
   durationSec: 30,
   format: 'mp4',
   quality: 'high',
-  bitrateMbps: 8,
+  bitrateMbps: 10,
   locale: 'ja',
   currency: 'JPY',
   showCaptions: true,
   enableFanAudio: true,
   enableSfx: true,
-  enableBgm: false,
+  enableBgm: true,
+  bgmTrack: 'hardware_race',
+  enableNarration: false,
+  bgmVolume: 0.42,
+  sfxVolume: 0.7,
+  fanVolume: 0.72,
+  narrationVolume: 0.96,
   showWatermark: true,
   background: 'obsidian_studio',
   cameraMotion: 'dynamic',

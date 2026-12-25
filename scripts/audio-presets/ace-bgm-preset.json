@@ -1,0 +1,40 @@
+{
+  "defaults": {
+    "format": "wav",
+    "lyrics": "[Instrumental]"
+  },
+  "items": [
+    {
+      "id": "cinematic_technology",
+      "filename": "cinematic_technology_raw.wav",
+      "seconds": 64,
+      "bpm": 108,
+      "seed": 7101,
+      "prompt": "Sleek cinematic technology instrumental, refined warm analog synth arpeggio, deep controlled sub-bass, subtle delicate felt piano harmonics, clean modern industrial design product showcase mood, gradually building composed tension, wide airy studio mix, strictly instrumental, no vocals"
+    },
+    {
+      "id": "hardware_race",
+      "filename": "hardware_race_raw.wav",
+      "seconds": 64,
+      "bpm": 124,
+      "seed": 7102,
+      "prompt": "Modern rhythmic electronic hardware showcase instrumental, crisp driving muted synth bassline, clean precise percussion groove, sleek futuristic motorsport garage and technical comparison energy, open clean midrange leaving space for narration and sound effects, polished studio production, strictly instrumental, no vocals"
+    },
+    {
+      "id": "scientific_ambient",
+      "filename": "scientific_ambient_raw.wav",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 7103,
+      "prompt": "Calm scientific laboratory ambient electronic instrumental, warm evolving analog synthesizer pads, delicate crystalline glass mallet textures, soft minimal rhythmic pulse, composed intellectual documentary mood for hardware analysis, clean spacious stereo mix, strictly instrumental, no vocals"
+    },
+    {
+      "id": "minimal_electronic",
+      "filename": "minimal_electronic_raw.wav",
+      "seconds": 36,
+      "bpm": 118,
+      "seed": 7104,
+      "prompt": "Minimalist crisp modern electronic instrumental for short-form tech showcase, clean articulated synth plucks, agile dry light beat, sleek modern studio aesthetic, energetic yet uncluttered and refined, strictly instrumental, no vocals"
+    }
+  ]
+}

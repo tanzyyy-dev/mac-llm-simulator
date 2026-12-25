@@ -1,0 +1,121 @@
+{
+  "defaults": {
+    "dit": "sm-sfx",
+    "decoder": "same-s",
+    "dit_dtype": "fp16",
+    "steps": 8,
+    "seed": 4201,
+    "cfg": 1.0,
+    "free_models": true
+  },
+  "items": [
+    {
+      "id": "ui_tap",
+      "category": "ui",
+      "title": "Minimalist tactile glass/aluminum click",
+      "filename": "ui_tap.wav",
+      "seconds": 1.5,
+      "seed": 4201,
+      "prompt": "Single ultra-clean minimalist tactile glass and anodized aluminum click, crisp soft precision switch tap, very short decay, isolated quiet studio Foley, no music, no speech."
+    },
+    {
+      "id": "sim_start",
+      "category": "simulation",
+      "title": "Simulation ignition chime",
+      "filename": "sim_start.wav",
+      "seconds": 2.5,
+      "seed": 4202,
+      "prompt": "Refined modern workstation startup harmonic chime, subtle deep warm sub-bass pulse with crisp clean glass bell shimmer, precision scientific hardware power on, isolated studio sound, no music, no speech."
+    },
+    {
+      "id": "model_loaded",
+      "category": "simulation",
+      "title": "Model weights loaded confirmation",
+      "filename": "model_loaded.wav",
+      "seconds": 2.0,
+      "seed": 4203,
+      "prompt": "Clean delicate two-note crystalline glass harmonic confirmation tone, subtle polished metallic overtone, high-end laboratory instrument ready chime, short clean tail, no music, no speech."
+    },
+    {
+      "id": "tool_tick",
+      "category": "simulation",
+      "title": "Agent tool execution soft pulse",
+      "filename": "tool_tick.wav",
+      "seconds": 1.5,
+      "seed": 4204,
+      "prompt": "Subtle precision mechanical relay micro-click with gentle soft electronic telemetry blip, clean studio hardware indicator, minimal and refined, no music, no speech."
+    },
+    {
+      "id": "pressure_warn",
+      "category": "simulation",
+      "title": "Memory pressure / swap alert",
+      "filename": "pressure_warn.wav",
+      "seconds": 2.5,
+      "seed": 4205,
+      "prompt": "Restrained warm low-mid sonar pulse warning tone, soft rhythmic technical monitor caution indicator, smooth resonant synth ping without harshness, no music, no speech."
+    },
+    {
+      "id": "oom_alert",
+      "category": "simulation",
+      "title": "Out of memory hardware fault",
+      "filename": "oom_alert.wav",
+      "seconds": 2.5,
+      "seed": 4206,
+      "prompt": "Deep controlled muffled low-frequency power-down thud followed by a crisp muted descending double technical alert tone, workstation halt sound, clean studio recording, no music, no speech."
+    },
+    {
+      "id": "task_complete",
+      "category": "simulation",
+      "title": "Task completion harmonic resolve",
+      "filename": "task_complete.wav",
+      "seconds": 3.0,
+      "seed": 4207,
+      "prompt": "Elegant polished ascending harmonic chord chime, crystalline glass and warm soft vibraphone overtone resolving smoothly, refined flagship hardware completion cue, no music, no speech."
+    },
+    {
+      "id": "cine_reveal",
+      "category": "cinematic",
+      "title": "Product reveal sub-bass swell",
+      "filename": "cine_reveal.wav",
+      "seconds": 4.0,
+      "seed": 4208,
+      "prompt": "Deep controlled cinematic hardware product reveal swell, smooth warm sub-bass rise with sleek brushed aluminum shimmer, premium minimalist keynote opening sound design, no music, no speech."
+    },
+    {
+      "id": "cine_whoosh",
+      "category": "cinematic",
+      "title": "Sleek camera transition whoosh",
+      "filename": "cine_whoosh.wav",
+      "seconds": 2.0,
+      "seed": 4209,
+      "prompt": "Smooth sleek minimalist aerodynamic air and glass camera transition whoosh, refined stereo sweep for high-end technology documentary cut, clean and tight, no music, no speech."
+    },
+    {
+      "id": "cine_verdict",
+      "category": "cinematic",
+      "title": "Final benchmark verdict hit",
+      "filename": "cine_verdict.wav",
+      "seconds": 3.5,
+      "seed": 4210,
+      "prompt": "Refined decisive deep cinematic bass impact hit with clean bright glass harmonic ring out, sleek engineering benchmark result reveal sound design, balanced dynamics, no distortion, no music, no speech."
+    },
+    {
+      "id": "fan_low_raw",
+      "category": "fan",
+      "title": "Low RPM workstation cooling fan airflow",
+      "filename": "fan_low_raw.wav",
+      "seconds": 8.0,
+      "seed": 4211,
+      "prompt": "Quiet precision desktop aluminum workstation cooling fan running steadily at low RPM, gentle soft laminar airflow hum, smooth warm low-frequency air movement, steady continuous realistic studio recording, no clicking, no rattling, no music, no speech."
+    },
+    {
+      "id": "fan_high_raw",
+      "category": "fan",
+      "title": "High RPM GPU load blower fan exhaust",
+      "filename": "fan_high_raw.wav",
+      "seconds": 8.0,
+      "seed": 4212,
+      "prompt": "High-speed precision compact workstation blower cooling fan running steadily under heavy compute load, smooth rushing laminar air exhaust through aluminum vents with consistent subtle turbine whirring hum, realistic close-up acoustic recording, continuous steady texture, no clicks, no music, no speech."
+    }
+  ]
+}

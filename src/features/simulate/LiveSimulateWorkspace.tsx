@@ -14,6 +14,7 @@ import type { HardwareViewMode } from '@/scene/MacProductViewer';
 import { Fallback2DWorkspace } from '@/scene/Fallback2DWorkspace';
 import { MultimodalPreviewCanvas } from './MultimodalPreviewCanvas';
 import { MacQuickSelector } from './MacQuickSelector';
+import { SyntaxStreamBox } from './SyntaxStreamBox';
 import { ConfidenceBadge, StatusBadge } from '@/components/common/Badges';
 import {
   Activity,
@@ -749,27 +750,14 @@ export function LiveSimulateWorkspace({
                           {snapshot.contextTokens.toLocaleString()}
                         </span>
                       </div>
-                      <pre className="max-h-[165px] overflow-y-auto font-mono text-xs leading-relaxed whitespace-pre-wrap text-zinc-100">
-                        {streamedOutput ||
-                          (snapshot.phase === 'model_load'
-                            ? isJa
-                              ? '[SSDからモデルウェイトをユニファイドメモリへロード中…]'
-                              : '[Loading model weights from NVMe SSD into unified memory…]'
-                            : snapshot.phase === 'prefill' || snapshot.phase === 'input_processing'
-                              ? isJa
-                                ? '[プロンプト Prefill 処理中 — TTFT 計測中…]'
-                                : '[Processing prompt prefill — measuring TTFT…]'
-                              : snapshot.phase === 'tool_execution'
-                                ? isJa
-                                  ? `[ローカルツール実行中: ${activeStep?.toolName ?? 'tool'} — LLM推論とは独立]`
-                                  : `[Running local tool: ${activeStep?.toolName ?? 'tool'} — separate from LLM tok/s]`
-                                : isJa
-                                  ? '「実行」を押すと仮想Mac上のストリーミング推論を開始します。'
-                                  : 'Press Run to start live simulated token streaming.')}
-                        {isPlaying && snapshot.phase === 'decode' && (
-                          <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-sky-400 align-middle" />
-                        )}
-                      </pre>
+                      <SyntaxStreamBox
+                        timeline={timeline}
+                        snapshot={snapshot}
+                        streamText={streamedOutput}
+                        isPlaying={isPlaying}
+                        locale={locale}
+                        heightClass="max-h-[165px]"
+                      />
                     </div>
                   </div>
 

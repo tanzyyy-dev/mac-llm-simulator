@@ -17,6 +17,7 @@ import type { HardwareViewMode } from '@/scene/MacProductViewer';
 import { Fallback2DWorkspace } from '@/scene/Fallback2DWorkspace';
 import { MacQuickSelector } from '@/features/simulate/MacQuickSelector';
 import { MultimodalPreviewCanvas } from '@/features/simulate/MultimodalPreviewCanvas';
+import { SyntaxStreamBox } from '@/features/simulate/SyntaxStreamBox';
 import { StatusBadge } from '@/components/common/Badges';
 import { formatPrice } from '@/utils/formatters';
 import {
@@ -459,29 +460,34 @@ export function RaceWorkspace({
                 </span>
                 <span className="shrink-0 text-zinc-500">Ctx {snap.contextTokens.toLocaleString()}</span>
               </div>
-              <pre className="flex-1 overflow-y-auto font-mono text-xs leading-relaxed whitespace-pre-wrap text-zinc-200">
-                {stream ||
-                  (snap.phase === 'model_load'
-                    ? isJa
-                      ? `[SSDロード中… ${tl.summary.modelLoadSec.toFixed(1)}s]`
-                      : `[Loading from SSD… ${tl.summary.modelLoadSec.toFixed(1)}s]`
-                    : snap.phase === 'prefill' || snap.phase === 'input_processing'
-                      ? isJa
-                        ? `[Prefill 処理中 — コンテキスト ${snap.contextTokens.toLocaleString()} tok · KV ${snap.memoryBreakdown.kvCacheGiB.toFixed(2)} GiB]`
-                        : `[Prefill — ${snap.contextTokens.toLocaleString()} ctx tok · KV ${snap.memoryBreakdown.kvCacheGiB.toFixed(2)} GiB]`
-                      : isJa
-                        ? '「レース開始」で同時ストリーミングを開始'
-                        : 'Press Start Race for synchronized streaming')}
-                {isPlaying && snap.phase === 'decode' && (
-                  <span className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-sky-400 align-middle" />
-                )}
-              </pre>
+              <SyntaxStreamBox
+                timeline={tl}
+                snapshot={snap}
+                streamText={stream}
+                isPlaying={isPlaying}
+                locale={locale}
+                heightClass="h-[112px]"
+                emptyPrompt={
+                  isJa
+                    ? '「レース開始」で同時ストリーミングを開始'
+                    : 'Press Start Race for synchronized streaming'
+                }
+              />
             </div>
           )}
 
-          {/* Compact Live Hardware Telemetry Grid */}
+          {/* Compact Live Hardware Telemetry Grid (event-guided visual alerts) */}
           <div className="grid grid-cols-4 gap-1.5 font-mono text-xs">
-            <div className="lab-inset p-2">
+            <div
+              className={cn(
+                'lab-inset p-2 transition-colors',
+                snap.memoryPressure === 'oom'
+                  ? 'border-rose-500/70 bg-rose-500/10'
+                  : snap.swapUsageGiB > 0
+                    ? 'border-amber-500/60 bg-amber-500/10'
+                    : '',
+              )}
+            >
               <div className="text-zinc-500">RAM</div>
               <div className="font-bold tabular-nums">
                 {snap.memoryUsageGiB.toFixed(1)}/{snap.physicalMemoryGiB}G
@@ -501,7 +507,12 @@ export function RaceWorkspace({
               </div>
             </div>
 
-            <div className="lab-inset p-2">
+            <div
+              className={cn(
+                'lab-inset p-2 transition-colors',
+                snap.thermalThrottleFactor < 0.98 && 'border-amber-500/60 bg-amber-500/10',
+              )}
+            >
               <div className="flex items-center gap-1 text-zinc-500">
                 <Thermometer className="h-3 w-3 text-amber-500" />
                 <span>Temp*</span>

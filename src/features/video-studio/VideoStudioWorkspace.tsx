@@ -2,11 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MacFamily, SocSpec } from '@/schemas';
 import type { LoadedDatasets, WorkloadSimulationResult } from '@/types';
 import { buildRaceSimulation, buildSimulationTimeline, getStateAtTime } from '@/sim';
+import { BGM_TRACKS, type BgmTrackId } from '@/audio/assetLoader';
 import {
   buildVideoStoryboard,
   detectVideoCapabilities,
   evaluateStoryboardAtTime,
   exportSimulationVideo,
+  getRecommendedBgmForTemplate,
   OffscreenVideo3DStage,
   renderCompositeVideoFrame,
   resolveVideoDimensions,
@@ -24,12 +26,16 @@ import { buildConfigFromSelection, useLabStore } from '@/stores/useLabStore';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Cpu,
   Download,
   Film,
   Flame,
   HardDrive,
   Layers,
+  Mic,
+  Music,
   Pause,
   Play,
   RotateCcw,
@@ -145,6 +151,7 @@ export function VideoStudioWorkspace({
   const [exportProgress, setExportProgress] = useState<VideoRenderProgress | null>(null);
   const [exportResult, setExportResult] = useState<VideoExportResult | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   // Probe real runtime browser WebCodecs / Mediabunny capabilities
@@ -321,6 +328,7 @@ export function VideoStudioWorkspace({
       socA: timelineA.soc,
       macFamilyB: timelineB?.macFamily ?? null,
       socB: timelineB?.soc ?? null,
+      storyboard,
     });
     preview3DRef.current = stage;
     return () => {
@@ -331,7 +339,7 @@ export function VideoStudioWorkspace({
     previewDims.width,
     previewDims.height,
     videoSettings.aspectRatio,
-    storyboard.durationSec,
+    storyboard,
     videoSettings.cameraMotion,
     videoSettings.background,
     timelineA.macFamily,
@@ -356,9 +364,13 @@ export function VideoStudioWorkspace({
     const snapB = timelineB ? getStateAtTime(timelineB, simTimeSec) : null;
     const stage3D = preview3DRef.current;
     if (stage3D?.hasWebGL) {
-      const shiftUp =
-        segment.kind !== 'intro' && segment.kind !== 'outro' && segment.kind !== 'workload';
-      stage3D.renderAtTime(previewTimeSec, snapA, snapB, segment.kind === 'telemetry', shiftUp);
+      stage3D.renderAtTime(
+        previewTimeSec,
+        snapA,
+        snapB,
+        segment.kind,
+        segment.insideFocus ?? storyboard.dominantFocus,
+      );
     }
 
     renderCompositeVideoFrame({
@@ -526,7 +538,10 @@ export function VideoStudioWorkspace({
                   type="button"
                   data-testid={`video-template-${tpl.id}`}
                   onClick={() => {
-                    updateVideoSettings({ templateId: tpl.id });
+                    updateVideoSettings({
+                      templateId: tpl.id,
+                      bgmTrack: getRecommendedBgmForTemplate(tpl.id),
+                    });
                     if (tpl.id === 'local_ai_agent') setVideoSourceMode('single');
                     else if (tpl.prefersDual) setVideoSourceMode('race');
                   }}
@@ -796,13 +811,19 @@ export function VideoStudioWorkspace({
           )}
         </div>
 
-        {/* RIGHT INSPECTOR (3 COLS): EXPORT SETTINGS & RENDER PIPELINE */}
+        {/* RIGHT INSPECTOR (3 COLS): QUICK EXPORT + ADVANCED SETTINGS */}
         <div className="lab-panel flex flex-col gap-3 p-3.5 lg:col-span-3">
-          <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-zinc-500">
-            <Sliders className="h-3.5 w-3.5 text-sky-500" />
-            <span>{isJa ? '出力設定 & レンダリング' : 'Export Settings'}</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-zinc-500">
+              <Sliders className="h-3.5 w-3.5 text-sky-500" />
+              <span>{isJa ? 'クイック出力設定' : 'Quick Export'}</span>
+            </div>
+            <span className="font-mono text-xs text-sky-500">
+              {storyboard.dominantFocus.toUpperCase()} FOCUS
+            </span>
           </div>
 
+          {/* Core Quick Settings (Resolution, Duration, BGM Track, Narration) */}
           <div className="grid grid-cols-2 gap-2 text-xs">
             <label className="flex flex-col gap-1">
               <span className="text-zinc-500">{isJa ? '解像度' : 'Resolution'}</span>
@@ -827,19 +848,6 @@ export function VideoStudioWorkspace({
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-zinc-500">FPS</span>
-              <select
-                data-testid="video-fps-select"
-                value={videoSettings.fps}
-                onChange={(e) => updateVideoSettings({ fps: Number(e.target.value) as 30 | 60 })}
-                className="lab-inset px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
-              >
-                <option value={30}>30 fps</option>
-                <option value={60}>60 fps</option>
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1">
               <span className="text-zinc-500">{isJa ? '動画尺' : 'Duration'}</span>
               <select
                 data-testid="video-duration-select"
@@ -851,122 +859,230 @@ export function VideoStudioWorkspace({
                 }}
                 className="lab-inset px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
               >
-                <option value={15}>15s</option>
+                <option value={15}>15s (Shorts)</option>
                 <option value={30}>30s (Default)</option>
-                <option value={60}>60s</option>
+                <option value={60}>60s (Full)</option>
                 <option value="custom">{videoSettings.durationSec}s (Custom)</option>
               </select>
             </label>
-
-            <label className="flex flex-col gap-1">
-              <span className="text-zinc-500">{isJa ? 'フォーマット' : 'Format'}</span>
-              <select
-                data-testid="video-format-select"
-                value={videoSettings.format}
-                onChange={(e) => updateVideoSettings({ format: e.target.value as VideoFormat })}
-                className="lab-inset px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
-              >
-                <option value="mp4" disabled={Boolean(caps && !caps.mp4Supported)}>
-                  MP4 {caps && !caps.mp4Supported ? '(Unsupported)' : ''}
-                </option>
-                <option value="webm" disabled={Boolean(caps && !caps.webmSupported)}>
-                  WebM {caps && !caps.webmSupported ? '(Unsupported)' : ''}
-                </option>
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1">
-              <span className="text-zinc-500">{isJa ? '背景スタイル' : 'Background'}</span>
-              <select
-                value={videoSettings.background}
-                onChange={(e) =>
-                  updateVideoSettings({ background: e.target.value as VideoBackgroundStyle })
-                }
-                className="lab-inset px-2 py-1.5 text-xs text-zinc-900 dark:text-white"
-              >
-                <option value="obsidian_studio">Obsidian Studio</option>
-                <option value="graphite_lab">Graphite Lab</option>
-                <option value="silver_gallery">Silver Gallery</option>
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1">
-              <span className="text-zinc-500">{isJa ? 'カメラ演出' : 'Camera'}</span>
-              <select
-                value={videoSettings.cameraMotion}
-                onChange={(e) =>
-                  updateVideoSettings({ cameraMotion: e.target.value as VideoCameraMotion })
-                }
-                className="lab-inset px-2 py-1.5 text-xs text-zinc-900 dark:text-white"
-              >
-                <option value="dynamic">Dynamic Orbit</option>
-                <option value="subtle">Subtle Drift</option>
-                <option value="static">Static Frame</option>
-              </select>
-            </label>
           </div>
 
-          {/* Custom Duration & Bitrate Sliders */}
-          <div className="space-y-2 text-xs">
-            <label className="flex flex-col gap-1">
-              <div className="flex justify-between">
-                <span className="text-zinc-500">{isJa ? 'カスタム秒数' : 'Custom Length'}</span>
-                <span className="font-mono font-bold">{videoSettings.durationSec}s</span>
-              </div>
+          {/* Original AI BGM Track Selector */}
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="flex items-center gap-1.5 text-zinc-500">
+              <Music className="h-3.5 w-3.5 text-violet-400" />
+              {isJa ? 'オリジナルBGM (ACE Music)' : 'Original BGM Track'}
+            </span>
+            <select
+              data-testid="video-bgm-select"
+              value={videoSettings.enableBgm ? videoSettings.bgmTrack : 'none'}
+              onChange={(e) => {
+                const v = e.target.value as BgmTrackId;
+                updateVideoSettings({
+                  bgmTrack: v,
+                  enableBgm: v !== 'none',
+                });
+              }}
+              className="lab-inset px-2 py-1.5 text-xs text-zinc-900 dark:text-white"
+            >
+              {BGM_TRACKS.map((tr) => (
+                <option key={tr.id} value={tr.id}>
+                  {isJa ? tr.labelJa : tr.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {/* Studio Narration + Core Audio Toggles */}
+          <div className="grid grid-cols-2 gap-1.5 text-xs">
+            <label
+              className={cn(
+                'lab-inset col-span-2 flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2',
+                videoSettings.enableNarration && 'border-violet-500/60 bg-violet-500/10',
+              )}
+            >
+              <span className="flex items-center gap-1.5 font-medium">
+                <Mic className="h-3.5 w-3.5 text-violet-400" />
+                {isJa
+                  ? '日本語ナレーション（自動ダッキング）'
+                  : 'JA Studio Narration (Auto-Ducking)'}
+              </span>
               <input
-                type="range"
-                min={8}
-                max={90}
-                step={1}
-                value={videoSettings.durationSec}
-                onChange={(e) => updateVideoSettings({ durationSec: Number(e.target.value) })}
+                type="checkbox"
+                data-testid="video-narration-toggle"
+                checked={videoSettings.enableNarration}
+                onChange={(e) => updateVideoSettings({ enableNarration: e.target.checked })}
                 className="accent-violet-500"
               />
             </label>
-            <label className="flex flex-col gap-1">
-              <div className="flex justify-between">
-                <span className="text-zinc-500">{isJa ? '映像ビットレート' : 'Video Bitrate'}</span>
-                <span className="font-mono font-bold">{videoSettings.bitrateMbps} Mbps</span>
-              </div>
+            <label className="lab-inset flex cursor-pointer items-center gap-2 px-2 py-1.5">
               <input
-                type="range"
-                min={2}
-                max={24}
-                step={1}
-                value={videoSettings.bitrateMbps}
-                onChange={(e) => updateVideoSettings({ bitrateMbps: Number(e.target.value) })}
+                type="checkbox"
+                checked={videoSettings.enableFanAudio}
+                onChange={(e) => updateVideoSettings({ enableFanAudio: e.target.checked })}
                 className="accent-sky-500"
               />
+              <span className="truncate">{isJa ? '疑似ファン音' : 'Fan Acoustics'}</span>
+            </label>
+            <label className="lab-inset flex cursor-pointer items-center gap-2 px-2 py-1.5">
+              <input
+                type="checkbox"
+                checked={videoSettings.enableSfx}
+                onChange={(e) => updateVideoSettings({ enableSfx: e.target.checked })}
+                className="accent-sky-500"
+              />
+              <span className="truncate">{isJa ? 'シネマ効果音' : 'Cinematic SFX'}</span>
             </label>
           </div>
 
-          {/* Audio & Overlay Toggles */}
-          <div className="grid grid-cols-2 gap-1.5 text-xs">
-            {(
-              [
-                ['showCaptions', isJa ? 'テロップ表示' : 'Captions'],
-                ['enableFanAudio', isJa ? '疑似ファン音' : 'Fan Audio'],
-                ['enableSfx', isJa ? 'イベント効果音' : 'Event SFX'],
-                ['enableBgm', isJa ? 'アンビエントBGM' : 'Ambient BGM'],
-                ['showThermalMetrics', isJa ? '熱/ファン指標' : 'Thermal/Fan'],
-                ['showPowerMetrics', isJa ? '電力指標' : 'Power Watts'],
-                ['showWatermark', isJa ? 'ブランドロゴ' : 'Brand Logo'],
-              ] as const
-            ).map(([key, label]) => (
-              <label
-                key={key}
-                className="lab-inset flex cursor-pointer items-center gap-2 px-2 py-1.5"
-              >
-                <input
-                  type="checkbox"
-                  checked={videoSettings[key]}
-                  onChange={(e) => updateVideoSettings({ [key]: e.target.checked })}
-                  className="accent-violet-500"
-                />
-                <span className="truncate">{label}</span>
-              </label>
-            ))}
-          </div>
+          {/* Collapsible Advanced Settings */}
+          <button
+            type="button"
+            data-testid="video-advanced-toggle"
+            onClick={() => setShowAdvanced((v) => !v)}
+            className="flex items-center justify-between rounded border border-zinc-200/80 px-2.5 py-1.5 text-xs font-semibold text-zinc-600 transition hover:text-zinc-900 dark:border-white/10 dark:text-zinc-300 dark:hover:text-white"
+          >
+            <span>{isJa ? '詳細設定（FPS・画質・音量バランス）' : 'Advanced Settings (FPS, Mix, Camera)'}</span>
+            {showAdvanced ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+
+          {showAdvanced && (
+            <div className="space-y-2.5 rounded-lg border border-zinc-200/70 p-2.5 text-xs dark:border-white/10">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-zinc-500">FPS</span>
+                  <select
+                    data-testid="video-fps-select"
+                    value={videoSettings.fps}
+                    onChange={(e) => updateVideoSettings({ fps: Number(e.target.value) as 30 | 60 })}
+                    className="lab-inset px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
+                  >
+                    <option value={30}>30 fps</option>
+                    <option value={60}>60 fps</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-zinc-500">{isJa ? 'フォーマット' : 'Format'}</span>
+                  <select
+                    data-testid="video-format-select"
+                    value={videoSettings.format}
+                    onChange={(e) => updateVideoSettings({ format: e.target.value as VideoFormat })}
+                    className="lab-inset px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-white"
+                  >
+                    <option value="mp4" disabled={Boolean(caps && !caps.mp4Supported)}>
+                      MP4 {caps && !caps.mp4Supported ? '(Unsupported)' : ''}
+                    </option>
+                    <option value="webm" disabled={Boolean(caps && !caps.webmSupported)}>
+                      WebM {caps && !caps.webmSupported ? '(Unsupported)' : ''}
+                    </option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-zinc-500">{isJa ? '背景スタイル' : 'Studio'}</span>
+                  <select
+                    value={videoSettings.background}
+                    onChange={(e) =>
+                      updateVideoSettings({ background: e.target.value as VideoBackgroundStyle })
+                    }
+                    className="lab-inset px-2 py-1.5 text-xs text-zinc-900 dark:text-white"
+                  >
+                    <option value="obsidian_studio">Obsidian Studio</option>
+                    <option value="graphite_lab">Graphite Lab</option>
+                    <option value="silver_gallery">Silver Gallery</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-zinc-500">{isJa ? 'カメラ演出' : 'Camera'}</span>
+                  <select
+                    value={videoSettings.cameraMotion}
+                    onChange={(e) =>
+                      updateVideoSettings({ cameraMotion: e.target.value as VideoCameraMotion })
+                    }
+                    className="lab-inset px-2 py-1.5 text-xs text-zinc-900 dark:text-white"
+                  >
+                    <option value="dynamic">Dynamic Director</option>
+                    <option value="subtle">Subtle Drift</option>
+                    <option value="static">Static Frame</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="flex flex-col gap-0.5">
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">{isJa ? 'カスタム秒数' : 'Custom Length'}</span>
+                    <span className="font-mono font-bold">{videoSettings.durationSec}s</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={8}
+                    max={90}
+                    step={1}
+                    value={videoSettings.durationSec}
+                    onChange={(e) => updateVideoSettings({ durationSec: Number(e.target.value) })}
+                    className="accent-violet-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-0.5">
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">{isJa ? 'ビットレート' : 'Bitrate'}</span>
+                    <span className="font-mono font-bold">{videoSettings.bitrateMbps} Mbps</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={2}
+                    max={24}
+                    step={1}
+                    value={videoSettings.bitrateMbps}
+                    onChange={(e) => updateVideoSettings({ bitrateMbps: Number(e.target.value) })}
+                    className="accent-sky-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-0.5">
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">{isJa ? 'BGM 音量' : 'BGM Mix'}</span>
+                    <span className="font-mono">{Math.round(videoSettings.bgmVolume * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.1}
+                    max={0.8}
+                    step={0.05}
+                    value={videoSettings.bgmVolume}
+                    onChange={(e) => updateVideoSettings({ bgmVolume: Number(e.target.value) })}
+                    className="accent-violet-500"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5">
+                {(
+                  [
+                    ['showCaptions', isJa ? 'テロップ' : 'Captions'],
+                    ['showThermalMetrics', isJa ? '熱/ファン' : 'Thermal/Fan'],
+                    ['showPowerMetrics', isJa ? '消費電力' : 'Power Watts'],
+                    ['showWatermark', isJa ? 'ロゴ表記' : 'Brand Logo'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <label
+                    key={key}
+                    className="lab-inset flex cursor-pointer items-center gap-1.5 px-2 py-1"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={videoSettings[key]}
+                      onChange={(e) => updateVideoSettings({ [key]: e.target.checked })}
+                      className="accent-violet-500"
+                    />
+                    <span className="truncate">{label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Scientific Honesty Disclosure Reminder */}
           <div className="rounded-lg border border-sky-500/30 bg-sky-500/8 p-2.5 text-xs leading-relaxed text-sky-700 dark:text-sky-200">

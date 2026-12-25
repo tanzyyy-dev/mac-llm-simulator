@@ -80,9 +80,14 @@ export async function exportSimulationVideo(
     socA: timelineA.soc,
     macFamilyB: timelineB?.macFamily ?? null,
     socB: timelineB?.soc ?? null,
+    storyboard,
   });
 
-  const wantsAudio = settings.enableFanAudio || settings.enableSfx || settings.enableBgm;
+  const wantsAudio =
+    settings.enableFanAudio ||
+    settings.enableSfx ||
+    (settings.enableBgm && settings.bgmTrack !== 'none') ||
+    settings.enableNarration;
   const useMediabunny =
     caps.webCodecsSupported &&
     ((settings.format === 'mp4' && Boolean(caps.mp4VideoCodec)) ||
@@ -120,10 +125,20 @@ export async function exportSimulationVideo(
           sampleRate: 48000,
           timelineA,
           timelineB,
+          storyboard,
           mapVideoTimeToSimTime: (vt) => evaluateStoryboardAtTime(storyboard, vt).simTimeSec,
           enableFanAudio: settings.enableFanAudio,
           enableSfx: settings.enableSfx,
           enableBgm: settings.enableBgm,
+          bgmTrack: settings.bgmTrack,
+          enableNarration: settings.enableNarration,
+          locale: settings.locale,
+          levels: {
+            bgm: settings.bgmVolume,
+            cinematicSfx: settings.sfxVolume,
+            fan: settings.fanVolume,
+            narration: settings.narrationVolume,
+          },
         });
         if (signal?.aborted) throw new DOMException('Video export canceled', 'AbortError');
       }
@@ -179,9 +194,13 @@ export async function exportSimulationVideo(
         const snapB = timelineB ? getStateAtTime(timelineB, simTimeSec) : null;
 
         if (stage3D.hasWebGL) {
-          const shiftUp =
-            segment.kind !== 'intro' && segment.kind !== 'outro' && segment.kind !== 'workload';
-          stage3D.renderAtTime(videoSec, snapA, snapB, segment.kind === 'telemetry', shiftUp);
+          stage3D.renderAtTime(
+            videoSec,
+            snapA,
+            snapB,
+            segment.kind,
+            segment.insideFocus ?? storyboard.dominantFocus,
+          );
         }
         renderCompositeVideoFrame({
           ctx,
@@ -295,10 +314,20 @@ export async function exportSimulationVideo(
           sampleRate: 48000,
           timelineA,
           timelineB,
+          storyboard,
           mapVideoTimeToSimTime: (vt) => evaluateStoryboardAtTime(storyboard, vt).simTimeSec,
           enableFanAudio: settings.enableFanAudio,
           enableSfx: settings.enableSfx,
           enableBgm: settings.enableBgm,
+          bgmTrack: settings.bgmTrack,
+          enableNarration: settings.enableNarration,
+          locale: settings.locale,
+          levels: {
+            bgm: settings.bgmVolume,
+            cinematicSfx: settings.sfxVolume,
+            fan: settings.fanVolume,
+            narration: settings.narrationVolume,
+          },
         });
         liveAudioCtx = new AudioContext({ sampleRate: 48000 });
         const dest = liveAudioCtx.createMediaStreamDestination();
@@ -356,9 +385,13 @@ export async function exportSimulationVideo(
         const snapA = getStateAtTime(timelineA, simTimeSec);
         const snapB = timelineB ? getStateAtTime(timelineB, simTimeSec) : null;
         if (stage3D.hasWebGL) {
-          const shiftUp =
-            segment.kind !== 'intro' && segment.kind !== 'outro' && segment.kind !== 'workload';
-          stage3D.renderAtTime(clampedSec, snapA, snapB, segment.kind === 'telemetry', shiftUp);
+          stage3D.renderAtTime(
+            clampedSec,
+            snapA,
+            snapB,
+            segment.kind,
+            segment.insideFocus ?? storyboard.dominantFocus,
+          );
         }
         renderCompositeVideoFrame({
           ctx,

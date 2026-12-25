@@ -342,9 +342,29 @@ function SchematicInternals({
         <meshStandardMaterial color="#1F242D" metalness={0.55} roughness={0.38} />
       </RoundedBox>
 
-      {/* Thermal Solution */}
+      {/* Thermal Solution — Copper Heatpipes + Dual Blowers (or Passive Graphite Spreader) */}
       {hasFan ? (
         <>
+          <mesh position={[0, 0.072, -0.07]}>
+            <boxGeometry args={[1.08, 0.016, 0.044]} />
+            <meshStandardMaterial
+              color="#B8734A"
+              emissive={viewMode === 'thermal' ? tempToThermalColor(dieTemp - 10) : '#000000'}
+              emissiveIntensity={viewMode === 'thermal' ? 0.55 : 0}
+              metalness={0.92}
+              roughness={0.22}
+            />
+          </mesh>
+          <mesh position={[0, 0.072, 0.07]}>
+            <boxGeometry args={[1.08, 0.016, 0.044]} />
+            <meshStandardMaterial
+              color="#B8734A"
+              emissive={viewMode === 'thermal' ? tempToThermalColor(dieTemp - 12) : '#000000'}
+              emissiveIntensity={viewMode === 'thermal' ? 0.45 : 0}
+              metalness={0.92}
+              roughness={0.22}
+            />
+          </mesh>
           {renderBlower(fanLeftRef, -0.55)}
           {dualFan && renderBlower(fanRightRef, 0.55)}
         </>
@@ -352,8 +372,8 @@ function SchematicInternals({
         <RoundedBox args={[1.12, 0.014, 0.56]} radius={0.005} smoothness={2} position={[0, 0.072, 0]}>
           <meshStandardMaterial
             color="#27272A"
-            emissive={viewMode === 'thermal' ? tempToThermalColor(dieTemp - 14) : '#000000'}
-            emissiveIntensity={viewMode === 'thermal' ? 0.5 : 0}
+            emissive={viewMode === 'thermal' ? tempToThermalColor(dieTemp - 10) : '#000000'}
+            emissiveIntensity={viewMode === 'thermal' ? 0.6 : 0}
             metalness={0.88}
             roughness={0.22}
             transparent
@@ -406,8 +426,8 @@ export function MacProductViewer({
   const isXray = hardwareViewMode === 'xray';
   const isAirflow = hardwareViewMode === 'airflow';
   const showInternals = exploded || isXray || isThermal || isAirflow;
-  const shellTransparent = exploded || isXray || isAirflow;
-  const shellOpacity = isXray ? 0.22 : isAirflow ? 0.34 : exploded ? 0.46 : 1;
+  const shellTransparent = exploded || isXray || isAirflow || isThermal;
+  const shellOpacity = isXray ? 0.22 : isThermal ? 0.26 : isAirflow ? 0.32 : exploded ? 0.46 : 1;
 
   const accentColor = isThermal ? tempToThermalColor(dieTemp) : STATUS_ACCENT[effectiveStatus];
   const isPro = formFactor === 'macbook-pro';
@@ -424,16 +444,13 @@ export function MacProductViewer({
     }
   }, [simulation.macFamily.id, reducedMotion]);
 
-  const aluminumSilver = theme === 'dark' ? '#D9DEE7' : '#D5DBE5';
-  const spaceBlack = theme === 'dark' ? '#363C46' : '#3C424E';
-  const bodyColor = isThermal
-    ? tempToThermalColor(chassisTemp + 16)
-    : isPro
-      ? spaceBlack
-      : aluminumSilver;
-  const bodyEmissive = isThermal ? tempToThermalColor(dieTemp - 10) : '#000000';
-  const bodyEmissiveIntensity = isThermal ? 0.28 : 0;
-  const bodyRoughness = isPro ? 0.24 : 0.18;
+  const aluminumSilver = theme === 'dark' ? '#DCE2EC' : '#D5DBE5';
+  const spaceBlack = theme === 'dark' ? '#2E343F' : '#3C424E';
+  // Keep Thermal View as refined smoked-aluminum glass revealing the glowing internal SoC + heatpipes!
+  const bodyColor = isThermal ? '#1E293B' : isPro ? spaceBlack : aluminumSilver;
+  const bodyEmissive = isThermal ? tempToThermalColor(chassisTemp + 14) : '#000000';
+  const bodyEmissiveIntensity = isThermal ? 0.14 : 0;
+  const bodyRoughness = isPro ? 0.23 : 0.17;
 
   const memRatio = Math.min(
     1,
@@ -656,10 +673,11 @@ export function MacProductViewer({
                 <mesh position={[0, isLargeBook ? 0.78 : 0.71, 0.003]}>
                   <planeGeometry args={[laptopW - 0.14, (isLargeBook ? 1.56 : 1.42) - 0.14]} />
                   <meshStandardMaterial
-                    color="#0A1224"
-                    emissive={isThermal ? tempToThermalColor(dieTemp) : '#1D4ED8'}
-                    emissiveIntensity={0.28}
-                    roughness={0.15}
+                    color="#09101E"
+                    emissive={isThermal ? tempToThermalColor(dieTemp) : '#1E3A5F'}
+                    emissiveIntensity={0.22}
+                    roughness={0.12}
+                    metalness={0.2}
                   />
                 </mesh>
                 <mesh position={[0, isLargeBook ? 1.485 : 1.345, 0.005]}>
