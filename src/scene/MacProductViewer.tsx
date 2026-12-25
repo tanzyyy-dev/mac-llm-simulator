@@ -4,11 +4,17 @@ import { ContactShadows, OrbitControls, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import type { CompatibilityStatus } from '@/schemas';
 import type { Locale, WorkloadSimulationResult } from '@/types';
+import type { TelemetrySnapshot } from '@/sim';
 import { SceneLabel } from './SceneLabel';
+import { tempToThermalColor } from './thermalColors';
+
+export type HardwareViewMode = 'product' | 'xray' | 'thermal' | 'airflow';
 
 interface Props {
   simulation: WorkloadSimulationResult;
   exploded: boolean;
+  hardwareViewMode?: HardwareViewMode;
+  liveSnapshot?: TelemetrySnapshot | null;
   reducedMotion: boolean;
   theme: 'dark' | 'light';
   locale: Locale;
@@ -86,13 +92,87 @@ function KeyboardArray({ width, depth, y }: { width: number; depth: number; y: n
   );
 }
 
+/** Directional conceptual airflow streamlines responding to live fan RPM (or passive convection) */
+function AirflowStreamlines({
+  hasFan,
+  fanDutyPct,
+  tempC,
+  reducedMotion,
+}: {
+  hasFan: boolean;
+  fanDutyPct: number;
+  tempC: number;
+  reducedMotion: boolean;
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+  const pulseRefs = useRef<Array<THREE.Mesh | null>>([]);
+  const exhaustColor = tempToThermalColor(tempC);
+
+  const streams = useMemo(() => {
+    const arr: Array<{ x: number; phase: number; isIntake: boolean }> = [];
+    for (let i = 0; i < 8; i++) {
+      arr.push({ x: (i - 3.5) * 0.24, phase: i * 0.14, isIntake: i % 2 === 0 });
+    }
+    return arr;
+  }, []);
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const speed = hasFan ? 0.35 + (fanDutyPct / 100) * 1.9 : 0.22;
+    streams.forEach((s, idx) => {
+      const m = pulseRefs.current[idx];
+      if (!m) return;
+      const p = (state.clock.elapsedTime * speed + s.phase) % 1;
+      if (!hasFan) {
+        // Fanless MacBook Air: gentle vertical passive heat convection rising from chassis
+        m.position.set(s.x, 0.18 + p * 0.95, 0.15 * Math.sin(p * Math.PI * 2));
+        m.scale.setScalar(0.75 + Math.sin(p * Math.PI) * 0.5);
+      } else if (s.isIntake) {
+        // Cool air entering from sides/base toward center
+        m.position.set(s.x * (1.35 - p * 0.8), 0.1 + p * 0.28, 1.15 - p * 1.0);
+        m.scale.setScalar(0.85);
+      } else {
+        // Warm air exhausting through rear louvers
+        m.position.set(s.x * 0.7, 0.36 + p * 0.32, -0.15 - p * 1.25);
+        m.scale.setScalar(0.85 + p * 0.45);
+      }
+    });
+  });
+
+  return (
+    <group ref={groupRef}>
+      {streams.map((s, idx) => (
+        <mesh
+          key={idx}
+          ref={(el) => {
+            pulseRefs.current[idx] = el;
+          }}
+        >
+          <sphereGeometry args={[hasFan ? 0.045 : 0.036, 10, 10]} />
+          <meshStandardMaterial
+            color={!hasFan ? exhaustColor : s.isIntake ? '#38BDF8' : exhaustColor}
+            emissive={!hasFan ? exhaustColor : s.isIntake ? '#0EA5E9' : exhaustColor}
+            emissiveIntensity={1.4}
+            transparent
+            opacity={hasFan && fanDutyPct < 3 ? 0.25 : 0.88}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function SchematicInternals({
   simulation,
+  viewMode,
+  liveSnapshot,
   reducedMotion,
   locale,
   scale = 1,
 }: {
   simulation: WorkloadSimulationResult;
+  viewMode: HardwareViewMode | 'exploded';
+  liveSnapshot?: TelemetrySnapshot | null;
   reducedMotion: boolean;
   locale: Locale;
   scale?: number;
@@ -107,7 +187,15 @@ function SchematicInternals({
   const dualFan =
     simulation.macFamily.cooling === 'dual-fan' ||
     simulation.macFamily.cooling === 'workstation-active';
-  const accentColor = STATUS_ACCENT[simulation.overallStatus];
+
+  const dieTemp = liveSnapshot?.temperatureC ?? 42;
+  const gpuUtil = liveSnapshot?.gpuUtilization ?? 40;
+  const fanDuty = liveSnapshot?.fanDutyPct ?? (hasFan ? 30 : 0);
+  const fanRpm = liveSnapshot?.fanRpm ?? (hasFan ? 1600 : 0);
+  const accentColor =
+    viewMode === 'thermal'
+      ? tempToThermalColor(dieTemp)
+      : STATUS_ACCENT[liveSnapshot?.status ?? simulation.overallStatus];
 
   const dramStacks = useMemo(() => {
     const count = isUltra ? 8 : isMax ? 4 : simulation.soc.tier === 'pro' ? 3 : 2;
@@ -122,11 +210,14 @@ function SchematicInternals({
 
   useFrame((_, delta) => {
     if (reducedMotion) return;
-    if (fanLeftRef.current) fanLeftRef.current.rotation.y += delta * 3.8;
-    if (fanRightRef.current) fanRightRef.current.rotation.y -= delta * 3.8;
+    // Fan rotation speed strictly driven by live fan RPM (0 when fanless or idle 0 RPM!)
+    const spinRadPerSec = hasFan ? (fanRpm / 1000) * 5.2 : 0;
+    if (fanLeftRef.current) fanLeftRef.current.rotation.y += delta * spinRadPerSec;
+    if (fanRightRef.current) fanRightRef.current.rotation.y -= delta * spinRadPerSec;
     if (socGlowRef.current) {
+      const loadGlow = 0.35 + (gpuUtil / 100) * 1.15;
       socGlowRef.current.emissiveIntensity =
-        0.5 + Math.sin(performance.now() * 0.0025) * 0.14;
+        loadGlow + Math.sin(performance.now() * 0.004) * 0.16;
     }
   });
 
@@ -140,7 +231,7 @@ function SchematicInternals({
         {[0, 1, 2, 3, 4, 5].map((b) => (
           <mesh key={b} rotation={[0, (b * Math.PI) / 3, 0]}>
             <boxGeometry args={[0.32, 0.01, 0.028]} />
-            <meshStandardMaterial color="#475569" metalness={0.85} roughness={0.22} />
+            <meshStandardMaterial color="#64748B" metalness={0.85} roughness={0.22} />
           </mesh>
         ))}
         <mesh>
@@ -155,7 +246,11 @@ function SchematicInternals({
     <group scale={scale}>
       {/* Precision Matte Black Logic Board */}
       <RoundedBox args={[1.54, 0.04, 1.04]} radius={0.015} smoothness={4} castShadow receiveShadow>
-        <meshStandardMaterial color="#101520" metalness={0.35} roughness={0.55} />
+        <meshStandardMaterial
+          color={viewMode === 'thermal' ? '#1E293B' : '#101520'}
+          metalness={0.35}
+          roughness={0.55}
+        />
       </RoundedBox>
 
       {/* Apple Silicon Interposer Package */}
@@ -166,10 +261,16 @@ function SchematicInternals({
         position={[0, 0.034, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#1E293B" metalness={0.78} roughness={0.24} />
+        <meshStandardMaterial
+          color="#1E293B"
+          emissive={viewMode === 'thermal' ? tempToThermalColor(dieTemp - 8) : '#000000'}
+          emissiveIntensity={viewMode === 'thermal' ? 0.45 : 0}
+          metalness={0.78}
+          roughness={0.24}
+        />
       </RoundedBox>
 
-      {/* Silicon Die */}
+      {/* Silicon Die (glows with GPU utilization or Thermal Heatmap) */}
       {isUltra ? (
         <>
           <RoundedBox args={[0.38, 0.022, 0.19]} radius={0.008} smoothness={3} position={[0, 0.06, -0.115]}>
@@ -177,7 +278,7 @@ function SchematicInternals({
               ref={socGlowRef}
               color="#0B1324"
               emissive={accentColor}
-              emissiveIntensity={0.5}
+              emissiveIntensity={0.8}
               metalness={0.95}
               roughness={0.12}
             />
@@ -186,7 +287,7 @@ function SchematicInternals({
             <meshStandardMaterial
               color="#0B1324"
               emissive={accentColor}
-              emissiveIntensity={0.5}
+              emissiveIntensity={0.8}
               metalness={0.95}
               roughness={0.12}
             />
@@ -207,7 +308,7 @@ function SchematicInternals({
             ref={socGlowRef}
             color="#0B1324"
             emissive={accentColor}
-            emissiveIntensity={0.5}
+            emissiveIntensity={0.8}
             metalness={0.95}
             roughness={0.12}
           />
@@ -219,17 +320,23 @@ function SchematicInternals({
         <RoundedBox key={idx} args={[0.115, 0.026, 0.105]} radius={0.008} smoothness={3} position={pos}>
           <meshStandardMaterial
             color="#1E3A5F"
-            emissive="#3B82F6"
-            emissiveIntensity={0.32}
+            emissive={liveSnapshot?.memoryPressure === 'oom' ? '#EF4444' : '#3B82F6'}
+            emissiveIntensity={0.35 + ((liveSnapshot?.memoryUsageGiB ?? 12) / Math.max(16, simulation.config.memoryGiB)) * 0.7}
             metalness={0.65}
             roughness={0.28}
           />
         </RoundedBox>
       ))}
 
-      {/* NVMe NAND Storage Modules */}
+      {/* NVMe NAND Storage Modules (lights up amber during SSD load / swap) */}
       <RoundedBox args={[0.25, 0.024, 0.17]} radius={0.008} smoothness={3} position={[0.56, 0.036, 0.27]}>
-        <meshStandardMaterial color="#1F242D" metalness={0.55} roughness={0.38} />
+        <meshStandardMaterial
+          color="#1F242D"
+          emissive={(liveSnapshot?.swapUsageGiB ?? 0) > 0.2 ? '#F59E0B' : (liveSnapshot?.ssdReadMBs ?? 0) > 100 ? '#38BDF8' : '#000000'}
+          emissiveIntensity={0.85}
+          metalness={0.55}
+          roughness={0.38}
+        />
       </RoundedBox>
       <RoundedBox args={[0.25, 0.024, 0.17]} radius={0.008} smoothness={3} position={[0.56, 0.036, -0.27]}>
         <meshStandardMaterial color="#1F242D" metalness={0.55} roughness={0.38} />
@@ -243,30 +350,33 @@ function SchematicInternals({
         </>
       ) : (
         <RoundedBox args={[1.12, 0.014, 0.56]} radius={0.005} smoothness={2} position={[0, 0.072, 0]}>
-          <meshStandardMaterial color="#27272A" metalness={0.88} roughness={0.22} transparent opacity={0.78} />
+          <meshStandardMaterial
+            color="#27272A"
+            emissive={viewMode === 'thermal' ? tempToThermalColor(dieTemp - 14) : '#000000'}
+            emissiveIntensity={viewMode === 'thermal' ? 0.5 : 0}
+            metalness={0.88}
+            roughness={0.22}
+            transparent
+            opacity={0.78}
+          />
         </RoundedBox>
       )}
 
-      {/* Exploded Callouts (Crash-proof SceneLabel) */}
-      <SceneLabel position={[0, 0.36, 0]}>
-        <div className="whitespace-nowrap rounded-lg border border-blue-400/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-blue-100 shadow-lg backdrop-blur">
-          {simulation.soc.shortName} · {simulation.soc.memoryBandwidthGBs} GB/s
+      {/* Contextual Telemetry Callouts */}
+      <SceneLabel position={[0, 0.42, 0]}>
+        <div className="whitespace-nowrap rounded border border-blue-400/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-blue-100 shadow-lg">
+          {viewMode === 'thermal'
+            ? `${simulation.soc.shortName} · ${dieTemp.toFixed(1)}°C (${locale === 'ja' ? '概念熱モデル' : 'Conceptual'})`
+            : `${simulation.soc.shortName} · GPU ${gpuUtil}% · ${simulation.soc.memoryBandwidthGBs} GB/s`}
         </div>
       </SceneLabel>
-      <SceneLabel position={[-0.78, 0.18, 0.5]}>
-        <div className="whitespace-nowrap rounded-lg border border-cyan-400/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-cyan-100 shadow-lg backdrop-blur">
-          {simulation.config.memoryGiB} GB {locale === 'ja' ? 'ユニファイドメモリ' : 'Unified Memory'}
-        </div>
-      </SceneLabel>
-      <SceneLabel position={[0.78, 0.18, -0.46]}>
-        <div className="whitespace-nowrap rounded-lg border border-zinc-500/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-zinc-100 shadow-lg backdrop-blur">
+      <SceneLabel position={[0.78, 0.2, -0.46]}>
+        <div className="whitespace-nowrap rounded border border-zinc-500/50 bg-zinc-950/92 px-2.5 py-1 font-mono text-xs text-zinc-100 shadow-lg">
           {hasFan
-            ? locale === 'ja'
-              ? 'アクティブ冷却ファン'
-              : 'Active Cooling'
+            ? `${fanRpm} RPM (${Math.round(fanDuty)}%)`
             : locale === 'ja'
-              ? 'ファンレス放熱設計'
-              : 'Fanless Spreader'}
+              ? 'ファンレス（0 RPM・無音）'
+              : 'Fanless (0 RPM · Silent)'}
         </div>
       </SceneLabel>
     </group>
@@ -276,6 +386,8 @@ function SchematicInternals({
 export function MacProductViewer({
   simulation,
   exploded,
+  hardwareViewMode = 'product',
+  liveSnapshot = null,
   reducedMotion,
   theme,
   locale,
@@ -287,7 +399,17 @@ export function MacProductViewer({
   const swapProgress = useRef(1);
 
   const formFactor = simulation.macFamily.formFactor;
-  const accentColor = STATUS_ACCENT[simulation.overallStatus];
+  const effectiveStatus = liveSnapshot?.status ?? simulation.overallStatus;
+  const dieTemp = liveSnapshot?.temperatureC ?? 40;
+  const chassisTemp = liveSnapshot?.chassisTemperatureC ?? 31;
+  const isThermal = hardwareViewMode === 'thermal';
+  const isXray = hardwareViewMode === 'xray';
+  const isAirflow = hardwareViewMode === 'airflow';
+  const showInternals = exploded || isXray || isThermal || isAirflow;
+  const shellTransparent = exploded || isXray || isAirflow;
+  const shellOpacity = isXray ? 0.22 : isAirflow ? 0.34 : exploded ? 0.46 : 1;
+
+  const accentColor = isThermal ? tempToThermalColor(dieTemp) : STATUS_ACCENT[effectiveStatus];
   const isPro = formFactor === 'macbook-pro';
   const isAir = formFactor === 'macbook-air';
   const isMini = formFactor === 'mac-mini';
@@ -296,21 +418,27 @@ export function MacProductViewer({
   const isMacPro = formFactor === 'mac-pro';
   const isLargeBook = (simulation.macFamily.displaySizeInches ?? 14) > 15;
 
-  // Smooth transition when Mac family changes
   useEffect(() => {
     if (!reducedMotion) {
       swapProgress.current = 0.88;
     }
   }, [simulation.macFamily.id, reducedMotion]);
 
-  // Calibrated Apple industrial finishes
   const aluminumSilver = theme === 'dark' ? '#D9DEE7' : '#D5DBE5';
   const spaceBlack = theme === 'dark' ? '#363C46' : '#3C424E';
-  const bodyColor = isPro ? spaceBlack : aluminumSilver;
+  const bodyColor = isThermal
+    ? tempToThermalColor(chassisTemp + 16)
+    : isPro
+      ? spaceBlack
+      : aluminumSilver;
+  const bodyEmissive = isThermal ? tempToThermalColor(dieTemp - 10) : '#000000';
+  const bodyEmissiveIntensity = isThermal ? 0.28 : 0;
   const bodyRoughness = isPro ? 0.24 : 0.18;
+
   const memRatio = Math.min(
     1,
-    simulation.memory.totalAllocatedGiB / Math.max(1, simulation.memory.physicalMemoryGiB),
+    (liveSnapshot?.memoryUsageGiB ?? simulation.memory.totalAllocatedGiB) /
+      Math.max(1, simulation.memory.physicalMemoryGiB),
   );
   const laptopW = isLargeBook ? 2.52 : 2.24;
   const laptopD = isLargeBook ? 1.66 : 1.52;
@@ -333,7 +461,7 @@ export function MacProductViewer({
     if (rootRef.current) {
       rootRef.current.scale.setScalar(swapProgress.current);
       rootRef.current.position.y =
-        -0.24 + (reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.85) * 0.018);
+        -0.24 + (reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.85) * 0.015);
     }
     if (topShellRef.current) {
       topShellRef.current.position.y = e * (isMacPro ? 1.2 : isStudio ? 1.08 : isMini ? 0.82 : 0.68);
@@ -343,6 +471,8 @@ export function MacProductViewer({
     }
   });
 
+  const internalMode: HardwareViewMode | 'exploded' = exploded ? 'exploded' : hardwareViewMode;
+
   return (
     <>
       <OrbitControls
@@ -351,14 +481,23 @@ export function MacProductViewer({
         maxDistance={7.8}
         maxPolarAngle={Math.PI / 2 - 0.04}
         autoRotate={!reducedMotion && !exploded}
-        autoRotateSpeed={0.42}
+        autoRotateSpeed={0.38}
       />
 
       <group ref={rootRef} position={[0, -0.24, 0]}>
-        {/* MACBOOK AIR & MACBOOK PRO (Precision Rounded Unibody) */}
+        {/* Airflow Streamlines (Active Cooling Intake/Exhaust or Fanless Convection) */}
+        {isAirflow && (
+          <AirflowStreamlines
+            hasFan={simulation.macFamily.hasFan}
+            fanDutyPct={liveSnapshot?.fanDutyPct ?? (simulation.macFamily.hasFan ? 45 : 0)}
+            tempC={dieTemp}
+            reducedMotion={reducedMotion}
+          />
+        )}
+
+        {/* MACBOOK AIR & MACBOOK PRO */}
         {(isAir || isPro) && (
           <group>
-            {/* Slim Rubber Feet */}
             {[-laptopW * 0.38, laptopW * 0.38].map((x) =>
               [-laptopD * 0.36, laptopD * 0.36].map((z) => (
                 <mesh key={`${x}-${z}`} position={[x, -0.048, z]}>
@@ -368,7 +507,6 @@ export function MacProductViewer({
               )),
             )}
 
-            {/* Sculpted Lower Unibody Chassis */}
             <RoundedBox
               args={[laptopW, isAir ? 0.068 : 0.108, laptopD]}
               radius={isAir ? 0.026 : 0.042}
@@ -378,50 +516,41 @@ export function MacProductViewer({
             >
               <meshPhysicalMaterial
                 color={bodyColor}
+                emissive={bodyEmissive}
+                emissiveIntensity={bodyEmissiveIntensity}
                 metalness={0.88}
                 roughness={bodyRoughness}
                 clearcoat={0.32}
                 clearcoatRoughness={0.2}
+                transparent={shellTransparent}
+                opacity={shellOpacity}
+                depthWrite={!shellTransparent}
               />
             </RoundedBox>
 
-            {/* Left Side Ports (MagSafe + Dual Thunderbolt) */}
             <UsbCPort position={[-laptopW / 2 - 0.002, 0, -0.24]} rotation={[0, Math.PI / 2, 0]} />
             <UsbCPort position={[-laptopW / 2 - 0.002, 0, -0.07]} rotation={[0, Math.PI / 2, 0]} />
             {isPro && (
               <>
-                {/* Right Side Ports (HDMI + Thunderbolt + SDXC) */}
                 <UsbCPort position={[laptopW / 2 + 0.002, 0, -0.22]} rotation={[0, Math.PI / 2, 0]} />
-                <RoundedBox
-                  args={[0.014, 0.022, 0.19]}
-                  radius={0.005}
-                  position={[laptopW / 2 + 0.002, 0, 0.02]}
-                >
+                <RoundedBox args={[0.014, 0.022, 0.19]} radius={0.005} position={[laptopW / 2 + 0.002, 0, 0.02]}>
                   <meshStandardMaterial color="#111317" roughness={0.6} />
                 </RoundedBox>
-                {/* Side Thermal Intake Vents */}
-                <RoundedBox
-                  args={[0.012, 0.016, 0.42]}
-                  radius={0.004}
-                  position={[-laptopW / 2 + 0.004, -0.032, 0.3]}
-                >
+                <RoundedBox args={[0.012, 0.016, 0.42]} radius={0.004} position={[-laptopW / 2 + 0.004, -0.032, 0.3]}>
                   <meshStandardMaterial color="#090B0E" roughness={0.8} />
                 </RoundedBox>
-                <RoundedBox
-                  args={[0.012, 0.016, 0.42]}
-                  radius={0.004}
-                  position={[laptopW / 2 - 0.004, -0.032, 0.3]}
-                >
+                <RoundedBox args={[0.012, 0.016, 0.42]} radius={0.004} position={[laptopW / 2 - 0.004, -0.032, 0.3]}>
                   <meshStandardMaterial color="#090B0E" roughness={0.8} />
                 </RoundedBox>
               </>
             )}
 
-            {/* Internal Schematic Hardware (Only mounted in Exploded View so closed deck stays 100% clean) */}
-            {exploded && (
+            {showInternals && (
               <group position={[0, 0.045, 0]}>
                 <SchematicInternals
                   simulation={simulation}
+                  viewMode={internalMode}
+                  liveSnapshot={liveSnapshot}
                   reducedMotion={reducedMotion}
                   locale={locale}
                   scale={isLargeBook ? 1.1 : 1.0}
@@ -429,71 +558,69 @@ export function MacProductViewer({
               </group>
             )}
 
-            {/* Top Deck + Precision Keyboard + Hinged Display Lid */}
             <group ref={topShellRef}>
-              <RoundedBox
-                args={[laptopW - 0.012, 0.024, laptopD - 0.012]}
-                radius={0.009}
-                smoothness={4}
-                position={[0, isAir ? 0.032 : 0.056, 0]}
-                castShadow
-              >
-                <meshPhysicalMaterial
-                  color={bodyColor}
-                  metalness={0.86}
-                  roughness={bodyRoughness}
-                  clearcoat={0.25}
-                />
-              </RoundedBox>
-
-              {/* Front Thumb-Scoop Notch */}
-              <RoundedBox
-                args={[0.36, 0.02, 0.04]}
-                radius={0.008}
-                position={[0, isAir ? 0.038 : 0.062, laptopD / 2 - 0.01]}
-              >
-                <meshStandardMaterial color="#181B22" metalness={0.5} roughness={0.45} />
-              </RoundedBox>
-
-              {/* Anodized Black Keyboard Well + Individual Key Matrix */}
-              <RoundedBox
-                args={[1.72, 0.012, 0.66]}
-                radius={0.004}
-                position={[0, isAir ? 0.046 : 0.07, -0.14]}
-              >
-                <meshStandardMaterial color="#0D0F14" roughness={0.65} metalness={0.2} />
-              </RoundedBox>
-              <KeyboardArray width={1.7} depth={0.64} y={isAir ? 0.054 : 0.078} />
-
-              {/* Flanking Speaker Grilles on MacBook Pro */}
-              {isPro && (
+              {!isXray && !isAirflow && (
                 <>
-                  <mesh position={[-laptopW * 0.42, 0.07, -0.14]}>
-                    <boxGeometry args={[0.14, 0.005, 0.6]} />
-                    <meshStandardMaterial color="#232730" roughness={0.75} metalness={0.4} />
-                  </mesh>
-                  <mesh position={[laptopW * 0.42, 0.07, -0.14]}>
-                    <boxGeometry args={[0.14, 0.005, 0.6]} />
-                    <meshStandardMaterial color="#232730" roughness={0.75} metalness={0.4} />
-                  </mesh>
+                  <RoundedBox
+                    args={[laptopW - 0.012, 0.024, laptopD - 0.012]}
+                    radius={0.009}
+                    smoothness={4}
+                    position={[0, isAir ? 0.032 : 0.056, 0]}
+                    castShadow
+                  >
+                    <meshPhysicalMaterial
+                      color={bodyColor}
+                      emissive={bodyEmissive}
+                      emissiveIntensity={bodyEmissiveIntensity}
+                      metalness={0.86}
+                      roughness={bodyRoughness}
+                      clearcoat={0.25}
+                      transparent={isThermal}
+                      opacity={isThermal ? 0.72 : 1}
+                    />
+                  </RoundedBox>
+                  <RoundedBox
+                    args={[0.36, 0.02, 0.04]}
+                    radius={0.008}
+                    position={[0, isAir ? 0.038 : 0.062, laptopD / 2 - 0.01]}
+                  >
+                    <meshStandardMaterial color="#181B22" metalness={0.5} roughness={0.45} />
+                  </RoundedBox>
+                  <RoundedBox
+                    args={[1.72, 0.012, 0.66]}
+                    radius={0.004}
+                    position={[0, isAir ? 0.046 : 0.07, -0.14]}
+                  >
+                    <meshStandardMaterial color="#0D0F14" roughness={0.65} metalness={0.2} />
+                  </RoundedBox>
+                  <KeyboardArray width={1.7} depth={0.64} y={isAir ? 0.054 : 0.078} />
+                  {isPro && (
+                    <>
+                      <mesh position={[-laptopW * 0.42, 0.07, -0.14]}>
+                        <boxGeometry args={[0.14, 0.005, 0.6]} />
+                        <meshStandardMaterial color="#232730" roughness={0.75} metalness={0.4} />
+                      </mesh>
+                      <mesh position={[laptopW * 0.42, 0.07, -0.14]}>
+                        <boxGeometry args={[0.14, 0.005, 0.6]} />
+                        <meshStandardMaterial color="#232730" roughness={0.75} metalness={0.4} />
+                      </mesh>
+                    </>
+                  )}
+                  <RoundedBox
+                    args={[0.8, 0.009, 0.48]}
+                    radius={0.003}
+                    position={[0, isAir ? 0.045 : 0.069, 0.43]}
+                  >
+                    <meshPhysicalMaterial
+                      color={isPro ? '#30353F' : '#C6CCD6'}
+                      metalness={0.72}
+                      roughness={0.18}
+                      clearcoat={0.6}
+                    />
+                  </RoundedBox>
                 </>
               )}
 
-              {/* Precision Force Touch Trackpad */}
-              <RoundedBox
-                args={[0.8, 0.009, 0.48]}
-                radius={0.003}
-                position={[0, isAir ? 0.045 : 0.069, 0.43]}
-              >
-                <meshPhysicalMaterial
-                  color={isPro ? '#30353F' : '#C6CCD6'}
-                  metalness={0.72}
-                  roughness={0.18}
-                  clearcoat={0.6}
-                />
-              </RoundedBox>
-
-              {/* Cylindrical Black Hinge Clutch */}
               <mesh
                 position={[0, isAir ? 0.055 : 0.082, -laptopD / 2 + 0.05]}
                 rotation={[0, 0, Math.PI / 2]}
@@ -502,7 +629,6 @@ export function MacProductViewer({
                 <meshStandardMaterial color="#111317" roughness={0.4} metalness={0.6} />
               </mesh>
 
-              {/* Hinged Display Assembly */}
               <group position={[0, isAir ? 0.06 : 0.088, -laptopD / 2 + 0.04]} rotation={[-0.2, 0, 0]}>
                 <RoundedBox
                   args={[laptopW, isLargeBook ? 1.56 : 1.42, 0.036]}
@@ -512,13 +638,14 @@ export function MacProductViewer({
                   castShadow
                 >
                   <meshPhysicalMaterial
-                    color={bodyColor}
+                    color={isThermal ? spaceBlack : bodyColor}
                     metalness={0.9}
                     roughness={bodyRoughness}
                     clearcoat={0.35}
+                    transparent={shellTransparent}
+                    opacity={shellTransparent ? 0.35 : 1}
                   />
                 </RoundedBox>
-                {/* Edge-to-Edge Glossy Display Glass */}
                 <RoundedBox
                   args={[laptopW - 0.045, (isLargeBook ? 1.56 : 1.42) - 0.045, 0.009]}
                   radius={0.003}
@@ -526,22 +653,19 @@ export function MacProductViewer({
                 >
                   <meshPhysicalMaterial color="#05070B" roughness={0.06} metalness={0.15} clearcoat={1} />
                 </RoundedBox>
-                {/* Subtle Luminous Silicon Lab Screen Surface */}
                 <mesh position={[0, isLargeBook ? 0.78 : 0.71, 0.003]}>
                   <planeGeometry args={[laptopW - 0.14, (isLargeBook ? 1.56 : 1.42) - 0.14]} />
                   <meshStandardMaterial
                     color="#0A1224"
-                    emissive="#1D4ED8"
+                    emissive={isThermal ? tempToThermalColor(dieTemp) : '#1D4ED8'}
                     emissiveIntensity={0.28}
                     roughness={0.15}
                   />
                 </mesh>
-                {/* Camera Notch */}
                 <mesh position={[0, isLargeBook ? 1.485 : 1.345, 0.005]}>
                   <boxGeometry args={[0.26, 0.052, 0.004]} />
                   <meshStandardMaterial color="#05070B" roughness={0.2} />
                 </mesh>
-                {/* Live Memory Load Indicator Bar on Display */}
                 <mesh position={[0, 0.42, 0.005]}>
                   <planeGeometry args={[1.4, 0.05]} />
                   <meshStandardMaterial color="#1E293B" />
@@ -555,10 +679,9 @@ export function MacProductViewer({
           </group>
         )}
 
-        {/* MAC MINI (Sculpted 127mm Rounded Aluminum Cube) */}
+        {/* MAC MINI */}
         {isMini && (
           <group>
-            {/* Recessed Circular Black Intake Base */}
             <mesh position={[0, -0.055, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.58, 0.54, 0.08, 44]} />
               <meshStandardMaterial color="#12141A" roughness={0.55} metalness={0.25} />
@@ -568,10 +691,12 @@ export function MacProductViewer({
               <meshStandardMaterial color="#07080B" roughness={0.8} />
             </mesh>
 
-            {exploded && (
+            {showInternals && (
               <group position={[0, 0.08, 0]}>
                 <SchematicInternals
                   simulation={simulation}
+                  viewMode={internalMode}
+                  liveSnapshot={liveSnapshot}
                   reducedMotion={reducedMotion}
                   locale={locale}
                   scale={0.76}
@@ -589,16 +714,18 @@ export function MacProductViewer({
                 receiveShadow
               >
                 <meshPhysicalMaterial
-                  color={aluminumSilver}
+                  color={bodyColor}
+                  emissive={bodyEmissive}
+                  emissiveIntensity={bodyEmissiveIntensity}
                   metalness={0.9}
                   roughness={0.18}
                   clearcoat={0.35}
                   clearcoatRoughness={0.16}
-                  transparent={exploded}
-                  opacity={exploded ? 0.48 : 1}
+                  transparent={shellTransparent || isThermal}
+                  opacity={isThermal ? 0.65 : shellOpacity}
+                  depthWrite={!shellTransparent}
                 />
               </RoundedBox>
-              {/* Front Dual USB-C + 3.5mm Audio Jack + Pinpoint LED */}
               <UsbCPort position={[-0.28, 0.16, 0.71]} />
               <UsbCPort position={[-0.13, 0.16, 0.71]} />
               <mesh position={[0.04, 0.16, 0.712]} rotation={[Math.PI / 2, 0, 0]}>
@@ -613,25 +740,24 @@ export function MacProductViewer({
           </group>
         )}
 
-        {/* MAC STUDIO (Sculpted 197mm Machined Aluminum Monolith — Clean Flat Crown) */}
+        {/* MAC STUDIO */}
         {isStudio && (
           <group>
-            {/* Precision Circular Intake Base Foot */}
             <mesh position={[0, -0.055, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.84, 0.8, 0.1, 48]} />
               <meshStandardMaterial color="#111319" roughness={0.48} metalness={0.35} />
             </mesh>
-            {/* Subtle Metallic Base Collar */}
             <mesh position={[0, -0.005, 0]} rotation={[Math.PI / 2, 0, 0]}>
               <torusGeometry args={[0.83, 0.014, 12, 56]} />
               <meshStandardMaterial color="#272C36" metalness={0.8} roughness={0.28} />
             </mesh>
 
-            {/* Internal Stacked Workstation Architecture (Only rendered in Exploded View) */}
-            {exploded && (
+            {showInternals && (
               <group position={[0, 0.14, 0]}>
                 <SchematicInternals
                   simulation={simulation}
+                  viewMode={internalMode}
+                  liveSnapshot={liveSnapshot}
                   reducedMotion={reducedMotion}
                   locale={locale}
                   scale={1.04}
@@ -640,7 +766,6 @@ export function MacProductViewer({
             )}
 
             <group ref={topShellRef}>
-              {/* Iconic Rounded-Square Single-Block Aluminum Enclosure */}
               <RoundedBox
                 args={[1.9, 0.92, 1.9]}
                 radius={0.14}
@@ -650,17 +775,19 @@ export function MacProductViewer({
                 receiveShadow
               >
                 <meshPhysicalMaterial
-                  color={aluminumSilver}
+                  color={bodyColor}
+                  emissive={bodyEmissive}
+                  emissiveIntensity={bodyEmissiveIntensity}
                   metalness={0.9}
                   roughness={0.17}
                   clearcoat={0.38}
                   clearcoatRoughness={0.16}
-                  transparent={exploded}
-                  opacity={exploded ? 0.46 : 1}
+                  transparent={shellTransparent || isThermal}
+                  opacity={isThermal ? 0.62 : shellOpacity}
+                  depthWrite={!shellTransparent}
                 />
               </RoundedBox>
 
-              {/* Front Twin Thunderbolt 5 / USB-C Ports + SDXC Slot + Pinpoint LED */}
               <UsbCPort position={[-0.42, 0.21, 0.95]} />
               <UsbCPort position={[-0.26, 0.21, 0.95]} />
               <RoundedBox args={[0.23, 0.026, 0.016]} radius={0.006} position={[-0.01, 0.21, 0.95]}>
@@ -670,8 +797,6 @@ export function MacProductViewer({
                 <sphereGeometry args={[0.022, 16, 16]} />
                 <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={2.2} />
               </mesh>
-
-              {/* Rear Perforated Exhaust Grid Strip */}
               <RoundedBox args={[1.34, 0.34, 0.016]} radius={0.006} position={[0, 0.6, -0.952]}>
                 <meshStandardMaterial color="#1F232C" roughness={0.75} metalness={0.4} />
               </RoundedBox>
@@ -679,42 +804,33 @@ export function MacProductViewer({
           </group>
         )}
 
-        {/* iMAC 24" (Razor-Thin All-in-One) */}
+        {/* iMAC 24" */}
         {isImac && (
           <group position={[0, 0.1, 0]}>
-            <RoundedBox
-              args={[0.76, 0.032, 0.64]}
-              radius={0.012}
-              smoothness={4}
-              position={[0, -0.18, 0.06]}
-              castShadow
-              receiveShadow
-            >
+            <RoundedBox args={[0.76, 0.032, 0.64]} radius={0.012} smoothness={4} position={[0, -0.18, 0.06]} castShadow receiveShadow>
               <meshPhysicalMaterial color={aluminumSilver} metalness={0.9} roughness={0.18} clearcoat={0.3} />
             </RoundedBox>
-            <RoundedBox
-              args={[0.54, 1.02, 0.036]}
-              radius={0.014}
-              smoothness={4}
-              position={[0, 0.34, -0.22]}
-              castShadow
-            >
+            <RoundedBox args={[0.54, 1.02, 0.036]} radius={0.014} smoothness={4} position={[0, 0.34, -0.22]} castShadow>
               <meshPhysicalMaterial color={aluminumSilver} metalness={0.9} roughness={0.18} clearcoat={0.3} />
             </RoundedBox>
-            {/* Deep Cobalt Anodized Rear Panel */}
-            <RoundedBox
-              args={[2.46, 1.66, 0.056]}
-              radius={0.024}
-              smoothness={5}
-              position={[0, 0.94, -0.05]}
-              castShadow
-            >
-              <meshPhysicalMaterial color="#2563EB" metalness={0.68} roughness={0.24} clearcoat={0.35} />
+            <RoundedBox args={[2.46, 1.66, 0.056]} radius={0.024} smoothness={5} position={[0, 0.94, -0.05]} castShadow>
+              <meshPhysicalMaterial
+                color={isThermal ? bodyColor : '#2563EB'}
+                emissive={bodyEmissive}
+                emissiveIntensity={bodyEmissiveIntensity}
+                metalness={0.68}
+                roughness={0.24}
+                clearcoat={0.35}
+                transparent={shellTransparent}
+                opacity={shellOpacity}
+              />
             </RoundedBox>
-            {exploded && (
+            {showInternals && (
               <group position={[0, 0.36, 0.01]} rotation={[Math.PI / 2, 0, 0]}>
                 <SchematicInternals
                   simulation={simulation}
+                  viewMode={internalMode}
+                  liveSnapshot={liveSnapshot}
                   reducedMotion={reducedMotion}
                   locale={locale}
                   scale={0.72}
@@ -723,7 +839,7 @@ export function MacProductViewer({
             )}
             <group ref={screenRef}>
               <RoundedBox args={[2.44, 1.38, 0.018]} radius={0.006} position={[0, 1.08, 0.0]}>
-                <meshPhysicalMaterial color="#F1F5F9" roughness={0.15} metalness={0.05} clearcoat={0.9} />
+                <meshPhysicalMaterial color="#F1F5F9" roughness={0.15} metalness={0.05} clearcoat={0.9} transparent={shellTransparent} opacity={shellTransparent ? 0.35 : 1} />
               </RoundedBox>
               <mesh position={[0, 1.08, 0.012]}>
                 <planeGeometry args={[2.28, 1.22]} />
@@ -740,7 +856,7 @@ export function MacProductViewer({
           </group>
         )}
 
-        {/* MAC PRO TOWER (Brushed Stainless Frame + Aluminum Enclosure) */}
+        {/* MAC PRO TOWER */}
         {isMacPro && (
           <group position={[0, 0.04, 0]}>
             {[-0.42, 0.42].map((x) =>
@@ -751,10 +867,12 @@ export function MacProductViewer({
                 </mesh>
               )),
             )}
-            {exploded && (
+            {showInternals && (
               <group position={[0, 0.72, 0]} rotation={[0, 0, Math.PI / 2]}>
                 <SchematicInternals
                   simulation={simulation}
+                  viewMode={internalMode}
+                  liveSnapshot={liveSnapshot}
                   reducedMotion={reducedMotion}
                   locale={locale}
                   scale={1.0}
@@ -762,21 +880,17 @@ export function MacProductViewer({
               </group>
             )}
             <group ref={topShellRef}>
-              <RoundedBox
-                args={[0.98, 1.62, 1.62]}
-                radius={0.08}
-                smoothness={6}
-                position={[0, 0.82, 0]}
-                castShadow
-                receiveShadow
-              >
+              <RoundedBox args={[0.98, 1.62, 1.62]} radius={0.08} smoothness={6} position={[0, 0.82, 0]} castShadow receiveShadow>
                 <meshPhysicalMaterial
-                  color={aluminumSilver}
+                  color={bodyColor}
+                  emissive={bodyEmissive}
+                  emissiveIntensity={bodyEmissiveIntensity}
                   metalness={0.92}
                   roughness={0.18}
                   clearcoat={0.35}
-                  transparent={exploded}
-                  opacity={exploded ? 0.44 : 1}
+                  transparent={shellTransparent || isThermal}
+                  opacity={isThermal ? 0.6 : shellOpacity}
+                  depthWrite={!shellTransparent}
                 />
               </RoundedBox>
               {[-0.36, 0.36].map((x) => (
@@ -795,7 +909,7 @@ export function MacProductViewer({
           </group>
         )}
 
-        {/* Subtle Architectural Status Halo on Studio Floor */}
+        {/* Status / Thermal Halo */}
         <mesh position={[0, -0.135, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[1.64, 1.665, 80]} />
           <meshStandardMaterial
@@ -803,13 +917,12 @@ export function MacProductViewer({
             emissive={accentColor}
             emissiveIntensity={0.65}
             transparent
-            opacity={theme === 'dark' ? 0.46 : 0.35}
+            opacity={theme === 'dark' ? 0.48 : 0.36}
             side={THREE.DoubleSide}
           />
         </mesh>
       </group>
 
-      {/* Grounded Studio Pedestal Plane for Crisp Contrast */}
       <mesh position={[0, -0.385, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[5.8, 64]} />
         <meshStandardMaterial

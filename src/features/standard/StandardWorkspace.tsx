@@ -310,78 +310,28 @@ export function StandardWorkspace({
   return (
     <div
       data-testid="standard-workspace"
-      className="mx-auto w-full max-w-[1200px] space-y-14 px-4 py-6 sm:space-y-20 sm:px-8 sm:py-10"
+      className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-4 sm:space-y-14 sm:px-6 sm:py-6"
     >
-      {/* HERO OPENING + CURATED PRESETS + LIVE RECOMMENDATION BAR */}
-      <section className="space-y-6">
-        <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
-            SILICON LAB · APPLE SILICON LOCAL AI SIMULATOR
-          </p>
-          <h1 className="text-[28px] leading-[1.2] font-semibold tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.12] dark:text-white">
-            {locale === 'ja' ? (
-              <>
-                あなたのAIに、
-                <br className="sm:hidden" />
-                最適なMacを。
-              </>
-            ) : (
-              'Find the right Mac for your local AI.'
-            )}
-          </h1>
-          <p className="text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-            {locale === 'ja'
-              ? '動かしたいローカルAIモデルと使い方を選ぶだけで、ユニファイドメモリ余力・推定性能・Apple正規BTO構成の価格をリアルタイムにシミュレーションします。'
-              : 'Select the local AI models you want to run and how you work—simulate unified memory headroom, estimated throughput, and real Apple BTO pricing in real time.'}
-          </p>
-        </div>
-
-        {/* Curated Quick-Start Scenario Pills (horizontal scroll on mobile, wrap on desktop) */}
-        <div className="space-y-2">
-          <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            {locale === 'ja' ? '目的からすぐ試す（プリセット）' : 'Start with a curated scenario'}
-          </div>
-          <div className="flex max-w-full min-w-0 gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
-            {datasets.presets.map((preset) => {
-              const active = activePresetId === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  data-testid={`preset-pill-${preset.id}`}
-                  onClick={() => applyPreset(preset.id)}
-                  className={cn(
-                    'shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition',
-                    active
-                      ? 'bg-zinc-900 text-white shadow-sm dark:bg-white dark:text-zinc-950'
-                      : 'surface-card text-zinc-700 hover:bg-zinc-200/70 dark:text-zinc-200 dark:hover:bg-white/10',
-                  )}
-                >
-                  {locale === 'ja' ? preset.nameJa : preset.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Immediate Live Recommendation Preview Strip (ensures real data is visible at y=0) */}
-        <div className="surface-card flex flex-col justify-between gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:px-7">
+      {/* COMPACT INSTRUMENT BUILD HEADER + PRESETS + LIVE RECOMMENDATION STRIP (NO LP HERO WALL!) */}
+      <section className="space-y-3">
+        <div className="lab-panel flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:px-5">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                {locale === 'ja' ? '現在の推奨構成' : 'Active Recommendation'}
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-sky-500">
+                {locale === 'ja' ? '推奨Mac構成（リアルタイム更新）' : 'ACTIVE MAC BUILD'}
               </span>
               <StatusBadge status={simulation.overallStatus} locale={locale} />
+              <ConfidenceBadge confidence={simulation.overallConfidence} locale={locale} />
             </div>
-            <div className="text-lg font-semibold text-zinc-900 sm:text-xl dark:text-white">
+            <div className="text-lg font-bold text-zinc-900 sm:text-xl dark:text-white">
               {locale === 'ja' ? simulation.macFamily.nameJa : simulation.macFamily.name}{' '}
               <span className="font-normal text-zinc-500 dark:text-zinc-400">
-                · {simulation.soc.shortName} · {simulation.config.memoryGiB}GB
+                · {simulation.soc.shortName} · {simulation.config.memoryGiB}GB · {simulation.soc.memoryBandwidthGBs} GB/s
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <div>
               <div className="text-xs text-zinc-500 dark:text-zinc-400">
                 {locale === 'ja' ? '構成価格' : 'Price'}
@@ -415,14 +365,49 @@ export function StandardWorkspace({
                   : `+${formatGiB(simulation.memory.freeMemoryGiB)}`}
               </div>
             </div>
-            <a
-              href="#recommended-mac"
-              className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
-            >
-              {locale === 'ja' ? '3Dプレビューを見る' : 'Inspect 3D Mac'}
-              <ArrowDown className="h-4 w-4" />
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href="#recommended-mac"
+                className="inline-flex items-center gap-1.5 rounded-md bg-sky-500 px-3.5 py-2 text-xs font-bold text-zinc-950 transition hover:bg-sky-400"
+              >
+                {locale === 'ja' ? '3D・BTO詳細' : 'Inspect 3D'}
+                <ArrowDown className="h-3.5 w-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setAppMode('simulate')}
+                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-violet-500"
+              >
+                {locale === 'ja' ? 'この構成で実行 →' : 'Simulate Now →'}
+              </button>
+            </div>
           </div>
+        </div>
+
+        {/* Compact Scenario Preset Strip */}
+        <div className="flex max-w-full min-w-0 items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          <span className="shrink-0 font-mono text-xs font-semibold text-zinc-500 uppercase">
+            {locale === 'ja' ? 'プリセット:' : 'PRESETS:'}
+          </span>
+          {datasets.presets.map((preset) => {
+            const active = activePresetId === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                data-testid={`preset-pill-${preset.id}`}
+                onClick={() => applyPreset(preset.id)}
+                className={cn(
+                  'shrink-0 rounded border px-3 py-1 text-xs font-semibold whitespace-nowrap transition',
+                  active
+                    ? 'border-sky-500 bg-sky-500 text-zinc-950'
+                    : 'border-zinc-300/70 bg-white/70 text-zinc-700 hover:border-zinc-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/25',
+                )}
+              >
+                {locale === 'ja' ? preset.nameJa : preset.name}
+              </button>
+            );
+          })}
         </div>
       </section>
 

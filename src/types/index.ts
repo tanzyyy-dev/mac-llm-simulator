@@ -19,7 +19,7 @@ export type Locale = 'ja' | 'en';
 export type Currency = 'JPY' | 'USD';
 export type ThemeMode = 'dark' | 'light';
 export type UiExperience = 'standard' | 'expert';
-export type AppMode = 'build' | 'explore' | 'compare' | 'models';
+export type AppMode = 'build' | 'simulate' | 'race' | 'create' | 'explore' | 'compare' | 'models';
 export type WorkspaceView = 'mac3d' | 'memory3d' | 'flow3d' | 'landscape3d' | 'charts2d';
 
 export interface MacConfiguration {

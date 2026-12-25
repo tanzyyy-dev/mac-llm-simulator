@@ -33,6 +33,7 @@ export default defineConfig({
           'vendor-react': ['react', 'react-dom', 'zustand', 'zod'],
           'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
           'vendor-charts': ['echarts'],
+          'vendor-media': ['mediabunny', 'gsap'],
           'vendor-motion': ['framer-motion', 'lucide-react'],
         },
       },

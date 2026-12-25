@@ -21,6 +21,8 @@ import {
   formatStorageLabel,
   WORKLOAD_MODEL_COLORS,
 } from '@/engine';
+import { RACE_PRESETS, type SimulationScenarioId } from '@/sim';
+import { DEFAULT_VIDEO_SETTINGS, type VideoExportSettings } from '@/video/types';
 import type {
   AppMode,
   Currency,
@@ -37,7 +39,30 @@ import type {
 } from '@/types';
 import { decodeShareableState } from '@/utils/urlState';
 
-const STORAGE_KEY = 'silicon-lab-state-v1';
+const STORAGE_KEY = 'silicon-lab-state-v3';
+
+export interface MacSelection {
+  macFamilyId: string;
+  socId: string;
+  memoryGiB: number;
+  storageGB: number;
+}
+
+export interface SavedSimulationRun {
+  id: string;
+  savedAt: string;
+  mode: 'simulate' | 'race';
+  scenarioId: SimulationScenarioId;
+  machineALabel: string;
+  machineBLabel?: string;
+  modelSummary: string;
+  durationASec: number;
+  durationBSec?: number;
+  peakMemAGiB: number;
+  peakMemBGiB?: number;
+  completedA: boolean;
+  completedB?: boolean;
+}
 
 interface PersistedSlice {
   locale: Locale;
@@ -49,14 +74,26 @@ interface PersistedSlice {
   operationalMode: OperationalMode;
   activePresetId: string | null;
   activeProfile: RecommendationProfile;
-  customConfig: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number } | null;
+  customConfig: MacSelection | null;
   items: WorkloadItem[];
   systemMemory: SystemMemorySettings;
   maxBudgetUsd: number | null;
-  compareConfigs: Array<{ macFamilyId: string; socId: string; memoryGiB: number; storageGB: number }>;
+  compareConfigs: MacSelection[];
   compareBaselineId: string | null;
   force2D: boolean;
   hasSeenGuide: boolean;
+  simScenarioId: SimulationScenarioId;
+  simAmbientTempC: number;
+  simAcConnected: boolean;
+  simInitialBatteryPct: number;
+  simEnduranceLoops: number;
+  simSeed: number;
+  racePresetId: string | null;
+  raceMachineA: MacSelection;
+  raceMachineB: MacSelection;
+  savedRuns: SavedSimulationRun[];
+  videoSettings: VideoExportSettings;
+  videoSourceMode: 'race' | 'single';
 }
 
 export interface LabStoreState {
@@ -80,7 +117,7 @@ export interface LabStoreState {
   showMethodologyModal: boolean;
   hasSeenGuide: boolean;
 
-  // Workload State
+  // Workload State (shared across Build, Simulate, Race, Create)
   activePresetId: string | null;
   operationalMode: OperationalMode;
   items: WorkloadItem[];
@@ -90,9 +127,25 @@ export interface LabStoreState {
 
   // Hardware Selection & Compare
   activeProfile: RecommendationProfile;
-  customConfig: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number } | null;
-  compareConfigs: Array<{ macFamilyId: string; socId: string; memoryGiB: number; storageGB: number }>;
+  customConfig: MacSelection | null;
+  compareConfigs: MacSelection[];
   compareBaselineId: string | null;
+
+  // Phase 3: Live Simulation, Race & Video Studio Shared State
+  simScenarioId: SimulationScenarioId;
+  simAmbientTempC: number;
+  simAcConnected: boolean;
+  simInitialBatteryPct: number;
+  simEnduranceLoops: number;
+  simSeed: number;
+  simAudioMuted: boolean; // Always starts muted on load!
+  simAudioVolume: number;
+  racePresetId: string | null;
+  raceMachineA: MacSelection;
+  raceMachineB: MacSelection;
+  savedRuns: SavedSimulationRun[];
+  videoSettings: VideoExportSettings;
+  videoSourceMode: 'race' | 'single';
 
   // Actions
   initDatasets: () => Promise<void>;
@@ -111,6 +164,7 @@ export interface LabStoreState {
 
   // Workload Actions
   applyPreset: (presetId: string) => void;
+  applyRacePreset: (racePresetId: string) => void;
   setOperationalMode: (mode: OperationalMode) => void;
   addModel: (modelId: string) => void;
   removeWorkloadItem: (instanceId: string) => void;
@@ -124,15 +178,33 @@ export interface LabStoreState {
 
   // Hardware Actions
   selectRecommendationProfile: (profile: RecommendationProfile) => void;
-  setCustomMacConfig: (cfg: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number } | null) => void;
-  addToCompare: (cfg: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number }) => void;
+  setCustomMacConfig: (cfg: MacSelection | null) => void;
+  addToCompare: (cfg: MacSelection) => void;
   removeFromCompare: (configId: string) => void;
   setCompareBaseline: (configId: string | null) => void;
   clearCompare: () => void;
+
+  // Phase 3 Actions
+  setSimScenarioId: (id: SimulationScenarioId) => void;
+  setSimAmbientTempC: (c: number) => void;
+  setSimAcConnected: (v: boolean) => void;
+  setSimInitialBatteryPct: (pct: number) => void;
+  setSimEnduranceLoops: (loops: number) => void;
+  setSimAudioMuted: (muted: boolean) => void;
+  setSimAudioVolume: (vol: number) => void;
+  setRaceMachineA: (sel: MacSelection) => void;
+  setRaceMachineB: (sel: MacSelection) => void;
+  saveSimulationRun: (run: SavedSimulationRun) => void;
+  deleteSavedRun: (id: string) => void;
+  updateVideoSettings: (patch: Partial<VideoExportSettings>) => void;
+  setVideoSourceMode: (mode: 'race' | 'single') => void;
+  openVideoStudioFrom: (source: 'race' | 'single', templateId?: VideoExportSettings['templateId']) => void;
 }
 
+const DEFAULT_RACE = RACE_PRESETS[0]!;
+
 function buildConfigFromSelection(
-  sel: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number },
+  sel: MacSelection,
   macsById: Map<string, MacFamily>,
   socsById: Map<string, SocSpec>,
 ): MacConfiguration | null {
@@ -206,6 +278,48 @@ function createItemsFromPreset(
   return { items, mode: preset.mode };
 }
 
+function createItemsFromRacePreset(
+  racePresetId: string,
+  datasets: LoadedDatasets,
+): {
+  items: WorkloadItem[];
+  mode: OperationalMode;
+  scenarioId: SimulationScenarioId;
+  machineA: MacSelection;
+  machineB: MacSelection;
+} | null {
+  const rp = RACE_PRESETS.find((r) => r.id === racePresetId);
+  if (!rp) return null;
+  const modelsById = new Map(datasets.models.map((m) => [m.id, m]));
+  const items: WorkloadItem[] = [];
+  rp.items.forEach((ri, idx) => {
+    const model = modelsById.get(ri.modelId);
+    if (!model) return;
+    const defaults = createDefaultWorkloadParams(model);
+    items.push({
+      instanceId: `${model.id}-r${idx + 1}`,
+      modelId: model.id,
+      enabled: true,
+      keepLoadedAfterStep: ri.keepLoadedAfterStep ?? true,
+      color: WORKLOAD_MODEL_COLORS[idx % WORKLOAD_MODEL_COLORS.length]!,
+      params: {
+        ...defaults,
+        quantization: ri.quantization ?? defaults.quantization,
+        backend: ri.backend ?? defaults.backend,
+        contextLength: ri.contextLength ?? defaults.contextLength,
+        outputTokens: ri.outputTokens ?? defaults.outputTokens,
+      },
+    });
+  });
+  return {
+    items,
+    mode: rp.operationalMode,
+    scenarioId: rp.scenarioId,
+    machineA: rp.machineA,
+    machineB: rp.machineB,
+  };
+}
+
 function saveToStorage(state: LabStoreState): void {
   if (typeof window === 'undefined') return;
   try {
@@ -227,10 +341,22 @@ function saveToStorage(state: LabStoreState): void {
       compareBaselineId: state.compareBaselineId,
       force2D: state.force2D,
       hasSeenGuide: state.hasSeenGuide,
+      simScenarioId: state.simScenarioId,
+      simAmbientTempC: state.simAmbientTempC,
+      simAcConnected: state.simAcConnected,
+      simInitialBatteryPct: state.simInitialBatteryPct,
+      simEnduranceLoops: state.simEnduranceLoops,
+      simSeed: state.simSeed,
+      racePresetId: state.racePresetId,
+      raceMachineA: state.raceMachineA,
+      raceMachineB: state.raceMachineB,
+      savedRuns: state.savedRuns,
+      videoSettings: state.videoSettings,
+      videoSourceMode: state.videoSourceMode,
     };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(slice));
   } catch {
-    // Ignore storage quota / privacy mode errors
+    // Ignore storage quota errors
   }
 }
 
@@ -272,7 +398,7 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
   currency: 'JPY',
   theme: 'dark',
   uiExperience: 'standard',
-  appMode: 'build',
+  appMode: 'race',
   workspaceView: 'mac3d',
   explodedView: false,
   force2D: false,
@@ -282,17 +408,32 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
   showMethodologyModal: false,
   hasSeenGuide: false,
 
-  activePresetId: 'local-coding-assistant',
-  operationalMode: 'resident',
+  activePresetId: null,
+  operationalMode: DEFAULT_RACE.operationalMode,
   items: [],
   systemMemory: DEFAULT_SYSTEM_MEMORY,
   thresholds: DEFAULT_THRESHOLDS,
   maxBudgetUsd: null,
 
   activeProfile: 'balanced',
-  customConfig: null,
+  customConfig: DEFAULT_RACE.machineB,
   compareConfigs: [],
   compareBaselineId: null,
+
+  simScenarioId: DEFAULT_RACE.scenarioId,
+  simAmbientTempC: 22,
+  simAcConnected: false,
+  simInitialBatteryPct: 92,
+  simEnduranceLoops: 1,
+  simSeed: 42026,
+  simAudioMuted: true,
+  simAudioVolume: 0.55,
+  racePresetId: DEFAULT_RACE.id,
+  raceMachineA: DEFAULT_RACE.machineA,
+  raceMachineB: DEFAULT_RACE.machineB,
+  savedRuns: [],
+  videoSettings: DEFAULT_VIDEO_SETTINGS,
+  videoSourceMode: 'race',
 
   initDatasets: async () => {
     set({ loading: true, loadError: null });
@@ -330,7 +471,6 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
       const modelsById = new Map<string, AIModelSpec>(models.map((m) => [m.id, m]));
       const socsById = new Map<string, SocSpec>(socs.map((s) => [s.id, s]));
 
-      // Restore from URL ?s=... first, then localStorage, then default preset
       const urlParams =
         typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
       const encodedUrl = urlParams?.get('s');
@@ -338,16 +478,18 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
       const saved = loadFromStorage();
 
       const locale: Locale = urlState?.lang ?? saved?.locale ?? 'ja';
-      const currency: Currency = urlState?.cur ?? saved?.currency ?? (locale === 'ja' ? 'JPY' : 'USD');
+      const currency: Currency =
+        urlState?.cur ?? saved?.currency ?? (locale === 'ja' ? 'JPY' : 'USD');
       const theme: ThemeMode = saved?.theme ?? 'dark';
       applyThemeToDom(theme);
 
-      const defaultPreset = createItemsFromPreset('local-coding-assistant', datasets)!;
-      let items: WorkloadItem[] = defaultPreset.items;
-      let operationalMode: OperationalMode = defaultPreset.mode;
-      let activePresetId: string | null = 'local-coding-assistant';
-      let customConfig = saved?.customConfig ?? null;
-      const appMode: AppMode = urlState?.appMode ?? saved?.appMode ?? 'build';
+      // Default to immediately actionable Local Coding Agent Race scenario
+      const defaultRaceBuilt = createItemsFromRacePreset(DEFAULT_RACE.id, datasets)!;
+      let items: WorkloadItem[] = defaultRaceBuilt.items;
+      let operationalMode: OperationalMode = defaultRaceBuilt.mode;
+      let activePresetId: string | null = null;
+      let customConfig: MacSelection | null = saved?.customConfig ?? DEFAULT_RACE.machineB;
+      const appMode: AppMode = urlState?.appMode ?? saved?.appMode ?? 'race';
       const systemMemory: SystemMemorySettings = {
         ...DEFAULT_SYSTEM_MEMORY,
         ...(saved?.systemMemory ?? {}),
@@ -378,7 +520,8 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
               inputTokens: ui.inTok ?? defaults.inputTokens,
               outputTokens: ui.outTok ?? defaults.outputTokens,
               batchSize: ui.bs ?? defaults.batchSize,
-              kvCachePrecision: (ui.kv as WorkloadItemParams['kvCachePrecision']) ?? defaults.kvCachePrecision,
+              kvCachePrecision:
+                (ui.kv as WorkloadItemParams['kvCachePrecision']) ?? defaults.kvCachePrecision,
               imageWidth: ui.iw ?? defaults.imageWidth,
               imageHeight: ui.ih ?? defaults.imageHeight,
               inferenceSteps: ui.st ?? defaults.inferenceSteps,
@@ -403,12 +546,11 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
         const validSaved = saved.items.filter((i) => modelsById.has(i.modelId));
         if (validSaved.length > 0) {
           items = validSaved;
-          operationalMode = saved.operationalMode ?? defaultPreset.mode;
+          operationalMode = saved.operationalMode ?? defaultRaceBuilt.mode;
           activePresetId = saved.activePresetId ?? null;
         }
       }
 
-      // Seed compare list with 3 meaningful baseline recommendations if empty
       let compareConfigs = saved?.compareConfigs ?? [];
       if (compareConfigs.length === 0) {
         const { recommendations } = computeLandscapeAndRecommendations({
@@ -422,16 +564,18 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
           thresholds: DEFAULT_THRESHOLDS,
         });
         const seeds = [
+          DEFAULT_RACE.machineA,
+          DEFAULT_RACE.machineB,
           recommendations.minimum_cost?.config,
-          recommendations.best_value?.config,
           recommendations.balanced?.config,
-          recommendations.performance?.config,
-        ].filter((c): c is MacConfiguration => Boolean(c));
+        ].filter(Boolean);
         const seen = new Set<string>();
         compareConfigs = [];
         for (const s of seeds) {
-          if (seen.has(s.id)) continue;
-          seen.add(s.id);
+          if (!s) continue;
+          const id = buildMacConfigId(s.macFamilyId, s.socId, s.memoryGiB, s.storageGB);
+          if (seen.has(id)) continue;
+          seen.add(id);
           compareConfigs.push({
             macFamilyId: s.macFamilyId,
             socId: s.socId,
@@ -461,6 +605,24 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
         compareBaselineId: saved?.compareBaselineId ?? null,
         force2D: saved?.force2D ?? false,
         hasSeenGuide: saved?.hasSeenGuide ?? false,
+        simScenarioId: saved?.simScenarioId ?? defaultRaceBuilt.scenarioId,
+        simAmbientTempC: saved?.simAmbientTempC ?? 22,
+        simAcConnected: saved?.simAcConnected ?? false,
+        simInitialBatteryPct: saved?.simInitialBatteryPct ?? 92,
+        simEnduranceLoops: saved?.simEnduranceLoops ?? 1,
+        simSeed: saved?.simSeed ?? 42026,
+        simAudioMuted: true, // Always start muted on page load!
+        racePresetId: saved?.racePresetId ?? DEFAULT_RACE.id,
+        raceMachineA: saved?.raceMachineA ?? DEFAULT_RACE.machineA,
+        raceMachineB: saved?.raceMachineB ?? DEFAULT_RACE.machineB,
+        savedRuns: saved?.savedRuns ?? [],
+        videoSettings: {
+          ...DEFAULT_VIDEO_SETTINGS,
+          ...(saved?.videoSettings ?? {}),
+          locale,
+          currency,
+        },
+        videoSourceMode: saved?.videoSourceMode ?? 'race',
       });
     } catch (err) {
       set({
@@ -471,11 +633,11 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
   },
 
   setLocale: (locale) => {
-    set({ locale });
+    set((s) => ({ locale, videoSettings: { ...s.videoSettings, locale } }));
     saveToStorage(get());
   },
   setCurrency: (currency) => {
-    set({ currency });
+    set((s) => ({ currency, videoSettings: { ...s.videoSettings, currency } }));
     saveToStorage(get());
   },
   setTheme: (theme) => {
@@ -517,11 +679,35 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
     if (!datasets) return;
     const built = createItemsFromPreset(presetId, datasets);
     if (!built) return;
+    const hasNonLlm = built.items.some((it) => {
+      const m = datasets.models.find((x) => x.id === it.modelId);
+      return m && m.primaryCategory !== 'language' && m.primaryCategory !== 'vision_multimodal';
+    });
     set({
       activePresetId: presetId,
+      racePresetId: null,
       items: built.items,
       operationalMode: built.mode,
-      customConfig: null, // Re-engage auto-recommendation for the new preset
+      simScenarioId: hasNonLlm ? 'multimodal_pipeline' : 'coding_agent',
+      customConfig: null,
+    });
+    saveToStorage(get());
+  },
+
+  applyRacePreset: (racePresetId) => {
+    const datasets = get().datasets;
+    if (!datasets) return;
+    const built = createItemsFromRacePreset(racePresetId, datasets);
+    if (!built) return;
+    set({
+      racePresetId,
+      activePresetId: null,
+      items: built.items,
+      operationalMode: built.mode,
+      simScenarioId: built.scenarioId,
+      raceMachineA: built.machineA,
+      raceMachineB: built.machineB,
+      customConfig: built.machineB,
     });
     saveToStorage(get());
   },
@@ -546,7 +732,15 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
       color: WORKLOAD_MODEL_COLORS[nextIdx % WORKLOAD_MODEL_COLORS.length]!,
       params: createDefaultWorkloadParams(model),
     };
-    set({ items: [...items, newItem], activePresetId: null });
+    const nextItems = [...items, newItem];
+    const hasNonLlm =
+      model.primaryCategory !== 'language' && model.primaryCategory !== 'vision_multimodal';
+    set({
+      items: nextItems,
+      activePresetId: null,
+      racePresetId: null,
+      simScenarioId: hasNonLlm ? 'multimodal_pipeline' : get().simScenarioId,
+    });
     saveToStorage(get());
   },
 
@@ -554,6 +748,7 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
     set({
       items: get().items.filter((i) => i.instanceId !== instanceId),
       activePresetId: null,
+      racePresetId: null,
     });
     saveToStorage(get());
   },
@@ -573,6 +768,7 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
         i.instanceId === instanceId ? { ...i, params: { ...i.params, ...patch } } : i,
       ),
       activePresetId: null,
+      racePresetId: null,
     });
     saveToStorage(get());
   },
@@ -626,10 +822,14 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
   addToCompare: (cfg) => {
     const id = buildMacConfigId(cfg.macFamilyId, cfg.socId, cfg.memoryGiB, cfg.storageGB);
     const existing = get().compareConfigs;
-    if (existing.some((c) => buildMacConfigId(c.macFamilyId, c.socId, c.memoryGiB, c.storageGB) === id)) {
+    if (
+      existing.some(
+        (c) => buildMacConfigId(c.macFamilyId, c.socId, c.memoryGiB, c.storageGB) === id,
+      )
+    ) {
       return;
     }
-    const next = [...existing, cfg].slice(-5); // keep up to 5 side-by-side configs
+    const next = [...existing, cfg].slice(-5);
     set({
       compareConfigs: next,
       compareBaselineId: get().compareBaselineId ?? id,
@@ -644,7 +844,12 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
     const baseline =
       get().compareBaselineId === configId
         ? next[0]
-          ? buildMacConfigId(next[0].macFamilyId, next[0].socId, next[0].memoryGiB, next[0].storageGB)
+          ? buildMacConfigId(
+              next[0].macFamilyId,
+              next[0].socId,
+              next[0].memoryGiB,
+              next[0].storageGB,
+            )
           : null
         : get().compareBaselineId;
     set({ compareConfigs: next, compareBaselineId: baseline });
@@ -658,6 +863,64 @@ export const useLabStore = create<LabStoreState>((set, get) => ({
 
   clearCompare: () => {
     set({ compareConfigs: [], compareBaselineId: null });
+    saveToStorage(get());
+  },
+
+  setSimScenarioId: (simScenarioId) => {
+    set({ simScenarioId });
+    saveToStorage(get());
+  },
+  setSimAmbientTempC: (simAmbientTempC) => {
+    set({ simAmbientTempC });
+    saveToStorage(get());
+  },
+  setSimAcConnected: (simAcConnected) => {
+    set({ simAcConnected });
+    saveToStorage(get());
+  },
+  setSimInitialBatteryPct: (simInitialBatteryPct) => {
+    set({ simInitialBatteryPct });
+    saveToStorage(get());
+  },
+  setSimEnduranceLoops: (simEnduranceLoops) => {
+    set({ simEnduranceLoops });
+    saveToStorage(get());
+  },
+  setSimAudioMuted: (simAudioMuted) => set({ simAudioMuted }),
+  setSimAudioVolume: (simAudioVolume) => set({ simAudioVolume }),
+  setRaceMachineA: (raceMachineA) => {
+    set({ raceMachineA, racePresetId: null });
+    saveToStorage(get());
+  },
+  setRaceMachineB: (raceMachineB) => {
+    set({ raceMachineB, racePresetId: null });
+    saveToStorage(get());
+  },
+  saveSimulationRun: (run) => {
+    set((s) => ({ savedRuns: [run, ...s.savedRuns].slice(0, 12) }));
+    saveToStorage(get());
+  },
+  deleteSavedRun: (id) => {
+    set((s) => ({ savedRuns: s.savedRuns.filter((r) => r.id !== id) }));
+    saveToStorage(get());
+  },
+  updateVideoSettings: (patch) => {
+    set((s) => ({ videoSettings: { ...s.videoSettings, ...patch } }));
+    saveToStorage(get());
+  },
+  setVideoSourceMode: (videoSourceMode) => {
+    set({ videoSourceMode });
+    saveToStorage(get());
+  },
+  openVideoStudioFrom: (source, templateId) => {
+    set((s) => ({
+      appMode: 'create',
+      videoSourceMode: source,
+      videoSettings: {
+        ...s.videoSettings,
+        templateId: templateId ?? (source === 'race' ? 'hardware_race' : 'local_ai_agent'),
+      },
+    }));
     saveToStorage(get());
   },
 }));

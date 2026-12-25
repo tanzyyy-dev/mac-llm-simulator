@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   computeLandscapeAndRecommendations,
   computeUpgradeImpact,
@@ -16,6 +16,8 @@ import { SimulationInspector } from '@/features/simulation/SimulationInspector';
 import { CompareMacsView } from '@/features/comparison/CompareMacsView';
 import { ModelExplorerView } from '@/features/model-explorer/ModelExplorerView';
 import { ExploreMyMacMatrix } from '@/features/configurator/ExploreMyMacMatrix';
+import { LiveSimulateWorkspace } from '@/features/simulate/LiveSimulateWorkspace';
+import { RaceWorkspace } from '@/features/race/RaceWorkspace';
 import { MemoryBreakdownChart } from '@/charts/TelemetryCharts';
 import { AppModals } from './Modals';
 import type { AppMode } from '@/types';
@@ -27,6 +29,8 @@ import {
   Cpu,
   Database,
   Download,
+  Film,
+  Flag,
   GitCompare,
   HelpCircle,
   Layers,
@@ -35,6 +39,7 @@ import {
   PanelLeftOpen,
   PanelRightClose,
   PanelRightOpen,
+  Play,
   Search,
   Share2,
   SlidersHorizontal,
@@ -43,7 +48,14 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
-const APP_MODES: AppMode[] = ['build', 'explore', 'compare', 'models'];
+const VideoStudioWorkspace = lazy(() =>
+  import('@/features/video-studio/VideoStudioWorkspace').then((m) => ({
+    default: m.VideoStudioWorkspace,
+  })),
+);
+
+const PRIMARY_MODES: AppMode[] = ['build', 'simulate', 'race', 'create'];
+const SECONDARY_MODES: AppMode[] = ['explore', 'compare', 'models'];
 
 export function App() {
   const initDatasets = useLabStore((s) => s.initDatasets);
@@ -79,13 +91,16 @@ export function App() {
   const [mobileTab, setMobileTab] = useState<'workload' | 'workspace' | 'inspector'>('workspace');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
-  // Collapsible Expert Mode side panes
   const [leftPaneCollapsed, setLeftPaneCollapsed] = useState(false);
   const [rightPaneCollapsed, setRightPaneCollapsed] = useState(false);
 
   useEffect(() => {
     void initDatasets();
   }, [initDatasets]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [appMode]);
 
   const t = TRANSLATIONS[locale];
 
@@ -179,7 +194,15 @@ export function App() {
       systemMemory,
       thresholds,
     });
-  }, [datasets, activeSimulation, recommendedBaseline, customConfig, socsById, systemMemory, thresholds]);
+  }, [
+    datasets,
+    activeSimulation,
+    recommendedBaseline,
+    customConfig,
+    socsById,
+    systemMemory,
+    thresholds,
+  ]);
 
   const handleShareUrl = async () => {
     if (!activeSimulation) return;
@@ -231,8 +254,8 @@ export function App() {
 
   if (loading || !datasets || !activeSimulation) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#090b10] text-zinc-200">
-        <Cpu className="h-8 w-8 animate-pulse text-blue-500" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#07090e] text-zinc-200">
+        <Cpu className="h-8 w-8 animate-pulse text-sky-500" />
         <div className="font-mono text-sm">
           {loadError ? `Error: ${loadError}` : 'Initializing Silicon Lab…'}
         </div>
@@ -247,107 +270,143 @@ export function App() {
         ? 'lg:col-span-9'
         : 'lg:col-span-6';
 
+  const modeIcon = (m: AppMode) => {
+    if (m === 'build') return SlidersHorizontal;
+    if (m === 'simulate') return Play;
+    if (m === 'race') return Flag;
+    if (m === 'create') return Film;
+    if (m === 'explore') return Sparkles;
+    if (m === 'compare') return GitCompare;
+    return Search;
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Minimal Apple-Inspired Single-Row Global Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/88 backdrop-blur-xl dark:border-white/8 dark:bg-[#090B10]/88">
-        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 lg:flex-nowrap sm:px-6">
-          {/* Brand + Standard/Expert Segmented Toggle */}
+      {/* PRECISION HARDWARE STUDIO NAVIGATION BAR */}
+      <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/92 backdrop-blur-xl dark:border-white/10 dark:bg-[#07090E]/92">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-2 px-3 py-2 lg:flex-nowrap sm:px-5">
+          {/* Brand */}
           <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setAppMode('build')}
+              onClick={() => setAppMode('race')}
               className="flex shrink-0 items-center gap-2 text-left whitespace-nowrap"
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-sm">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-500 text-zinc-950">
                 <Cpu className="h-4 w-4" />
               </div>
-              <span className="text-base font-semibold tracking-tight whitespace-nowrap text-zinc-900 dark:text-white">
-                Silicon Lab
+              <span className="font-mono text-sm font-extrabold tracking-wider whitespace-nowrap text-zinc-900 uppercase dark:text-white">
+                SILICON LAB
               </span>
             </button>
 
-            <div
-              role="group"
-              aria-label="Interface Mode"
-              className="surface-soft inline-flex shrink-0 items-center rounded-full p-0.5"
-            >
-              <button
-                type="button"
-                data-testid="ui-mode-standard"
-                onClick={() => {
-                  setUiExperience('standard');
-                  setAppMode('build');
-                }}
-                className={cn(
-                  'rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition',
-                  uiExperience === 'standard'
-                    ? 'bg-white text-zinc-900 shadow-sm dark:bg-blue-600 dark:text-white'
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white',
-                )}
+            {/* Build Standard/Expert Switch (only when in Build mode) */}
+            {appMode === 'build' && (
+              <div
+                role="group"
+                aria-label="Build Layout Mode"
+                className="lab-inset inline-flex shrink-0 items-center p-0.5"
               >
-                Standard
-              </button>
-              <button
-                type="button"
-                data-testid="ui-mode-expert"
-                onClick={() => setUiExperience('expert')}
-                className={cn(
-                  'rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition',
-                  uiExperience === 'expert'
-                    ? 'bg-white text-zinc-900 shadow-sm dark:bg-blue-600 dark:text-white'
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white',
-                )}
-              >
-                Expert
-              </button>
-            </div>
-          </div>
-
-          {/* 4 Application Modes */}
-          <nav aria-label="Application Modes" className="flex shrink-0 items-center gap-1">
-            {APP_MODES.map((m) => {
-              const Icon =
-                m === 'build'
-                  ? SlidersHorizontal
-                  : m === 'explore'
-                    ? Sparkles
-                    : m === 'compare'
-                      ? GitCompare
-                      : Search;
-              const active = appMode === m;
-              return (
                 <button
-                  key={m}
                   type="button"
-                  data-testid={`nav-mode-${m}`}
-                  onClick={() => setAppMode(m)}
+                  data-testid="ui-mode-standard"
+                  onClick={() => setUiExperience('standard')}
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition xl:text-sm',
-                    active
-                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
-                      : 'text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white',
+                    'rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap transition',
+                    uiExperience === 'standard'
+                      ? 'bg-sky-500 text-zinc-950'
+                      : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white',
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  <span className="hidden md:inline">{t.modes[m]}</span>
-                  {m === 'compare' && compareCount > 0 && (
-                    <span className="rounded-full bg-blue-500/20 px-1.5 font-mono text-xs text-blue-600 dark:text-blue-300">
-                      {compareCount}
-                    </span>
-                  )}
+                  Standard
                 </button>
-              );
-            })}
+                <button
+                  type="button"
+                  data-testid="ui-mode-expert"
+                  onClick={() => setUiExperience('expert')}
+                  className={cn(
+                    'rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap transition',
+                    uiExperience === 'expert'
+                      ? 'bg-sky-500 text-zinc-950'
+                      : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white',
+                  )}
+                >
+                  Expert
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Primary 4 Studio Modes + Secondary Catalog Tabs */}
+          <nav
+            aria-label="Application Modes"
+            className="flex min-w-0 items-center gap-1 overflow-x-auto sm:overflow-visible"
+          >
+            <div className="lab-inset inline-flex shrink-0 items-center p-0.5">
+              {PRIMARY_MODES.map((m) => {
+                const Icon = modeIcon(m);
+                const active = appMode === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    data-testid={`nav-mode-${m}`}
+                    onClick={() => setAppMode(m)}
+                    className={cn(
+                      'inline-flex shrink-0 items-center gap-1.5 rounded px-2.5 py-1 text-xs font-bold whitespace-nowrap transition',
+                      active
+                        ? m === 'create'
+                          ? 'bg-violet-600 text-white'
+                          : 'bg-sky-500 text-zinc-950'
+                        : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white',
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span>{t.modes[m]}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="mx-1 hidden h-4 w-px bg-zinc-300 dark:bg-white/15 md:inline-block" />
+
+            <div className="flex shrink-0 items-center gap-0.5">
+              {SECONDARY_MODES.map((m) => {
+                const Icon = modeIcon(m);
+                const active = appMode === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    data-testid={`nav-mode-${m}`}
+                    onClick={() => setAppMode(m)}
+                    className={cn(
+                      'inline-flex shrink-0 items-center gap-1 rounded px-2 py-1 text-xs font-semibold whitespace-nowrap transition',
+                      active
+                        ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
+                        : 'text-zinc-500 hover:bg-zinc-200/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white',
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="hidden xl:inline">{t.modes[m]}</span>
+                    {m === 'compare' && compareCount > 0 && (
+                      <span className="rounded bg-sky-500/20 px-1 font-mono text-xs text-sky-600 dark:text-sky-300">
+                        {compareCount}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </nav>
 
-          {/* Clean Restrained Utility Controls */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          {/* Right Utility Strip */}
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
               data-testid="toggle-currency"
               onClick={() => setCurrency(currency === 'JPY' ? 'USD' : 'JPY')}
-              className="surface-soft rounded-full px-2.5 py-1.5 font-mono text-xs font-semibold whitespace-nowrap text-zinc-800 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
+              className="lab-inset px-2 py-1 font-mono text-xs font-semibold whitespace-nowrap text-zinc-800 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
             >
               {currency === 'JPY' ? '¥ JPY' : '$ USD'}
             </button>
@@ -356,7 +415,7 @@ export function App() {
               type="button"
               data-testid="toggle-locale"
               onClick={() => setLocale(locale === 'ja' ? 'en' : 'ja')}
-              className="surface-soft rounded-full px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-800 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
+              className="lab-inset px-2 py-1 text-xs font-semibold whitespace-nowrap text-zinc-800 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
             >
               {locale === 'ja' ? 'EN' : '日本語'}
             </button>
@@ -366,7 +425,7 @@ export function App() {
               data-testid="toggle-theme"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               aria-label={t.nav.toggleTheme}
-              className="surface-soft rounded-full p-2 text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
+              className="lab-inset p-1.5 text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -375,17 +434,18 @@ export function App() {
               type="button"
               data-testid="share-url-btn"
               onClick={handleShareUrl}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-600/12 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-blue-600 hover:bg-blue-600 hover:text-white dark:text-blue-300"
+              title={t.nav.share}
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/12 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-sky-600 hover:bg-sky-500 hover:text-zinc-950 dark:text-sky-300"
             >
               {copiedUrl ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
-              <span className="hidden xl:inline">{copiedUrl ? t.nav.copied : t.nav.share}</span>
+              <span className="hidden 2xl:inline">{copiedUrl ? t.nav.copied : t.nav.share}</span>
             </button>
 
             <button
               type="button"
               onClick={handleExportJson}
               title={t.nav.exportJson}
-              className="surface-soft hidden rounded-full p-2 text-zinc-700 hover:bg-zinc-200 sm:inline-flex dark:text-zinc-200 dark:hover:bg-white/15"
+              className="lab-inset hidden p-1.5 text-zinc-700 hover:bg-zinc-200 sm:inline-flex dark:text-zinc-200 dark:hover:bg-white/15"
             >
               <Download className="h-4 w-4" />
             </button>
@@ -394,9 +454,9 @@ export function App() {
               type="button"
               onClick={() => setShowSourcesModal(true)}
               title={`${t.nav.dataSources} (${datasets.metadata.lastUpdatedAt})`}
-              className="surface-soft hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 font-mono text-xs whitespace-nowrap text-zinc-600 hover:bg-zinc-200 lg:inline-flex dark:text-zinc-300 dark:hover:bg-white/15"
+              className="lab-inset hidden items-center gap-1 px-2 py-1 font-mono text-xs whitespace-nowrap text-zinc-600 hover:bg-zinc-200 lg:inline-flex dark:text-zinc-300 dark:hover:bg-white/15"
             >
-              <Database className="h-3.5 w-3.5 text-blue-500" />
+              <Database className="h-3.5 w-3.5 text-sky-500" />
               <span className="hidden 2xl:inline">{datasets.metadata.lastUpdatedAt}</span>
             </button>
 
@@ -404,7 +464,7 @@ export function App() {
               type="button"
               onClick={() => setShowGuideModal(true)}
               aria-label={t.nav.guide}
-              className="surface-soft rounded-full p-2 text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
+              className="lab-inset p-1.5 text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
             >
               <HelpCircle className="h-4 w-4" />
             </button>
@@ -412,8 +472,46 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* MAIN INTERACTIVE STAGE */}
       <main className="flex-1">
+        {appMode === 'race' && (
+          <RaceWorkspace
+            datasets={datasets}
+            landscape={landscape}
+            macsById={macsById}
+            socsById={socsById}
+            webglSupported={webglSupported}
+          />
+        )}
+
+        {appMode === 'simulate' && (
+          <LiveSimulateWorkspace
+            datasets={datasets}
+            activeSimulation={activeSimulation}
+            landscape={landscape}
+            macsById={macsById}
+            socsById={socsById}
+            webglSupported={webglSupported}
+          />
+        )}
+
+        {appMode === 'create' && (
+          <Suspense
+            fallback={
+              <div className="flex h-[65vh] items-center justify-center font-mono text-sm text-zinc-400">
+                Loading Video Studio (Mediabunny + GSAP + WebCodecs)…
+              </div>
+            }
+          >
+            <VideoStudioWorkspace
+              datasets={datasets}
+              activeSimulation={activeSimulation}
+              macsById={macsById}
+              socsById={socsById}
+            />
+          </Suspense>
+        )}
+
         {appMode === 'compare' && (
           <CompareMacsView datasets={datasets} currentSimulation={activeSimulation} />
         )}
@@ -422,7 +520,6 @@ export function App() {
           <ModelExplorerView datasets={datasets} currentSimulation={activeSimulation} />
         )}
 
-        {/* STANDARD MODE (Default Build Experience) */}
         {appMode === 'build' && uiExperience === 'standard' && (
           <StandardWorkspace
             datasets={datasets}
@@ -436,12 +533,11 @@ export function App() {
           />
         )}
 
-        {/* EXPERT MODE (Refined 3-Pane Cockpit with Collapsible Panes) OR EXPLORE MY MAC */}
         {(appMode === 'explore' || (appMode === 'build' && uiExperience === 'expert')) && (
           <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-4 p-4 sm:p-5">
             {appMode === 'explore' && (
-              <div className="surface-card rounded-2xl bg-blue-500/8 px-5 py-4 text-sm">
-                <div className="font-semibold text-blue-700 dark:text-blue-300">
+              <div className="lab-panel bg-sky-500/8 px-5 py-4 text-sm">
+                <div className="font-semibold text-sky-700 dark:text-sky-300">
                   {t.exploreMyMac.bannerTitle}
                 </div>
                 <p className="mt-1 text-zinc-600 dark:text-zinc-300">
@@ -450,16 +546,19 @@ export function App() {
               </div>
             )}
 
-            {/* Expert Mode Panel Collapse Controls (Desktop) */}
             {!isMobile && (
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   data-testid="collapse-left-pane"
                   onClick={() => setLeftPaneCollapsed((v) => !v)}
-                  className="surface-soft inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
+                  className="lab-inset inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
                 >
-                  {leftPaneCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+                  {leftPaneCollapsed ? (
+                    <PanelLeftOpen className="h-4 w-4" />
+                  ) : (
+                    <PanelLeftClose className="h-4 w-4" />
+                  )}
                   {leftPaneCollapsed
                     ? locale === 'ja'
                       ? 'モデル選択パネルを表示'
@@ -472,9 +571,13 @@ export function App() {
                   type="button"
                   data-testid="collapse-right-pane"
                   onClick={() => setRightPaneCollapsed((v) => !v)}
-                  className="surface-soft inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
+                  className="lab-inset inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-white/15"
                 >
-                  {rightPaneCollapsed ? <PanelRightOpen className="h-4 w-4" /> : <PanelRightClose className="h-4 w-4" />}
+                  {rightPaneCollapsed ? (
+                    <PanelRightOpen className="h-4 w-4" />
+                  ) : (
+                    <PanelRightClose className="h-4 w-4" />
+                  )}
                   {rightPaneCollapsed
                     ? locale === 'ja'
                       ? '分析インスペクタを表示'
@@ -486,9 +589,8 @@ export function App() {
               </div>
             )}
 
-            {/* Mobile Step/Tab Switcher (< lg) */}
             {isMobile && (
-              <div className="surface-soft grid grid-cols-3 gap-1 rounded-2xl p-1">
+              <div className="lab-inset grid grid-cols-3 gap-1 p-1">
                 {(['workload', 'workspace', 'inspector'] as const).map((tab) => (
                   <button
                     key={tab}
@@ -496,9 +598,9 @@ export function App() {
                     data-testid={`mobile-tab-${tab}`}
                     onClick={() => setMobileTab(tab)}
                     className={cn(
-                      'rounded-xl py-2.5 text-xs font-semibold transition',
+                      'rounded py-2 text-xs font-semibold transition',
                       mobileTab === tab
-                        ? 'bg-blue-600 text-white shadow'
+                        ? 'bg-sky-500 text-zinc-950'
                         : 'text-zinc-600 dark:text-zinc-300',
                     )}
                   >
@@ -508,7 +610,6 @@ export function App() {
               </div>
             )}
 
-            {/* Desktop 3-Pane Expert Grid / Mobile Active Tab */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               {((!isMobile && !leftPaneCollapsed) || (isMobile && mobileTab === 'workload')) && (
                 <div className="lg:col-span-3">
@@ -544,15 +645,14 @@ export function App() {
               <ExploreMyMacMatrix datasets={datasets} simulation={activeSimulation} />
             )}
 
-            {/* Collapsible Bottom Analytics Drawer */}
-            <div className="surface-card rounded-2xl">
+            <div className="lab-panel">
               <button
                 type="button"
                 onClick={() => setDrawerOpen((v) => !v)}
-                className="flex w-full items-center justify-between px-5 py-3.5 text-sm font-semibold text-zinc-800 hover:text-blue-600 dark:text-zinc-200"
+                className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-zinc-800 hover:text-sky-500 dark:text-zinc-200"
               >
                 <span className="flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-blue-500" />
+                  <Layers className="h-4 w-4 text-sky-500" />
                   {t.inspector.analyticsDrawer}
                 </span>
                 {drawerOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
@@ -562,7 +662,9 @@ export function App() {
                 <div className="grid grid-cols-1 gap-6 border-t border-zinc-200/70 p-5 lg:grid-cols-2 dark:border-white/10">
                   <div>
                     <div className="mb-2 text-sm font-semibold">
-                      {locale === 'ja' ? 'ユニファイドメモリ成分分解 (GiB)' : 'Unified Memory Breakdown (GiB)'}
+                      {locale === 'ja'
+                        ? 'ユニファイドメモリ成分分解 (GiB)'
+                        : 'Unified Memory Breakdown (GiB)'}
                     </div>
                     <MemoryBreakdownChart
                       simulation={activeSimulation}
@@ -572,24 +674,26 @@ export function App() {
                   </div>
                   <div className="space-y-3 text-sm">
                     <div className="font-semibold">
-                      {locale === 'ja' ? 'SoCアーキテクチャ・Neural Engine注記' : 'SoC Architecture & Neural Engine Note'}
+                      {locale === 'ja'
+                        ? 'SoCアーキテクチャ・Neural Engine注記'
+                        : 'SoC Architecture & Neural Engine Note'}
                     </div>
-                    <p className="surface-soft rounded-xl p-3.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                    <p className="lab-inset p-3.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
                       {activeSimulation.soc.aneUsageNote}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => setShowSourcesModal(true)}
-                        className="surface-soft inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-white/15"
+                        className="lab-inset inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-white/15"
                       >
-                        <BookOpen className="h-3.5 w-3.5 text-blue-500" />
+                        <BookOpen className="h-3.5 w-3.5 text-sky-500" />
                         {t.nav.dataSources}
                       </button>
                       <button
                         type="button"
                         onClick={() => setAppMode('compare')}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-blue-600/12 px-3.5 py-2 text-xs font-semibold text-blue-600 hover:bg-blue-600 hover:text-white dark:text-blue-300"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-600 hover:bg-sky-500 hover:text-zinc-950 dark:text-sky-300"
                       >
                         <GitCompare className="h-3.5 w-3.5" />
                         {t.modes.compare} ({compareCount})
@@ -603,14 +707,14 @@ export function App() {
         )}
       </main>
 
-      {/* Clean Minimal Footer */}
-      <footer className="mt-12 border-t border-zinc-200/70 py-6 text-xs text-zinc-500 dark:border-white/8 dark:text-zinc-400">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6">
+      {/* COMPACT ATTRIBUTION FOOTER */}
+      <footer className="mt-6 border-t border-zinc-200/70 py-4 text-xs text-zinc-500 dark:border-white/8 dark:text-zinc-400">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-2 px-4 sm:px-5">
           <span>
-            Silicon Lab — Unofficial Local AI Hardware Simulator (Not affiliated with Apple Inc. or model developers).
+            Silicon Lab — Unofficial Local AI Hardware Simulator · SIMULATED PERFORMANCE (Not affiliated with Apple Inc. or model developers).
           </span>
           <span className="font-mono">
-            {t.nav.updated}: {datasets.metadata.lastUpdatedAt} · MIT License
+            {t.nav.updated}: {datasets.metadata.lastUpdatedAt} · MIT (App) / MPL-2.0 (Mediabunny)
           </span>
         </div>
       </footer>

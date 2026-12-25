@@ -4,25 +4,27 @@
 
 @layer base {
   :root {
-    --bg-canvas: #f5f5f7;
+    --bg-canvas: #eef0f4;
     --bg-surface: #ffffff;
-    --bg-surface-soft: #ebebef;
-    --bg-panel: #ffffff;
-    --bg-elevated: #f0f2f6;
-    --border-subtle: rgba(15, 23, 42, 0.08);
-    --text-primary: #1d1d1f;
-    --text-secondary: #515154;
+    --bg-surface-soft: #e6e9ef;
+    --bg-panel: #f8f9fb;
+    --bg-elevated: #eceff4;
+    --border-subtle: rgba(15, 23, 42, 0.11);
+    --border-strong: rgba(15, 23, 42, 0.2);
+    --text-primary: #111318;
+    --text-secondary: #4b5563;
   }
 
   .dark {
-    --bg-canvas: #090b10;
-    --bg-surface: #12161f;
-    --bg-surface-soft: #181e2a;
-    --bg-panel: #11151e;
-    --bg-elevated: #171d28;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --text-primary: #f5f5f7;
-    --text-secondary: #a1a1aa;
+    --bg-canvas: #07090e;
+    --bg-surface: #0e121b;
+    --bg-surface-soft: #141a26;
+    --bg-panel: #0c1018;
+    --bg-elevated: #141b28;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
   }
 
   html {
@@ -39,7 +41,7 @@
       "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI",
       sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    line-height: 1.6;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -48,13 +50,30 @@
   }
 }
 
-.surface-card {
+/* Precision Hardware Instrument Surfaces (Gran Turismo / Engineering Lab inspired) */
+.lab-panel {
   background-color: var(--bg-surface);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
 }
 
-.dark .surface-card {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 36px rgba(0, 0, 0, 0.35);
+.lab-inset {
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.lab-terminal {
+  background-color: #06080d;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  color: #e2e8f0;
+}
+
+/* Backwards-compatible tonal surfaces used in Build/Compare/Explorer */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 }
 
 .surface-soft {
@@ -80,9 +99,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
-  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.48);
+  background: rgba(148, 163, 184, 0.5);
 }

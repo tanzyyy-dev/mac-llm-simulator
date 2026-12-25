@@ -2,7 +2,8 @@ import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import type { Currency, LandscapePoint, Locale, WorkloadSimulationResult, WorkspaceView } from '@/types';
-import { MacProductViewer } from './MacProductViewer';
+import type { TelemetrySnapshot } from '@/sim';
+import { MacProductViewer, type HardwareViewMode } from './MacProductViewer';
 import { UnifiedMemoryScene } from './UnifiedMemoryScene';
 import { InferenceFlowScene } from './InferenceFlowScene';
 import { PerformanceLandscape } from './PerformanceLandscape';
@@ -13,6 +14,8 @@ interface SceneProps {
   landscape: LandscapePoint[];
   onSelectLandscapeConfig: (point: LandscapePoint) => void;
   exploded: boolean;
+  hardwareViewMode?: HardwareViewMode;
+  liveSnapshot?: TelemetrySnapshot | null;
   reducedMotion: boolean;
   documentVisible: boolean;
   theme: 'dark' | 'light';
@@ -45,6 +48,8 @@ export default function SiliconWorkspace3D({
   landscape,
   onSelectLandscapeConfig,
   exploded,
+  hardwareViewMode = 'product',
+  liveSnapshot = null,
   reducedMotion,
   documentVisible,
   theme,
@@ -155,6 +160,8 @@ export default function SiliconWorkspace3D({
             <MacProductViewer
               simulation={simulation}
               exploded={exploded}
+              hardwareViewMode={hardwareViewMode}
+              liveSnapshot={liveSnapshot}
               reducedMotion={reducedMotion}
               theme={theme}
               locale={locale}
@@ -163,6 +170,7 @@ export default function SiliconWorkspace3D({
           {view === 'memory3d' && (
             <UnifiedMemoryScene
               simulation={simulation}
+              liveSnapshot={liveSnapshot}
               reducedMotion={reducedMotion}
               theme={theme}
               locale={locale}
@@ -171,6 +179,7 @@ export default function SiliconWorkspace3D({
           {view === 'flow3d' && (
             <InferenceFlowScene
               simulation={simulation}
+              liveSnapshot={liveSnapshot}
               reducedMotion={reducedMotion}
               theme={theme}
               locale={locale}

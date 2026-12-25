@@ -3,10 +3,12 @@ import { useFrame } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Locale, WorkloadSimulationResult } from '@/types';
+import type { TelemetrySnapshot } from '@/sim';
 import { SceneLabel } from './SceneLabel';
 
 interface Props {
   simulation: WorkloadSimulationResult;
+  liveSnapshot?: TelemetrySnapshot | null;
   reducedMotion: boolean;
   theme: 'dark' | 'light';
   locale: Locale;
@@ -43,10 +45,22 @@ function DataPulse({ start, end, color, speed, offset, reducedMotion }: DataPuls
   );
 }
 
-export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }: Props) {
+export function InferenceFlowScene({
+  simulation,
+  liveSnapshot = null,
+  reducedMotion,
+  theme,
+  locale,
+}: Props) {
   const { soc, memory, models, mode } = simulation;
-  const bwSpeed = Math.min(1.6, Math.max(0.35, soc.memoryBandwidthGBs / 480));
-  const memFillRatio = Math.min(1, memory.totalAllocatedGiB / Math.max(1, memory.physicalMemoryGiB));
+  const activeBw = liveSnapshot ? liveSnapshot.memoryBandwidthUsageGBs : soc.memoryBandwidthGBs * 0.72;
+  const bwSpeed = Math.min(1.8, Math.max(0.18, activeBw / 380));
+  const memAlloc = liveSnapshot ? liveSnapshot.memoryUsageGiB : memory.totalAllocatedGiB;
+  const memFillRatio = Math.min(1, memAlloc / Math.max(1, memory.physicalMemoryGiB));
+  const ssdHot =
+    liveSnapshot
+      ? liveSnapshot.phase === 'model_load' || liveSnapshot.swapUsageGiB > 0.2
+      : mode === 'sequential' || mode === 'pipeline';
   const gpuGridCount = Math.min(20, Math.max(4, Math.round(soc.gpuCores / 4)));
 
   const activeModelColors = useMemo(() => {
@@ -119,7 +133,7 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
                 {locale === 'ja' ? 'ユニファイドメモリ' : 'Unified Memory'}
               </div>
               <div className="text-cyan-300">
-                {memory.totalAllocatedGiB.toFixed(1)} / {memory.physicalMemoryGiB} GiB
+                {memAlloc.toFixed(1)} / {memory.physicalMemoryGiB} GiB
               </div>
             </div>
           </SceneLabel>
@@ -182,14 +196,14 @@ export function InferenceFlowScene({ simulation, reducedMotion, theme, locale }:
           </mesh>
         ))}
 
-        {/* SSD -> UMA Weight Streaming Pulses (heavier in Sequential / Pipeline unload) */}
+        {/* SSD -> UMA Weight Streaming Pulses (heavier during model_load / swap) */}
         {[0, 0.5].map((off, idx) => (
           <DataPulse
             key={`ssd-${idx}`}
             start={[-1.72, 0, 0]}
             end={[-0.52, 0, 0]}
-            color={mode === 'sequential' || mode === 'pipeline' ? '#F59E0B' : '#64748B'}
-            speed={mode === 'sequential' || mode === 'pipeline' ? 0.55 : 0.2}
+            color={ssdHot ? '#F59E0B' : '#64748B'}
+            speed={ssdHot ? 0.78 : 0.16}
             offset={off}
             reducedMotion={reducedMotion}
           />

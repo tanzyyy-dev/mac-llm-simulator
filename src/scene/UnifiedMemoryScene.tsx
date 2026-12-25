@@ -3,10 +3,12 @@ import { useFrame } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Locale, WorkloadSimulationResult } from '@/types';
+import type { TelemetrySnapshot } from '@/sim';
 import { SceneLabel } from './SceneLabel';
 
 interface Props {
   simulation: WorkloadSimulationResult;
+  liveSnapshot?: TelemetrySnapshot | null;
   reducedMotion: boolean;
   theme: 'dark' | 'light';
   locale: Locale;
@@ -83,12 +85,29 @@ function AnimatedSlab({
   );
 }
 
-export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }: Props) {
+export function UnifiedMemoryScene({
+  simulation,
+  liveSnapshot = null,
+  reducedMotion,
+  theme,
+  locale,
+}: Props) {
   const { memory, models, mode } = simulation;
   const CHAMBER_HEIGHT = 2.6;
   const CHAMBER_W = 1.65;
   const CHAMBER_D = 1.65;
   const physGiB = Math.max(1, memory.physicalMemoryGiB);
+
+  const liveWeightsGiB = liveSnapshot ? liveSnapshot.memoryBreakdown.modelWeightsGiB : memory.modelWeightsGiB;
+  const liveKvGiB = liveSnapshot ? liveSnapshot.memoryBreakdown.kvCacheGiB : memory.kvCacheGiB;
+  const liveActGiB = liveSnapshot
+    ? liveSnapshot.memoryBreakdown.activationsGiB + liveSnapshot.memoryBreakdown.intermediateTensorsGiB
+    : memory.activationsGiB + memory.intermediateTensorsGiB;
+  const liveRuntimeGiB = liveSnapshot
+    ? liveSnapshot.memoryBreakdown.runtimeOverheadGiB + liveSnapshot.memoryBreakdown.metalBuffersGiB
+    : memory.runtimeOverheadGiB + memory.metalBuffersGiB;
+  const liveShortfallGiB = liveSnapshot ? liveSnapshot.memoryBreakdown.shortfallGiB : memory.shortfallGiB;
+  const liveSwapGiB = liveSnapshot ? liveSnapshot.swapUsageGiB : 0;
 
   const { slabs, gpuLimitY, overflowHeight, usedTotalGiB } = useMemo(() => {
     const list: MemorySlab[] = [];
@@ -115,22 +134,22 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
     }
 
     // 2. Runtime & Metal Buffers
-    if (memory.runtimeOverheadGiB + memory.metalBuffersGiB > 0.05) {
+    if (liveRuntimeGiB > 0.05) {
       list.push({
         id: 'runtime-metal',
         label: locale === 'ja' ? 'ランタイム + Metal' : 'Runtime + Metal',
         sublabel: 'Overhead',
-        giB: memory.runtimeOverheadGiB + memory.metalBuffersGiB,
+        giB: liveRuntimeGiB,
         color: '#0284C7',
         opacity: 0.82,
       });
     }
 
-    // 3. Per-model weights (scaled accurately to match mode's aggregated weights!)
+    // 3. Per-model weights (scaled accurately to match live load progress!)
     const rawWeightSum = models.reduce((s, m) => s + m.memory.modelWeightsGiB, 0);
-    const weightRatio = rawWeightSum > 0 ? memory.modelWeightsGiB / rawWeightSum : 0;
+    const weightRatio = rawWeightSum > 0 ? liveWeightsGiB / rawWeightSum : 0;
 
-    if (mode === 'sequential' && models.length > 0) {
+    if (mode === 'sequential' && models.length > 0 && liveWeightsGiB > 0.05) {
       const peakModel = models.reduce((best, cur) =>
         cur.memory.totalModelGiB > best.memory.totalModelGiB ? cur : best,
       );
@@ -138,7 +157,7 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
         id: `model-${peakModel.instanceId}`,
         label: `${peakModel.modelName.slice(0, 20)} (${locale === 'ja' ? 'ウェイト' : 'Weights'})`,
         sublabel: 'Peak Sequential',
-        giB: memory.modelWeightsGiB,
+        giB: liveWeightsGiB,
         color: peakModel.color,
         emissive: true,
       });
@@ -158,30 +177,40 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
     }
 
     // 4. KV Cache & Activations
-    if (memory.kvCacheGiB > 0.05) {
+    if (liveKvGiB > 0.05) {
       list.push({
         id: 'kv-cache',
         label: locale === 'ja' ? 'KVキャッシュ' : 'KV Cache',
         sublabel: 'Context',
-        giB: memory.kvCacheGiB,
+        giB: liveKvGiB,
         color: '#22D3EE',
         emissive: true,
       });
     }
-    if (memory.activationsGiB + memory.intermediateTensorsGiB > 0.05) {
+    if (liveActGiB > 0.05) {
       list.push({
         id: 'activations',
         label: locale === 'ja' ? 'アクティベーション/テンソル' : 'Activations / Tensors',
         sublabel: 'Scratch',
-        giB: memory.activationsGiB + memory.intermediateTensorsGiB,
+        giB: liveActGiB,
         color: '#A78BFA',
+        emissive: true,
+      });
+    }
+    if (liveSwapGiB > 0.1) {
+      list.push({
+        id: 'ssd-swap',
+        label: locale === 'ja' ? 'SSDスワップ退避' : 'SSD Swap Spill',
+        sublabel: 'Swap',
+        giB: liveSwapGiB,
+        color: '#F59E0B',
         emissive: true,
       });
     }
 
     const totalUsed = list.reduce((s, x) => s + x.giB, 0);
     const gpuLimitRatio = Math.min(1, memory.gpuWorkingSetLimitGiB / physGiB);
-    const overflowGiB = Math.max(0, totalUsed - physGiB);
+    const overflowGiB = Math.max(0, liveShortfallGiB, totalUsed - physGiB);
 
     return {
       slabs: list,
@@ -189,7 +218,7 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
       overflowHeight: Math.min(1.1, (overflowGiB / physGiB) * CHAMBER_HEIGHT),
       usedTotalGiB: totalUsed,
     };
-  }, [memory, models, mode, physGiB, locale]);
+  }, [memory, models, mode, physGiB, locale, liveWeightsGiB, liveKvGiB, liveActGiB, liveRuntimeGiB, liveShortfallGiB, liveSwapGiB]);
 
   // Compute stacked Y centers (capped inside physical chamber; overflow rendered on top!)
   const placedSlabs = useMemo(() => {
@@ -279,7 +308,7 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
         ))}
 
         {/* Overflow / Shortfall Crimson Volume */}
-        {memory.shortfallGiB > 0 && (
+        {liveShortfallGiB > 0 && (
           <group position={[0, CHAMBER_HEIGHT / 2 + Math.max(0.28, overflowHeight) / 2 + 0.08, 0]}>
             <mesh>
               <boxGeometry args={[CHAMBER_W, Math.max(0.28, overflowHeight), CHAMBER_D]} />
@@ -293,7 +322,7 @@ export function UnifiedMemoryScene({ simulation, reducedMotion, theme, locale }:
             </mesh>
             <SceneLabel position={[0, Math.max(0.28, overflowHeight) / 2 + 0.2, 0]} center>
               <div className="pointer-events-none whitespace-nowrap rounded-md border border-rose-400 bg-rose-950/95 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-100 shadow-xl">
-                {locale === 'ja' ? 'メモリ不足' : 'SHORTFALL'} +{memory.shortfallGiB.toFixed(1)} GiB
+                {locale === 'ja' ? 'メモリ不足' : 'SHORTFALL'} +{liveShortfallGiB.toFixed(1)} GiB
               </div>
             </SceneLabel>
           </group>

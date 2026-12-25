@@ -11,6 +11,9 @@ export interface Translations {
   appTagline: string;
   modes: {
     build: string;
+    simulate: string;
+    race: string;
+    create: string;
     explore: string;
     compare: string;
     models: string;
@@ -182,10 +185,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
   ja: {
     appTagline: 'Your Mac. Your AI. Your Possibilities.',
     modes: {
-      build: 'Build My Mac',
-      explore: 'Explore My Mac',
-      compare: 'Compare Macs',
-      models: 'Model Explorer',
+      build: 'Build',
+      simulate: 'Simulate',
+      race: 'Race',
+      create: 'Create',
+      explore: 'Explore',
+      compare: 'Compare',
+      models: 'Models',
     },
     views: {
       mac3d: 'Mac 3D',
@@ -411,10 +417,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
   en: {
     appTagline: 'Your Mac. Your AI. Your Possibilities.',
     modes: {
-      build: 'Build My Mac',
-      explore: 'Explore My Mac',
-      compare: 'Compare Macs',
-      models: 'Model Explorer',
+      build: 'Build',
+      simulate: 'Simulate',
+      race: 'Race',
+      create: 'Create',
+      explore: 'Explore',
+      compare: 'Compare',
+      models: 'Models',
     },
     views: {
       mac3d: 'Mac 3D',

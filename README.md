@@ -1,68 +1,74 @@
-# Silicon Lab — Local AI Hardware Simulator
+# Silicon Lab — Local AI Hardware Simulator & Video Studio
 
 **Your Mac. Your AI. Your Possibilities.**
 
-Silicon Lab is an interactive, client-side 3D hardware simulator and local AI workload analyzer purpose-built for **Apple Silicon Macs**. Combine multiple AI models across 7 categories, simulate real unified memory physics and category-specific inference throughput, explore official Apple BTO configurations on a 3D Pareto frontier, and compare candidate Macs side-by-side — all 100% locally in your browser with zero backend or API keys required.
+Silicon Lab is an interactive, 100% browser-native **3D Apple Silicon AI Hardware Simulator, Synchronized Dual-Mac Race Arena, and Serverless Video Studio**. Run virtual Apple Silicon Macs side-by-side on real multi-model AI workloads, observe live token streaming, coding agent workflows, unified memory pressure, SSD swap / Metal OOM behavior, conceptual thermal & cooling airflow physics, and procedural stereo fan acoustics — then turn any simulation into a downloadable **1080p / 9:16 MP4 or WebM comparison video with synchronized audio** directly inside your browser (zero backend, zero API keys, zero FFmpeg install).
 
-> **Disclaimer**: Silicon Lab is an independent, unofficial open-source project not affiliated with Apple Inc. or any AI model developer. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+> **Disclaimer**: Silicon Lab is an independent, unofficial open-source project not affiliated with Apple Inc. or any AI model developer. All simulated throughput, thermal/fan telemetry, procedural audio, and generated videos represent **modeled/conceptual simulations**, not physical hardware benchmarks or recordings. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ---
 
-## Screenshots (Phase 2 — Standard Mode & Expert Mode)
+## Screenshots & Real Exported Video Frames (Phase 3)
 
-### Standard Mode — Guided Product-Page Experience (Dark / Light)
-| Opening Hero, Live Recommendation & Step 1 | Step 3 — Recommended Mac Studio 3D Showcase |
+### Race Mode & Live Simulation (Instrument Cockpit)
+| Dual-Mac Synchronized Coding Agent Race (1440px) | Thermal View & 24GB vs 64GB Memory Pressure / Swap |
 | :---: | :---: |
-| ![Standard Hero Dark](./docs/screenshots/after/after-01-standard-1440-hero-dark.png) | ![Mac Studio 3D](./docs/screenshots/after/after-02-standard-1440-studio-3d.png) |
+| ![Race Mode 1440px](./docs/screenshots/phase3/p3-01-race-mode-1440.png) | ![Race Thermal & Memory Stress](./docs/screenshots/phase3/p3-02-race-thermal-oom.png) |
 
-| Step 3 — MacBook Pro 14" Space Black 3D | Step 4 — Apple Store-Style Official BTO Customizer |
+| Live Simulate — 10-Step Coding Agent + Hardware Telemetry | 3D Airflow View (Conceptual Fan & Convection) |
 | :---: | :---: |
-| ![MacBook Pro 3D](./docs/screenshots/after/after-03-standard-1440-mbp-3d.png) | ![BTO Customizer](./docs/screenshots/after/after-04-standard-1440-bto-step.png) |
+| ![Live Simulate Agent 1440px](./docs/screenshots/phase3/p3-03-simulate-agent-1440.png) | ![Airflow 3D View](./docs/screenshots/phase3/p3-04-simulate-airflow-3d.png) |
 
-| Step 6 & 7 — Side-by-Side Compare & 3D Memory Deep Dive | Light Mode (1440px) |
+### Video Studio & Real Browser-Exported MP4 Frames (Mediabunny + WebCodecs + OfflineAudioContext)
+| Video Studio — 16:9 Hardware Race Editor (1440px) | Video Studio — 9:16 Vertical Shorts Preview |
 | :---: | :---: |
-| ![Compare and 3D Memory](./docs/screenshots/after/after-05-standard-1440-details-3d.png) | ![Light Mode](./docs/screenshots/after/after-06-standard-1440-light.png) |
+| ![Video Studio 16:9](./docs/screenshots/phase3/p3-05-video-studio-1440.png) | ![Video Studio 9:16](./docs/screenshots/phase3/p3-06-video-studio-9x16.png) |
 
-### Refined Expert Mode & Multi-Viewport Responsiveness
-| Expert Mode — 3-Pane Cockpit with Collapsible Panes | Mobile Standard Mode (390px) |
+| Exported 1080p30 MP4 Frame — 3D Intro (`1.5s`) | Exported 1080p30 MP4 Frame — Synchronized Live Race (`14.0s`) |
 | :---: | :---: |
-| ![Expert Mode 1440px](./docs/screenshots/after/after-09-expert-1440.png) | ![Mobile 390px](./docs/screenshots/after/after-10-mobile-390.png) |
+| ![Exported MP4 Intro](./docs/screenshots/phase3/p3-video-frame-01-intro.png) | ![Exported MP4 Live Race](./docs/screenshots/phase3/p3-video-frame-02-live-race.png) |
 
-> Phase 1 "Before" screenshots are archived under [`docs/screenshots/before/`](./docs/screenshots/before/) alongside all Phase 2 "After" captures (`1280px`, `1440px`, `1920px`, and `390px`) under [`docs/screenshots/after/`](./docs/screenshots/after/).
+| Exported 1080p30 MP4 Frame — Memory, Thermal & Power (`22.0s`) | Exported 1080p30 MP4 Frame — Final Verdict (`26.5s`) |
+| :---: | :---: |
+| ![Exported MP4 Telemetry](./docs/screenshots/phase3/p3-video-frame-03-telemetry.png) | ![Exported MP4 Verdict](./docs/screenshots/phase3/p3-video-frame-04-verdict.png) |
+
+| Exported 9:16 Vertical Shorts MP4 Frame (`7.0s`) | Mobile Race Mode (390px, Zero Overflow) |
+| :---: | :---: |
+| ![Exported 9:16 Vertical Frame](./docs/screenshots/phase3/p3-video-frame-05-vertical-9x16.png) | ![Mobile 390px](./docs/screenshots/phase3/p3-08-mobile-race-390.png) |
+
+> Raw exported `.mp4` binaries are intentionally kept out of Git to keep the repository lightweight. Every frame above was extracted via `ffmpeg` from actual browser-exported `1920×1080 @ 30fps (30.0s, H.264 + 48kHz stereo AAC)` and `720×1280 @ 30fps (15.0s, H.264 + AAC)` MP4 files rendered 100% client-side. Earlier Phase 1 & Phase 2 archives remain under [`docs/screenshots/`](./docs/screenshots/).
 
 ---
 
 ## Key Capabilities
 
-- **Dual Interface Experiences Sharing 100% Live State (`Standard` | `Expert`)**:
-  - **Standard Mode (Default)**: Generous-whitespace, vertical-scroll product-page experience guiding users naturally from Step 1 (multi-model selection) → Step 2 (operational mode) → Step 3 (3D recommended Mac showcase) → Step 4 (official Apple BTO customizer) → Step 5 (live price/memory/speed delta) → Step 6 (side-by-side comparison) → Step 7 (collapsible 3D Memory Space, Inference Flow, Pareto Landscape & calculation traces).
-  - **Expert Mode**: High-density 3-pane hardware cockpit with readable typography (`>= 12px`), collapsible left/right side panels, and instant switching across `Mac 3D`, `Memory 3D`, `Inference Flow`, `Performance Landscape 3D`, and `2D Charts`.
-- **4 Integrated Modes Sharing Live State**:
-  - **Build My Mac**: Compose multi-model workloads, receive 7 Pareto-optimized recommendations (`Minimum Cost`, `Best Value`, `Balanced`, `Performance`, `Headroom`, `Portable`, `Desktop`), and customize official BTO specs in real time.
-  - **Explore My Mac**: Select any current or legacy Apple Silicon Mac (`M1` through `M6` / `M5 Pro` / `M5 Max` / `M5 Ultra` / `M3 Ultra` / `M2 Ultra`) and inspect compatibility across the entire 25-model catalog.
-  - **Compare Macs**: Side-by-side matrix (up to 5 Macs), baseline deltas, newly unlocked catalog models per upgrade, ECharts visual breakdown, and **CSV Export**.
-  - **Model Explorer**: Search and filter open-weight models by category, verification status, architecture, and license with direct Hugging Face provenance links.
-- **Multi-Model & 7-Category Simulation**:
-  - Supports **Language (LLM)**, **Vision & Multimodal (VLM)**, **Image Generation**, **Video Generation**, **Music Generation**, **Audio & Speech (ASR/TTS)**, and **Embedding & Reranking**.
-  - 4 operational modes: **Sequential**, **Resident**, **Concurrent** (with memory-bandwidth & GPU compute contention), and **Pipeline** (ordered stages with per-stage keep-loaded / unload memory timelines).
-  - 9 ready-to-use multi-model presets (Local Coding Assistant, Private RAG Pipeline, Multimodal Assistant, Image/Video/Music Creation Studios, Real-Time Voice Assistant, All-in-One Local AI Workstation).
-- **Scientifically Honest Simulation Engine**:
-  - Strict separation of **total vs. active parameters** for MoE models (`Qwen3 30B-A3B`, `gpt-oss-20b/120b`, `DeepSeek-R1 671B`), exact **GQA / MHA / DeepSeek MLA** KV cache math, and **binary GiB vs. decimal GB** discipline.
-  - Models macOS `MTLDevice.recommendedMaxWorkingSetSize` limits (66.7%–75%) with optional `sysctl iogpu.wired_limit_mb` toggle — never treating SSD swap as GPU RAM.
-  - Explicit 4-tier data confidence (`Measured`, `Interpolated`, `Estimated`, `Unknown`), realistic prediction ranges, 7-state compatibility verdicts (`Comfortable`, `Runnable`, `Tight`, `Constrained`, `Insufficient Memory`, `Unsupported`, `Unverified`), and honest `Unverified` handling without fabricated numbers.
-- **Interactive 3D Workspace + Full 2D Fallback**:
-  - Procedural Three.js / React Three Fiber 3D models for all 6 Mac form factors (`MacBook Air`, `MacBook Pro`, `Mac mini`, `Mac Studio`, `iMac`, `Mac Pro`) with schematic Exploded View, Volumetric Unified Memory prism, Conceptual Inference Flow, and 3D Pareto Landscape.
-  - Lazy-loaded WebGL bundle, `prefers-reduced-motion` support, tab-visibility frame pausing, and full interactive 2D fallback when WebGL is unavailable or `2D Lite` is enabled.
-- **Sharing, Persistence & Localization**:
-  - Japanese / English (`ja` / `en`), `JPY ¥` / `USD $`, Dark / Light themes, `localStorage` persistence, lossless URL state sharing (`?s=...`), JSON configuration export, and CSV comparison export.
+- **Race Mode (`Race` — Instant Landing Arena)**:
+  - Synchronized dual-Mac execution on a single deterministic clock (`0.5×`–`60×`, seekable) with locked identical model/quantization/backend/ambient conditions.
+  - 8 verified official Apple BTO presets, including **Local Coding Agent Race** (`MacBook Air 13" M5 24GB` vs `Mac Studio M5 Max 64GB` running `Phi-4 14B`) and **Memory Stress (`24GB vs 64GB`, 8K→64K)**.
+  - Continues running the slower Mac after the faster Mac completes, honestly halts & explains Metal OOM failures without faking results, and provides L/R stereo-panned procedural fan acoustics (strictly silent / 0 RPM on fanless Macs).
+- **Live Simulation (`Simulate`)**:
+  - Deterministic `SimulationTimeline` engine (`src/sim/`) decoupling physics from wall-clock UI timers.
+  - **10-Step Local Coding Agent** (separating CPU/SSD tool runtime from LLM decode `tok/s`, with live code diff & terminal stream), **LLM Streaming** (JA/EN token-density aware), **8K→64K Memory Stress**, and **Multimodal Visualizers** (Image denoising, Video frame synthesis, Music spectrogram, Audio ASR/TTS waveforms, Embedding batches).
+  - **6 Interactive 3D Hardware Views** synced live to telemetry: `Product`, `X-Ray`, `Thermal` (conceptual heatmap), `Airflow` (spinning fans / fanless convection), `Memory 3D` (weights, growing KV cache, swap slab, OOM overflow), and `Inference Flow`.
+  - Real-time virtual telemetry: per-core CPU bar, GPU/memory-bandwidth load, Unified Memory & SSD Swap, conceptual 2-node RC thermal & fan RPM model, estimated wattage & notebook battery drain.
+- **Serverless Video Studio (`Create`)**:
+  - Deterministic frame-by-frame browser video synthesis powered by **Mediabunny (`1.66.8`) + WebCodecs + Three.js Offscreen Stage + GSAP + Canvas2D + OfflineAudioContext**, with automatic `Canvas.captureStream` + `MediaRecorder` (+ Web Audio track) fallback.
+  - **5 Distinct Templates**: `Hardware Race`, `Memory Stress Test`, `Thermal Endurance`, `Local AI Agent`, `Cinematic Hardware Comparison`.
+  - Bespoke **16:9**, **9:16 Vertical Shorts** (with SNS safe-zone margins), and **1:1** compositions; `720p`–`4K` (runtime codec-gated), `30/60fps`, `15/30/60s/custom`, `MP4/WebM`, editable scene captions, auto-extracted event callouts, uniform time-scale across compared Macs, and permanent `SIMULATED PERFORMANCE · NOT A REAL BENCHMARK` disclosures.
+- **Full Purchase Configurator & Analysis Suite (`Build` | `Explore` | `Compare` | `Models`)**:
+  - Preserves both **Standard Mode** (guided BTO product-page configurator) and **Expert Mode** (collapsible 3-pane cockpit), 7 Pareto-optimized recommendations, 25 curated models across 7 categories, 4 multi-model operational modes (`Sequential`, `Resident`, `Concurrent`, `Pipeline`), side-by-side matrix + CSV export, JSON export, and lossless URL sharing (`?s=...`).
+- **Scientifically Honest Engineering**:
+  - Strict separation of **total vs. active parameters** for MoE models (`Qwen3 30B-A3B`, `gpt-oss-20b/120b`, `DeepSeek-R1 671B`), GQA/MHA/DeepSeek MLA KV cache math, binary GiB vs. decimal GB discipline, and macOS `MTLDevice.recommendedMaxWorkingSetSize` limits.
+  - Explicit 5-tier provenance: `Measured`, `Interpolated`, `Estimated`, `Conceptual`, `Unknown` — conceptual thermal/acoustic models are never used to drive purchase recommendations.
 
 ---
 
 ## Tech Stack
 
 - **Core**: React 19, TypeScript (strict mode), Vite 6, Zustand, Zod
-- **3D & Charts**: Three.js, React Three Fiber, Drei, Apache ECharts (tree-shaken modular build)
-- **UI & Styling**: Tailwind CSS v4, Radix UI primitives, Lucide Icons, Framer Motion
+- **3D, Motion & Charts**: Three.js, React Three Fiber, Drei, GSAP 3, Framer Motion, Apache ECharts
+- **Browser Video & Audio Synthesis**: Mediabunny (`1.66.8`), WebCodecs API, OfflineAudioContext, Web Audio API, MediaRecorder fallback
+- **UI & Styling**: Tailwind CSS v4, Radix UI primitives, Lucide Icons
 - **Testing & CI/CD**: Vitest, Playwright, ESLint, pnpm, GitHub Actions, GitHub Pages
 
 ---
@@ -88,9 +94,9 @@ Open `http://localhost:5173/` in your browser.
 pnpm run validate:data   # Zod schema + BTO physical integrity checks on public/data/*.json
 pnpm run typecheck       # Strict TypeScript check (tsc -b)
 pnpm run lint            # ESLint check
-pnpm run test            # Vitest unit tests (simulation, memory, Pareto, URL codec)
+pnpm run test            # Vitest unit tests (simulation, memory, Pareto, Phase 3 timeline/OOM/race/video)
 pnpm run build           # Production static build -> dist/
-pnpm run test:e2e        # Playwright end-to-end tests
+pnpm run test:e2e        # Playwright end-to-end tests (includes live browser video export)
 pnpm run check           # Runs validate:data + typecheck + lint + test + build
 ```
 
@@ -105,7 +111,7 @@ VITE_BASE_PATH=/mac-llm-simulator/ pnpm preview
 
 ## Deploying to GitHub Pages
 
-Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/deploy.yml](./.github/workflows/deploy.yml)) that dynamically resolves the repository subpath (`GITHUB_REPOSITORY`) with zero hardcoded usernames or repo names, includes `public/404.html` SPA redirect handling, and validates all datasets before building.
+Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/deploy.yml](./.github/workflows/deploy.yml)) that dynamically resolves the repository subpath (`GITHUB_REPOSITORY`) with zero hardcoded usernames or repo names, includes `public/404.html` SPA redirect handling, requires no COOP/COEP headers, and validates all datasets before building.
 
 ### One-Time Repository Setup (Repository Owner)
 1. Push the repository to GitHub on branch `main`.
@@ -117,6 +123,7 @@ Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/
 
 ## Documentation
 
+- [Phase 3: Live Simulation, Race Mode & Video Studio](./docs/phase3-simulation-and-video.md)
 - [Architecture Overview](./docs/architecture.md)
 - [Implementation Plan](./docs/implementation-plan.md)
 - [Simulation Formulas & Known Limitations](./docs/simulation-formulas.md)
@@ -131,4 +138,4 @@ Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/
 ## License
 
 Application source code is licensed under the [MIT License](./LICENSE).
-Referenced third-party specifications, model cards, and open-weight models remain subject to their respective licenses (see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).
+Mediabunny is licensed under `MPL-2.0`, GSAP under the GSAP Standard "No Charge" License, and referenced third-party specifications/model cards remain subject to their respective licenses (see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).

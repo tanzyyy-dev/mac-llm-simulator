@@ -15,6 +15,8 @@ Silicon Lab is an independent, unofficial open-source project and is **not** aff
 - **Tailwind CSS** — MIT License (Tailwind Labs)
 - **Radix UI Primitives** — MIT License (WorkOS)
 - **Framer Motion** — MIT License (Framer B.V.)
+- **GSAP (GreenSock Animation Platform)** — GSAP Standard "No Charge" License (Webflow / GreenSock, https://gsap.com/standard-license/)
+- **Mediabunny** — Mozilla Public License 2.0 (MPL-2.0) (Vanilagy, https://github.com/Vanilagy/mediabunny)
 - **Zustand** — MIT License (Poimandres)
 - **Zod** — MIT License (Colin McDonnell)
 - **Lucide Icons** — ISC License (Lucide Contributors)
