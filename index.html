@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silicon Lab — Apple Silicon Local AI Hardware Simulator</title>
+    <meta
+      name="description"
+      content="Your Mac. Your AI. Your Possibilities. Simulate multi-model local AI workloads, unified memory, inference throughput, and BTO pricing across Apple Silicon Macs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Silicon Lab — Local AI Hardware Simulator for Apple Silicon" />
+    <meta
+      property="og:description"
+      content="Interactive 3D hardware simulator for Apple Silicon Macs. Compare real BTO configs, unified memory budgets, and multi-model AI workloads across LLM, VLM, Image, Video, Music, Audio, and Embeddings."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Silicon Lab — Local AI Hardware Simulator" />
+    <meta
+      name="twitter:description"
+      content="Plan, compare, and simulate local AI workloads on Apple Silicon Macs with transparent memory physics and cited benchmarks."
+    />
+    <meta name="theme-color" content="#07090d" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var redirect = params.get('p');
+        if (redirect) {
+          params.delete('p');
+          var rest = params.toString();
+          var target = decodeURIComponent(redirect) + (rest ? '?' + rest : '') + window.location.hash;
+          window.history.replaceState(null, '', target);
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-blue-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

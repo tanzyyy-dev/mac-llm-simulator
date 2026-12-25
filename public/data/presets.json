@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-25",
+  "presets": [
+    {
+      "id": "local-coding-assistant",
+      "name": "Local Coding Assistant",
+      "nameJa": "ローカルコーディング支援",
+      "description": "Keep a 32B coding LLM and a dedicated codebase embedding model resident for low-latency IDE autocomplete, review, and semantic repo search.",
+      "descriptionJa": "32BコーディングLLMとコードベース埋め込みモデルをメモリ常駐させ、IDE補完・レビュー・リポジトリ検索を低遅延で実行する構成。",
+      "category": "Development",
+      "mode": "resident",
+      "items": [
+        { "modelId": "qwen3-32b", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 16384, "keepLoadedAfterStep": true },
+        { "modelId": "qwen3-embedding-8b", "quantization": "mlx_8bit", "backend": "mlx", "keepLoadedAfterStep": true }
+      ]
+    },
+    {
+      "id": "local-chat-assistant",
+      "name": "Local Chat Assistant",
+      "nameJa": "ローカルチャット環境",
+      "description": "Fast everyday MoE reasoning model paired with a compact 8B backup model run sequentially.",
+      "descriptionJa": "高速な30B MoEモデルと軽量8Bモデルを用途別に切り替えて使う省メモリ構成。",
+      "category": "General",
+      "mode": "sequential",
+      "items": [
+        { "modelId": "qwen3-30b-a3b", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 16384 },
+        { "modelId": "qwen3-8b", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 8192 }
+      ]
+    },
+    {
+      "id": "private-rag",
+      "name": "Private RAG Pipeline",
+      "nameJa": "プライベートRAGパイプライン",
+      "description": "End-to-end offline retrieval pipeline: BGE-M3 embedding → BGE-Reranker v2-M3 → Qwen3 30B-A3B synthesis.",
+      "descriptionJa": "完全オフラインの文書検索パイプライン：BGE-M3埋め込み → BGE-Reranker再順位付け → Qwen3 30B-A3B回答生成。",
+      "category": "Knowledge",
+      "mode": "pipeline",
+      "items": [
+        { "modelId": "bge-m3", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true, "stageLabel": "1. Embed", "stageLabelJa": "1. 埋め込み" },
+        { "modelId": "bge-reranker-v2-m3", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": false, "stageLabel": "2. Rerank", "stageLabelJa": "2. リランキング" },
+        { "modelId": "qwen3-30b-a3b", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 16384, "keepLoadedAfterStep": true, "stageLabel": "3. Synthesize", "stageLabelJa": "3. 回答生成" }
+      ]
+    },
+    {
+      "id": "multimodal-assistant",
+      "name": "Multimodal Assistant",
+      "nameJa": "マルチモーダルアシスタント",
+      "description": "Resident vision-language model plus fast Whisper speech input and Kokoro speech output.",
+      "descriptionJa": "画像・文書理解可能なGemma 3 27BにWhisper文字起こしとKokoro音声合成を常駐組み合わせた構成。",
+      "category": "Multimodal",
+      "mode": "resident",
+      "items": [
+        { "modelId": "gemma-3-27b-it", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 8192, "keepLoadedAfterStep": true },
+        { "modelId": "whisper-large-v3-turbo", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true },
+        { "modelId": "kokoro-82m", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true }
+      ]
+    },
+    {
+      "id": "image-creation-studio",
+      "name": "Image Creation Studio",
+      "nameJa": "画像生成スタジオ",
+      "description": "Prompt crafting with Qwen3 8B feeding directly into high-fidelity FLUX.1 [dev] image synthesis.",
+      "descriptionJa": "Qwen3 8Bでプロンプトを洗練し、FLUX.1 [dev]で高精細画像を生成するクリエイティブ・パイプライン。",
+      "category": "Creative",
+      "mode": "pipeline",
+      "items": [
+        { "modelId": "qwen3-8b", "quantization": "mlx_4bit", "backend": "mlx", "keepLoadedAfterStep": false, "stageLabel": "1. Prompt Craft", "stageLabelJa": "1. プロンプト生成" },
+        { "modelId": "flux-1-dev", "quantization": "mlx_8bit", "backend": "mlx", "keepLoadedAfterStep": true, "stageLabel": "2. Image Render", "stageLabelJa": "2. 画像生成" }
+      ]
+    },
+    {
+      "id": "video-creation-studio",
+      "name": "Video Creation Studio",
+      "nameJa": "動画生成スタジオ",
+      "description": "Multi-stage storyboard pipeline: LLM script → FLUX.1 [schnell] keyframe → LTX-Video 2B motion synthesis.",
+      "descriptionJa": "LLM脚本 → FLUX.1 [schnell]キーフレーム生成 → LTX-Video 2B動画化を一気通貫で処理するパイプライン。",
+      "category": "Creative",
+      "mode": "pipeline",
+      "items": [
+        { "modelId": "qwen3-8b", "quantization": "mlx_4bit", "backend": "mlx", "keepLoadedAfterStep": false, "stageLabel": "1. Script", "stageLabelJa": "1. 脚本・設計" },
+        { "modelId": "flux-1-schnell", "quantization": "mlx_4bit", "backend": "mlx", "keepLoadedAfterStep": false, "stageLabel": "2. Keyframe", "stageLabelJa": "2. キーフレーム" },
+        { "modelId": "ltx-video-2b", "quantization": "mlx_8bit", "backend": "mlx", "keepLoadedAfterStep": true, "stageLabel": "3. Motion", "stageLabelJa": "3. 動画生成" }
+      ]
+    },
+    {
+      "id": "music-creation-studio",
+      "name": "Music Creation Studio",
+      "nameJa": "音楽生成スタジオ",
+      "description": "Lyric writing with Qwen3 8B alongside ACE-Step 3.5B vocal song generation and MusicGen BGM scoring.",
+      "descriptionJa": "Qwen3 8Bでの作詞と、ACE-Step 3.5Bによるボーカル楽曲生成・MusicGen BGM制作を組み合わせた構成。",
+      "category": "Creative",
+      "mode": "sequential",
+      "items": [
+        { "modelId": "qwen3-8b", "quantization": "mlx_4bit", "backend": "mlx" },
+        { "modelId": "ace-step-v1-3.5b", "quantization": "fp16", "backend": "mlx" },
+        { "modelId": "musicgen-medium-1.5b", "quantization": "fp16", "backend": "mlx" }
+      ]
+    },
+    {
+      "id": "voice-assistant",
+      "name": "Real-Time Voice Assistant",
+      "nameJa": "リアルタイム音声アシスタント",
+      "description": "Low-latency local voice loop: Whisper Large v3 Turbo ASR → Qwen3 8B → Kokoro-82M streaming TTS.",
+      "descriptionJa": "Whisper文字起こし → Qwen3 8B応答生成 → Kokoro-82Mストリーミング音声合成の低遅延ローカル対話パイプライン。",
+      "category": "Voice",
+      "mode": "pipeline",
+      "items": [
+        { "modelId": "whisper-large-v3-turbo", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true, "stageLabel": "1. Listen (ASR)", "stageLabelJa": "1. 音声認識" },
+        { "modelId": "qwen3-8b", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 8192, "keepLoadedAfterStep": true, "stageLabel": "2. Think (LLM)", "stageLabelJa": "2. 応答生成" },
+        { "modelId": "kokoro-82m", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true, "stageLabel": "3. Speak (TTS)", "stageLabelJa": "3. 音声合成" }
+      ]
+    },
+    {
+      "id": "all-in-one-workstation",
+      "name": "All-in-One Local AI Workstation",
+      "nameJa": "オールインワンAIワークステーション",
+      "description": "Heavy multi-modal workstation keeping 32B coding LLM, VLM, FLUX image gen, Whisper, Kokoro, and BGE-M3 loaded together.",
+      "descriptionJa": "32B LLM・VLM・FLUX画像生成・音声入出力・埋め込みをすべて常駐させるプロ向け統合ローカルAI環境。",
+      "category": "Workstation",
+      "mode": "resident",
+      "items": [
+        { "modelId": "qwen3-32b", "quantization": "mlx_4bit", "backend": "mlx", "contextLength": 32768, "keepLoadedAfterStep": true },
+        { "modelId": "qwen2.5-vl-7b", "quantization": "mlx_4bit", "backend": "mlx", "keepLoadedAfterStep": true },
+        { "modelId": "flux-1-schnell", "quantization": "mlx_4bit", "backend": "mlx", "keepLoadedAfterStep": true },
+        { "modelId": "whisper-large-v3-turbo", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true },
+        { "modelId": "kokoro-82m", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true },
+        { "modelId": "bge-m3", "quantization": "fp16", "backend": "mlx", "keepLoadedAfterStep": true }
+      ]
+    }
+  ]
+}

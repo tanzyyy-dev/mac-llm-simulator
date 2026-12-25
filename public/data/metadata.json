@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdatedAt": "2026-12-25",
+  "jpyPerUsdReference": 160,
+  "disclaimer": "Silicon Lab is an independent, unofficial open-source simulator not affiliated with Apple Inc. or any AI model developer. Prices and specifications reflect publicly disclosed official data as of retrieval date and may change without notice.",
+  "disclaimerJa": "Silicon LabはApple Inc.および各AIモデル開発元とは無関係な非公式オープンソースシミュレーターです。価格・仕様は取得時点の公開情報に基づいており、予告なく変更される場合があります。",
+  "sources": [
+    {
+      "id": "apple-specs",
+      "name": "Apple Official Technical Specifications & Store (US / Japan)",
+      "url": "https://www.apple.com/mac/compare/",
+      "license": "Public factual hardware specifications (referenced, not redistributed media)",
+      "scope": "MacBook Air, MacBook Pro, Mac mini, Mac Studio, iMac, Mac Pro SoCs, BTO memory/storage tiers, bandwidth, and official pricing",
+      "retrievedAt": "2026-12-25"
+    },
+    {
+      "id": "apple-metal-docs",
+      "name": "Apple Developer Documentation — MTLDevice.recommendedMaxWorkingSetSize",
+      "url": "https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize",
+      "license": "Public API documentation reference",
+      "scope": "macOS Unified Memory GPU working set limits and iogpu.wired_limit_mb behavior",
+      "retrievedAt": "2026-12-25"
+    },
+    {
+      "id": "llama-cpp-bench",
+      "name": "ggml-org/llama.cpp Apple Silicon Benchmarks (Discussion #4167)",
+      "url": "https://github.com/ggml-org/llama.cpp/discussions/4167",
+      "license": "MIT (project) / Public community benchmark measurements",
+      "scope": "pp512 and tg128 throughput measurements across M1–M5 Ultra/Max/Pro/Base chips",
+      "retrievedAt": "2026-12-25"
+    },
+    {
+      "id": "mlx-explore",
+      "name": "ml-explore/mlx & mlx-lm / mlx-vlm / mlx-audio",
+      "url": "https://github.com/ml-explore/mlx-lm",
+      "license": "MIT",
+      "scope": "Native Apple Silicon MLX inference behavior, 4-bit/8-bit quantization overhead, and published benchmarks",
+      "retrievedAt": "2026-12-25"
+    },
+    {
+      "id": "huggingface-cards",
+      "name": "Hugging Face Model Cards & config.json",
+      "url": "https://huggingface.co/models",
+      "license": "Per-model open weights licenses (Apache 2.0, MIT, Gemma, Llama, OpenRAIL++)",
+      "scope": "Exact parameter counts (total/active), layer/KV head/MLA geometry, context lengths, and licenses",
+      "retrievedAt": "2026-12-25"
+    }
+  ]
+}

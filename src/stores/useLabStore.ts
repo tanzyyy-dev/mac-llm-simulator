@@ -1,0 +1,652 @@
+import { create } from 'zustand';
+import {
+  BenchmarkCatalogSchema,
+  MacCatalogSchema,
+  MetadataSchema,
+  ModelCatalogSchema,
+  PresetCatalogSchema,
+  SocCatalogSchema,
+  type AIModelSpec,
+  type MacFamily,
+  type OperationalMode,
+  type RecommendationProfile,
+  type SocSpec,
+} from '@/schemas';
+import {
+  buildMacConfigId,
+  computeLandscapeAndRecommendations,
+  createDefaultWorkloadParams,
+  DEFAULT_SYSTEM_MEMORY,
+  DEFAULT_THRESHOLDS,
+  formatStorageLabel,
+  WORKLOAD_MODEL_COLORS,
+} from '@/engine';
+import type {
+  AppMode,
+  Currency,
+  LoadedDatasets,
+  Locale,
+  MacConfiguration,
+  SimulationThresholds,
+  SystemMemorySettings,
+  ThemeMode,
+  WorkloadItem,
+  WorkloadItemParams,
+  WorkspaceView,
+} from '@/types';
+import { decodeShareableState } from '@/utils/urlState';
+
+const STORAGE_KEY = 'silicon-lab-state-v1';
+
+interface PersistedSlice {
+  locale: Locale;
+  currency: Currency;
+  theme: ThemeMode;
+  appMode: AppMode;
+  workspaceView: WorkspaceView;
+  operationalMode: OperationalMode;
+  activePresetId: string | null;
+  activeProfile: RecommendationProfile;
+  customConfig: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number } | null;
+  items: WorkloadItem[];
+  systemMemory: SystemMemorySettings;
+  maxBudgetUsd: number | null;
+  compareConfigs: Array<{ macFamilyId: string; socId: string; memoryGiB: number; storageGB: number }>;
+  compareBaselineId: string | null;
+  force2D: boolean;
+  hasSeenGuide: boolean;
+}
+
+export interface LabStoreState {
+  // Datasets
+  loading: boolean;
+  loadError: string | null;
+  datasets: LoadedDatasets | null;
+
+  // UI & Preferences
+  locale: Locale;
+  currency: Currency;
+  theme: ThemeMode;
+  appMode: AppMode;
+  workspaceView: WorkspaceView;
+  explodedView: boolean;
+  force2D: boolean;
+  includeLegacyInConfigurator: boolean;
+  showGuideModal: boolean;
+  showSourcesModal: boolean;
+  showMethodologyModal: boolean;
+  hasSeenGuide: boolean;
+
+  // Workload State
+  activePresetId: string | null;
+  operationalMode: OperationalMode;
+  items: WorkloadItem[];
+  systemMemory: SystemMemorySettings;
+  thresholds: SimulationThresholds;
+  maxBudgetUsd: number | null;
+
+  // Hardware Selection & Compare
+  activeProfile: RecommendationProfile;
+  customConfig: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number } | null;
+  compareConfigs: Array<{ macFamilyId: string; socId: string; memoryGiB: number; storageGB: number }>;
+  compareBaselineId: string | null;
+
+  // Actions
+  initDatasets: () => Promise<void>;
+  setLocale: (locale: Locale) => void;
+  setCurrency: (currency: Currency) => void;
+  setTheme: (theme: ThemeMode) => void;
+  setAppMode: (mode: AppMode) => void;
+  setWorkspaceView: (view: WorkspaceView) => void;
+  setExplodedView: (v: boolean) => void;
+  setForce2D: (v: boolean) => void;
+  setIncludeLegacyInConfigurator: (v: boolean) => void;
+  setShowGuideModal: (v: boolean) => void;
+  setShowSourcesModal: (v: boolean) => void;
+  setShowMethodologyModal: (v: boolean) => void;
+
+  // Workload Actions
+  applyPreset: (presetId: string) => void;
+  setOperationalMode: (mode: OperationalMode) => void;
+  addModel: (modelId: string) => void;
+  removeWorkloadItem: (instanceId: string) => void;
+  toggleWorkloadItem: (instanceId: string) => void;
+  updateWorkloadParams: (instanceId: string, patch: Partial<WorkloadItemParams>) => void;
+  toggleKeepLoaded: (instanceId: string) => void;
+  moveWorkloadItem: (instanceId: string, direction: -1 | 1) => void;
+  updateSystemMemory: (patch: Partial<SystemMemorySettings>) => void;
+  updateThresholds: (patch: Partial<SimulationThresholds>) => void;
+  setMaxBudgetUsd: (budget: number | null) => void;
+
+  // Hardware Actions
+  selectRecommendationProfile: (profile: RecommendationProfile) => void;
+  setCustomMacConfig: (cfg: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number } | null) => void;
+  addToCompare: (cfg: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number }) => void;
+  removeFromCompare: (configId: string) => void;
+  setCompareBaseline: (configId: string | null) => void;
+  clearCompare: () => void;
+}
+
+function buildConfigFromSelection(
+  sel: { macFamilyId: string; socId: string; memoryGiB: number; storageGB: number },
+  macsById: Map<string, MacFamily>,
+  socsById: Map<string, SocSpec>,
+): MacConfiguration | null {
+  const mac = macsById.get(sel.macFamilyId);
+  if (!mac) return null;
+  const bto = mac.btoOptions.find((b) => b.socId === sel.socId) ?? mac.btoOptions[0];
+  if (!bto) return null;
+  const soc = socsById.get(bto.socId);
+  if (!soc) return null;
+
+  const memoryGiB = bto.allowedMemoryGiB.includes(sel.memoryGiB)
+    ? sel.memoryGiB
+    : bto.baseMemoryGiB;
+  const storageGB = bto.allowedStorageGB.includes(sel.storageGB)
+    ? sel.storageGB
+    : bto.baseStorageGB;
+
+  const memUsd = bto.memoryUpgradeUsd[String(memoryGiB)] ?? 0;
+  const memJpy = bto.memoryUpgradeJpy[String(memoryGiB)] ?? 0;
+  const stoUsd = bto.storageUpgradeUsd[String(storageGB)] ?? 0;
+  const stoJpy = bto.storageUpgradeJpy[String(storageGB)] ?? 0;
+
+  const priceUsd = bto.basePriceUsd !== null ? bto.basePriceUsd + memUsd + stoUsd : null;
+  const priceJpy = bto.basePriceJpy !== null ? bto.basePriceJpy + memJpy + stoJpy : null;
+  const shortBase = mac.name.replace(/\s*\([^)]*\)\s*/g, '').trim();
+  const shortBaseJa = mac.nameJa.replace(/\s*\([^)]*\)\s*/g, '').trim();
+
+  return {
+    id: buildMacConfigId(mac.id, soc.id, memoryGiB, storageGB),
+    macFamilyId: mac.id,
+    socId: soc.id,
+    memoryGiB,
+    storageGB,
+    priceUsd,
+    priceJpy,
+    priceConfidence: bto.priceConfidence,
+    isCurrent: mac.status === 'current',
+    label: `${shortBase} · ${soc.shortName} · ${memoryGiB}GB · ${formatStorageLabel(storageGB)}`,
+    labelJa: `${shortBaseJa} · ${soc.shortName} · ${memoryGiB}GB · ${formatStorageLabel(storageGB)}`,
+  };
+}
+
+export { buildConfigFromSelection };
+
+function createItemsFromPreset(
+  presetId: string,
+  datasets: LoadedDatasets,
+): { items: WorkloadItem[]; mode: OperationalMode } | null {
+  const preset = datasets.presets.find((p) => p.id === presetId);
+  if (!preset) return null;
+  const modelsById = new Map(datasets.models.map((m) => [m.id, m]));
+  const items: WorkloadItem[] = [];
+  preset.items.forEach((pi, idx) => {
+    const model = modelsById.get(pi.modelId);
+    if (!model) return;
+    const defaults = createDefaultWorkloadParams(model);
+    items.push({
+      instanceId: `${model.id}-${idx + 1}`,
+      modelId: model.id,
+      enabled: true,
+      keepLoadedAfterStep: pi.keepLoadedAfterStep ?? true,
+      color: WORKLOAD_MODEL_COLORS[idx % WORKLOAD_MODEL_COLORS.length]!,
+      params: {
+        ...defaults,
+        quantization: pi.quantization ?? defaults.quantization,
+        backend: pi.backend ?? defaults.backend,
+        contextLength: pi.contextLength ?? defaults.contextLength,
+      },
+    });
+  });
+  return { items, mode: preset.mode };
+}
+
+function saveToStorage(state: LabStoreState): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const slice: PersistedSlice = {
+      locale: state.locale,
+      currency: state.currency,
+      theme: state.theme,
+      appMode: state.appMode,
+      workspaceView: state.workspaceView,
+      operationalMode: state.operationalMode,
+      activePresetId: state.activePresetId,
+      activeProfile: state.activeProfile,
+      customConfig: state.customConfig,
+      items: state.items,
+      systemMemory: state.systemMemory,
+      maxBudgetUsd: state.maxBudgetUsd,
+      compareConfigs: state.compareConfigs,
+      compareBaselineId: state.compareBaselineId,
+      force2D: state.force2D,
+      hasSeenGuide: state.hasSeenGuide,
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(slice));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+function loadFromStorage(): Partial<PersistedSlice> | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as Partial<PersistedSlice>;
+  } catch {
+    return null;
+  }
+}
+
+function applyThemeToDom(theme: ThemeMode): void {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  if (theme === 'dark') {
+    root.classList.add('dark');
+    root.classList.remove('light');
+  } else {
+    root.classList.remove('dark');
+    root.classList.add('light');
+  }
+}
+
+function resolveDataUrl(filename: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  const normBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normBase}data/${filename}`;
+}
+
+export const useLabStore = create<LabStoreState>((set, get) => ({
+  loading: true,
+  loadError: null,
+  datasets: null,
+
+  locale: 'ja',
+  currency: 'JPY',
+  theme: 'dark',
+  appMode: 'build',
+  workspaceView: 'mac3d',
+  explodedView: false,
+  force2D: false,
+  includeLegacyInConfigurator: false,
+  showGuideModal: false,
+  showSourcesModal: false,
+  showMethodologyModal: false,
+  hasSeenGuide: false,
+
+  activePresetId: 'local-coding-assistant',
+  operationalMode: 'resident',
+  items: [],
+  systemMemory: DEFAULT_SYSTEM_MEMORY,
+  thresholds: DEFAULT_THRESHOLDS,
+  maxBudgetUsd: null,
+
+  activeProfile: 'balanced',
+  customConfig: null,
+  compareConfigs: [],
+  compareBaselineId: null,
+
+  initDatasets: async () => {
+    set({ loading: true, loadError: null });
+    try {
+      const [metaRes, socsRes, macsRes, modelsRes, benchRes, presetRes] = await Promise.all([
+        fetch(resolveDataUrl('metadata.json')),
+        fetch(resolveDataUrl('socs.json')),
+        fetch(resolveDataUrl('macs.json')),
+        fetch(resolveDataUrl('models.json')),
+        fetch(resolveDataUrl('benchmarks.json')),
+        fetch(resolveDataUrl('presets.json')),
+      ]);
+
+      if (!metaRes.ok || !socsRes.ok || !macsRes.ok || !modelsRes.ok || !benchRes.ok || !presetRes.ok) {
+        throw new Error('Failed to load Silicon Lab dataset files.');
+      }
+
+      const [metaJson, socsJson, macsJson, modelsJson, benchJson, presetJson] = await Promise.all([
+        metaRes.json(),
+        socsRes.json(),
+        macsRes.json(),
+        modelsRes.json(),
+        benchRes.json(),
+        presetRes.json(),
+      ]);
+
+      const metadata = MetadataSchema.parse(metaJson);
+      const socs = SocCatalogSchema.parse(socsJson).socs;
+      const macs = MacCatalogSchema.parse(macsJson).macs;
+      const models = ModelCatalogSchema.parse(modelsJson).models;
+      const benchmarks = BenchmarkCatalogSchema.parse(benchJson).benchmarks;
+      const presets = PresetCatalogSchema.parse(presetJson).presets;
+
+      const datasets: LoadedDatasets = { metadata, socs, macs, models, benchmarks, presets };
+      const modelsById = new Map<string, AIModelSpec>(models.map((m) => [m.id, m]));
+      const socsById = new Map<string, SocSpec>(socs.map((s) => [s.id, s]));
+
+      // Restore from URL ?s=... first, then localStorage, then default preset
+      const urlParams =
+        typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      const encodedUrl = urlParams?.get('s');
+      const urlState = encodedUrl ? decodeShareableState(encodedUrl) : null;
+      const saved = loadFromStorage();
+
+      const locale: Locale = urlState?.lang ?? saved?.locale ?? 'ja';
+      const currency: Currency = urlState?.cur ?? saved?.currency ?? (locale === 'ja' ? 'JPY' : 'USD');
+      const theme: ThemeMode = saved?.theme ?? 'dark';
+      applyThemeToDom(theme);
+
+      const defaultPreset = createItemsFromPreset('local-coding-assistant', datasets)!;
+      let items: WorkloadItem[] = defaultPreset.items;
+      let operationalMode: OperationalMode = defaultPreset.mode;
+      let activePresetId: string | null = 'local-coding-assistant';
+      let customConfig = saved?.customConfig ?? null;
+      const appMode: AppMode = urlState?.appMode ?? saved?.appMode ?? 'build';
+      const systemMemory: SystemMemorySettings = {
+        ...DEFAULT_SYSTEM_MEMORY,
+        ...(saved?.systemMemory ?? {}),
+        ...(urlState?.sys ?? {}),
+      };
+
+      if (urlState && urlState.items.length > 0) {
+        const restoredItems: WorkloadItem[] = [];
+        urlState.items.forEach((ui, idx) => {
+          const model = modelsById.get(ui.m);
+          if (!model) return;
+          const defaults = createDefaultWorkloadParams(model);
+          restoredItems.push({
+            instanceId: `${model.id}-u${idx + 1}`,
+            modelId: model.id,
+            enabled: true,
+            keepLoadedAfterStep: ui.keep ?? true,
+            color: WORKLOAD_MODEL_COLORS[idx % WORKLOAD_MODEL_COLORS.length]!,
+            params: {
+              ...defaults,
+              quantization: model.supportedQuantizations.includes(ui.q as never)
+                ? (ui.q as WorkloadItemParams['quantization'])
+                : defaults.quantization,
+              backend: model.supportedBackends.includes(ui.b as never)
+                ? (ui.b as WorkloadItemParams['backend'])
+                : defaults.backend,
+              contextLength: ui.ctx ?? defaults.contextLength,
+              inputTokens: ui.inTok ?? defaults.inputTokens,
+              outputTokens: ui.outTok ?? defaults.outputTokens,
+              batchSize: ui.bs ?? defaults.batchSize,
+              kvCachePrecision: (ui.kv as WorkloadItemParams['kvCachePrecision']) ?? defaults.kvCachePrecision,
+              imageWidth: ui.iw ?? defaults.imageWidth,
+              imageHeight: ui.ih ?? defaults.imageHeight,
+              inferenceSteps: ui.st ?? defaults.inferenceSteps,
+              videoWidth: ui.vw ?? defaults.videoWidth,
+              videoHeight: ui.vh ?? defaults.videoHeight,
+              videoDurationSec: ui.vd ?? defaults.videoDurationSec,
+              videoFps: ui.vf ?? defaults.videoFps,
+              videoSteps: ui.vs ?? defaults.videoSteps,
+              musicDurationSec: ui.md ?? defaults.musicDurationSec,
+              audioDurationSec: ui.ad ?? defaults.audioDurationSec,
+              embedDocCount: ui.ed ?? defaults.embedDocCount,
+            },
+          });
+        });
+        if (restoredItems.length > 0) {
+          items = restoredItems;
+          operationalMode = urlState.opMode;
+          activePresetId = urlState.presetId ?? null;
+          if (urlState.mac) customConfig = urlState.mac;
+        }
+      } else if (saved?.items && saved.items.length > 0) {
+        const validSaved = saved.items.filter((i) => modelsById.has(i.modelId));
+        if (validSaved.length > 0) {
+          items = validSaved;
+          operationalMode = saved.operationalMode ?? defaultPreset.mode;
+          activePresetId = saved.activePresetId ?? null;
+        }
+      }
+
+      // Seed compare list with 3 meaningful baseline recommendations if empty
+      let compareConfigs = saved?.compareConfigs ?? [];
+      if (compareConfigs.length === 0) {
+        const { recommendations } = computeLandscapeAndRecommendations({
+          macs,
+          socsById,
+          modelsById,
+          benchmarks,
+          items,
+          mode: operationalMode,
+          systemMemory,
+          thresholds: DEFAULT_THRESHOLDS,
+        });
+        const seeds = [
+          recommendations.minimum_cost?.config,
+          recommendations.best_value?.config,
+          recommendations.balanced?.config,
+          recommendations.performance?.config,
+        ].filter((c): c is MacConfiguration => Boolean(c));
+        const seen = new Set<string>();
+        compareConfigs = [];
+        for (const s of seeds) {
+          if (seen.has(s.id)) continue;
+          seen.add(s.id);
+          compareConfigs.push({
+            macFamilyId: s.macFamilyId,
+            socId: s.socId,
+            memoryGiB: s.memoryGiB,
+            storageGB: s.storageGB,
+          });
+        }
+      }
+
+      set({
+        loading: false,
+        datasets,
+        locale,
+        currency,
+        theme,
+        appMode,
+        workspaceView: saved?.workspaceView ?? 'mac3d',
+        operationalMode,
+        activePresetId,
+        activeProfile: saved?.activeProfile ?? 'balanced',
+        customConfig,
+        items,
+        systemMemory,
+        maxBudgetUsd: saved?.maxBudgetUsd ?? null,
+        compareConfigs,
+        compareBaselineId: saved?.compareBaselineId ?? null,
+        force2D: saved?.force2D ?? false,
+        hasSeenGuide: saved?.hasSeenGuide ?? false,
+      });
+    } catch (err) {
+      set({
+        loading: false,
+        loadError: err instanceof Error ? err.message : 'Unknown error loading datasets',
+      });
+    }
+  },
+
+  setLocale: (locale) => {
+    set({ locale });
+    saveToStorage(get());
+  },
+  setCurrency: (currency) => {
+    set({ currency });
+    saveToStorage(get());
+  },
+  setTheme: (theme) => {
+    applyThemeToDom(theme);
+    set({ theme });
+    saveToStorage(get());
+  },
+  setAppMode: (appMode) => {
+    set({
+      appMode,
+      includeLegacyInConfigurator: appMode === 'explore' ? true : get().includeLegacyInConfigurator,
+    });
+    saveToStorage(get());
+  },
+  setWorkspaceView: (workspaceView) => {
+    set({ workspaceView });
+    saveToStorage(get());
+  },
+  setExplodedView: (explodedView) => set({ explodedView }),
+  setForce2D: (force2D) => {
+    set({ force2D });
+    saveToStorage(get());
+  },
+  setIncludeLegacyInConfigurator: (includeLegacyInConfigurator) =>
+    set({ includeLegacyInConfigurator }),
+  setShowGuideModal: (showGuideModal) => {
+    set({ showGuideModal, hasSeenGuide: true });
+    saveToStorage(get());
+  },
+  setShowSourcesModal: (showSourcesModal) => set({ showSourcesModal }),
+  setShowMethodologyModal: (showMethodologyModal) => set({ showMethodologyModal }),
+
+  applyPreset: (presetId) => {
+    const datasets = get().datasets;
+    if (!datasets) return;
+    const built = createItemsFromPreset(presetId, datasets);
+    if (!built) return;
+    set({
+      activePresetId: presetId,
+      items: built.items,
+      operationalMode: built.mode,
+      customConfig: null, // Re-engage auto-recommendation for the new preset
+    });
+    saveToStorage(get());
+  },
+
+  setOperationalMode: (operationalMode) => {
+    set({ operationalMode });
+    saveToStorage(get());
+  },
+
+  addModel: (modelId) => {
+    const { datasets, items } = get();
+    if (!datasets) return;
+    const model = datasets.models.find((m) => m.id === modelId);
+    if (!model) return;
+    const nextIdx = items.length;
+    const instanceId = `${model.id}-${Date.now().toString(36).slice(-4)}`;
+    const newItem: WorkloadItem = {
+      instanceId,
+      modelId: model.id,
+      enabled: true,
+      keepLoadedAfterStep: true,
+      color: WORKLOAD_MODEL_COLORS[nextIdx % WORKLOAD_MODEL_COLORS.length]!,
+      params: createDefaultWorkloadParams(model),
+    };
+    set({ items: [...items, newItem], activePresetId: null });
+    saveToStorage(get());
+  },
+
+  removeWorkloadItem: (instanceId) => {
+    set({
+      items: get().items.filter((i) => i.instanceId !== instanceId),
+      activePresetId: null,
+    });
+    saveToStorage(get());
+  },
+
+  toggleWorkloadItem: (instanceId) => {
+    set({
+      items: get().items.map((i) =>
+        i.instanceId === instanceId ? { ...i, enabled: !i.enabled } : i,
+      ),
+    });
+    saveToStorage(get());
+  },
+
+  updateWorkloadParams: (instanceId, patch) => {
+    set({
+      items: get().items.map((i) =>
+        i.instanceId === instanceId ? { ...i, params: { ...i.params, ...patch } } : i,
+      ),
+      activePresetId: null,
+    });
+    saveToStorage(get());
+  },
+
+  toggleKeepLoaded: (instanceId) => {
+    set({
+      items: get().items.map((i) =>
+        i.instanceId === instanceId
+          ? { ...i, keepLoadedAfterStep: !i.keepLoadedAfterStep }
+          : i,
+      ),
+    });
+    saveToStorage(get());
+  },
+
+  moveWorkloadItem: (instanceId, direction) => {
+    const items = [...get().items];
+    const idx = items.findIndex((i) => i.instanceId === instanceId);
+    const target = idx + direction;
+    if (idx < 0 || target < 0 || target >= items.length) return;
+    const [moved] = items.splice(idx, 1);
+    items.splice(target, 0, moved!);
+    set({ items });
+    saveToStorage(get());
+  },
+
+  updateSystemMemory: (patch) => {
+    set({ systemMemory: { ...get().systemMemory, ...patch } });
+    saveToStorage(get());
+  },
+
+  updateThresholds: (patch) => {
+    set({ thresholds: { ...get().thresholds, ...patch } });
+  },
+
+  setMaxBudgetUsd: (maxBudgetUsd) => {
+    set({ maxBudgetUsd });
+    saveToStorage(get());
+  },
+
+  selectRecommendationProfile: (activeProfile) => {
+    set({ activeProfile, customConfig: null });
+    saveToStorage(get());
+  },
+
+  setCustomMacConfig: (customConfig) => {
+    set({ customConfig });
+    saveToStorage(get());
+  },
+
+  addToCompare: (cfg) => {
+    const id = buildMacConfigId(cfg.macFamilyId, cfg.socId, cfg.memoryGiB, cfg.storageGB);
+    const existing = get().compareConfigs;
+    if (existing.some((c) => buildMacConfigId(c.macFamilyId, c.socId, c.memoryGiB, c.storageGB) === id)) {
+      return;
+    }
+    const next = [...existing, cfg].slice(-5); // keep up to 5 side-by-side configs
+    set({
+      compareConfigs: next,
+      compareBaselineId: get().compareBaselineId ?? id,
+    });
+    saveToStorage(get());
+  },
+
+  removeFromCompare: (configId) => {
+    const next = get().compareConfigs.filter(
+      (c) => buildMacConfigId(c.macFamilyId, c.socId, c.memoryGiB, c.storageGB) !== configId,
+    );
+    const baseline =
+      get().compareBaselineId === configId
+        ? next[0]
+          ? buildMacConfigId(next[0].macFamilyId, next[0].socId, next[0].memoryGiB, next[0].storageGB)
+          : null
+        : get().compareBaselineId;
+    set({ compareConfigs: next, compareBaselineId: baseline });
+    saveToStorage(get());
+  },
+
+  setCompareBaseline: (compareBaselineId) => {
+    set({ compareBaselineId });
+    saveToStorage(get());
+  },
+
+  clearCompare: () => {
+    set({ compareConfigs: [], compareBaselineId: null });
+    saveToStorage(get());
+  },
+}));

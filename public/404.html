@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Silicon Lab — Redirecting…</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var segments = loc.pathname.split('/').filter(Boolean);
+        var base = segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        var target = base + '?p=' + encodeURIComponent(loc.pathname) + (loc.search ? '&' + loc.search.slice(1) : '') + loc.hash;
+        loc.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
