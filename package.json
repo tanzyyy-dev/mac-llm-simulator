@@ -17,6 +17,7 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "validate:data": "tsx scripts/validate-data.ts",
+    "discover:models": "node scripts/discover-models.mjs",
     "refresh:hf": "tsx scripts/refresh-hf-metadata.ts",
     "test": "vitest run",
     "test:watch": "vitest",

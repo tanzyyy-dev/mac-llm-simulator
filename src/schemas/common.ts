@@ -40,6 +40,55 @@ export const ModelCategorySchema = z.enum([
 ]);
 export type ModelCategory = z.infer<typeof ModelCategorySchema>;
 
+/** Granular 24-use-case capability tags spanning all local AI modalities (Phase 5) */
+export const CapabilityTagSchema = z.enum([
+  'general_llm',
+  'reasoning',
+  'coding',
+  'agent',
+  'translation',
+  'vlm',
+  'ocr',
+  'document_parsing',
+  'image_generation',
+  'image_editing',
+  'image_upscaling',
+  'video_generation',
+  'video_editing',
+  'av_joint_generation',
+  'music_generation',
+  'sfx_generation',
+  'ambient_sound',
+  'tts',
+  'voice_design',
+  'voice_cloning',
+  'voice_conversion',
+  'asr',
+  'source_separation',
+  'embedding',
+  'reranking',
+]);
+export type CapabilityTag = z.infer<typeof CapabilityTagSchema>;
+
+/** Explicit 6-state Apple Silicon execution compatibility (decoupled from catalog registration) */
+export const AppleSiliconCompatibilityTierSchema = z.enum([
+  'verified',
+  'supported',
+  'community_port',
+  'experimental',
+  'unsupported',
+  'unknown',
+]);
+export type AppleSiliconCompatibilityTier = z.infer<typeof AppleSiliconCompatibilityTierSchema>;
+
+export const SimulationSupportTierSchema = z.enum([
+  'full_measured',
+  'full_estimated',
+  'memory_only_perf_unknown',
+  'unverified_metadata_only',
+]);
+export type SimulationSupportTier = z.infer<typeof SimulationSupportTierSchema>;
+
 export const QuantizationIdSchema = z.enum([
   'fp16',
   'bf16',
@@ -61,6 +110,8 @@ export type KvCachePrecision = z.infer<typeof KvCachePrecisionSchema>;
 
 export const BackendIdSchema = z.enum([
   'mlx',
+  'mflux',
+  'mlx_audio',
   'llama_cpp',
   'ollama',
   'mlc_llm',

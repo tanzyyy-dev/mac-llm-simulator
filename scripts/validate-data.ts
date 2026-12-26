@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   BenchmarkCatalogSchema,
+  CapabilityTagSchema,
   MacCatalogSchema,
   MetadataSchema,
   ModelCatalogSchema,
@@ -10,10 +11,15 @@ import {
 } from '../src/schemas';
 
 const DATA_DIR = path.resolve(process.cwd(), 'public/data');
+const PII_PATH_RE = /\/Users\/|\/home\/|C:\\Users\\/i;
 
 function readJson(filename: string): unknown {
   const fullPath = path.join(DATA_DIR, filename);
-  return JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+  const raw = fs.readFileSync(fullPath, 'utf-8');
+  if (PII_PATH_RE.test(raw)) {
+    throw new Error(`Personal/local filesystem path detected in public/data/${filename}`);
+  }
+  return JSON.parse(raw);
 }
 
 function main() {
@@ -70,8 +76,30 @@ function main() {
     }
   }
 
-  // Model sanity checks
+  // Benchmarks map for simulation-support cross-verification
+  const perfMeasuredModelIds = new Set(
+    benchmarkCatalog.benchmarks
+      .filter(
+        (b) =>
+          b.provenance.confidence === 'measured' &&
+          (b.metrics.decodeTokSec !== undefined ||
+            b.metrics.prefillTokSec !== undefined ||
+            b.metrics.generationSeconds !== undefined ||
+            b.metrics.rtf !== undefined ||
+            b.metrics.throughputTokSec !== undefined),
+      )
+      .map((b) => b.modelId),
+  );
+
+  // Model sanity & Phase 5 audit integrity checks
+  const coveredCapabilityTags = new Set<string>();
+  const seenIds = new Set<string>();
   for (const model of modelCatalog.models) {
+    if (seenIds.has(model.id)) {
+      errors.push(`Duplicate model id "${model.id}"`);
+    }
+    seenIds.add(model.id);
+
     if (model.activeParamsB > model.totalParamsB) {
       errors.push(`Model "${model.id}": activeParamsB (${model.activeParamsB}) > totalParamsB (${model.totalParamsB})`);
     }
@@ -86,6 +114,55 @@ function main() {
     }
     if (!model.categories.includes(model.primaryCategory)) {
       errors.push(`Model "${model.id}": primaryCategory missing from categories`);
+    }
+    if (!model.modelFamily) {
+      errors.push(`Model "${model.id}": missing required Phase 5 modelFamily`);
+    }
+    if (!model.capabilityTags || model.capabilityTags.length === 0) {
+      errors.push(`Model "${model.id}": missing required Phase 5 capabilityTags`);
+    } else {
+      for (const tag of model.capabilityTags) coveredCapabilityTags.add(tag);
+    }
+    if (!model.compatibilityStatus) {
+      errors.push(`Model "${model.id}": missing required Phase 5 compatibilityStatus`);
+    }
+    if (!model.simulationSupport) {
+      errors.push(`Model "${model.id}": missing required Phase 5 simulationSupport`);
+    }
+    if (!model.priorityEvaluation) {
+      errors.push(`Model "${model.id}": missing required Phase 5 priorityEvaluation`);
+    }
+    if (model.simulationSupport === 'full_measured' && !perfMeasuredModelIds.has(model.id)) {
+      errors.push(
+        `Model "${model.id}" claims simulationSupport="full_measured" without a measured throughput/time/RTF benchmark in benchmarks.json`,
+      );
+    }
+    if (
+      model.transformerConfig?.fullAttentionLayers !== undefined &&
+      model.transformerConfig.fullAttentionLayers > model.transformerConfig.numHiddenLayers
+    ) {
+      errors.push(
+        `Model "${model.id}": fullAttentionLayers (${model.transformerConfig.fullAttentionLayers}) > numHiddenLayers (${model.transformerConfig.numHiddenLayers})`,
+      );
+    }
+    if (model.componentProfile?.loadingStrategy === 'staged_offload') {
+      const diskMap = model.componentProfile.diskSizeGBByQuant ?? {};
+      const resMap = model.componentProfile.residentPeakWeightsGiBByQuant ?? {};
+      for (const [q, resGiB] of Object.entries(resMap)) {
+        const diskGB = diskMap[q];
+        if (diskGB !== undefined && resGiB > diskGB) {
+          errors.push(
+            `Model "${model.id}" (${q}): staged_offload residentPeakWeightsGiB (${resGiB}) exceeds diskSizeGB (${diskGB})`,
+          );
+        }
+      }
+    }
+  }
+
+  // Verify every Phase 5 capability tag is represented in the catalog
+  for (const tag of CapabilityTagSchema.options) {
+    if (!coveredCapabilityTags.has(tag)) {
+      errors.push(`Phase 5 coverage gap: capabilityTag "${tag}" has zero registered models in models.json`);
     }
   }
 
@@ -116,6 +193,21 @@ function main() {
     }
   }
 
+  // Validate discovery staging artifact if present
+  const stagingPath = path.join(DATA_DIR, 'discovery-candidates.json');
+  if (fs.existsSync(stagingPath)) {
+    const staging = readJson('discovery-candidates.json') as {
+      policy?: string;
+      candidates?: Array<{ repoId: string; reviewState: string }>;
+    };
+    if (staging.policy !== 'STAGING_ONLY_NEVER_AUTO_MERGE_TO_MODELS_JSON') {
+      errors.push('discovery-candidates.json missing required STAGING_ONLY policy flag');
+    }
+    if (!Array.isArray(staging.candidates) || staging.candidates.length === 0) {
+      errors.push('discovery-candidates.json must contain non-empty staged candidates array');
+    }
+  }
+
   if (errors.length > 0) {
     console.error('Data validation FAILED:');
     for (const err of errors) {
@@ -124,11 +216,14 @@ function main() {
     process.exit(1);
   }
 
+  const distinctFamilies = new Set(modelCatalog.models.map((m) => m.modelFamily)).size;
+  const totalQuantConfigs = modelCatalog.models.reduce((acc, m) => acc + m.supportedQuantizations.length, 0);
+
   console.log(
     `Data validation PASSED (updatedAt=${metadata.lastUpdatedAt}): ` +
       `${socCatalog.socs.length} SoCs, ${macCatalog.macs.length} Mac families, ` +
-      `${modelCatalog.models.length} models, ${benchmarkCatalog.benchmarks.length} benchmarks, ` +
-      `${presetCatalog.presets.length} presets.`,
+      `${modelCatalog.models.length} models (${distinctFamilies} families, ${totalQuantConfigs} quant configs, ${coveredCapabilityTags.size} capability tags), ` +
+      `${benchmarkCatalog.benchmarks.length} benchmarks, ${presetCatalog.presets.length} presets.`,
   );
 }
 

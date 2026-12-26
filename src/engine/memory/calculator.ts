@@ -41,24 +41,42 @@ export function calculateMetalWorkingSetLimitGiB(
 }
 
 /**
- * Calculates effective weight memory in GiB for a model, strictly using TOTAL parameters
- * (never active parameters alone for MoE models!) plus quantization group metadata overhead
- * and auxiliary encoders (T5-XXL, CLIP, VAE, ViT).
+ * Calculates effective resident weight memory in GiB and on-disk storage GB.
+ * - Uses TOTAL parameters for MoE models (never active parameters alone).
+ * - Respects model-specific `componentProfile` staged offload / AdaLN precompute savings
+ *   so disk footprint (e.g. MiniMax H3 25.28 GB or ACE Music 12.73 GB) is strictly separated
+ *   from peak resident GPU memory!
  */
 export function calculateModelWeightsGiB(
   model: AIModelSpec,
   params: WorkloadItemParams,
-): { mainWeightsGiB: number; auxWeightsGiB: number; totalWeightsGiB: number } {
+): { mainWeightsGiB: number; auxWeightsGiB: number; totalWeightsGiB: number; explicitDiskGB?: number } {
   const quant = QUANTIZATION_SPECS[params.quantization];
-  const mainBytes = (model.totalParamsB * 1e9 * quant.effectiveBpw) / 8;
+  const cp = model.componentProfile;
+  const explicitDiskGB = cp?.diskSizeGBByQuant?.[params.quantization];
+  const explicitResidentGiB = cp?.residentPeakWeightsGiBByQuant?.[params.quantization];
+
+  if (explicitResidentGiB !== undefined) {
+    return {
+      mainWeightsGiB: round3(explicitResidentGiB),
+      auxWeightsGiB: 0,
+      totalWeightsGiB: round3(explicitResidentGiB),
+      explicitDiskGB,
+    };
+  }
+
+  const effectiveResidentParamsB = cp?.residentDiTParamsB ?? model.totalParamsB;
+  const mainBytes = (effectiveResidentParamsB * 1e9 * quant.effectiveBpw) / 8;
   const mainWeightsGiB = mainBytes / GIB_BYTES;
 
   // Auxiliary weights (e.g. T5-XXL + CLIP + VAE for Diffusion, or SigLIP ViT for VLMs):
-  // In quantized MLX diffusion (4-bit/8-bit), text encoders quantize down (~45–60% of FP16)
-  // while VAE & vision encoders remain FP16.
+  // In staged offload pipelines (e.g. MiniMax H3, ACE Music, SA3), non-resident stages are unloaded
+  // before peak denoising, so only peak-resident auxiliary components count toward concurrent weight RAM.
   let auxScale = 1.0;
   if (model.auxiliaryWeightsGiBFp16 > 0) {
-    if (model.primaryCategory === 'image_generation' || model.primaryCategory === 'video_generation') {
+    if (cp?.loadingStrategy === 'staged_offload') {
+      auxScale = 0.25;
+    } else if (model.primaryCategory === 'image_generation' || model.primaryCategory === 'video_generation') {
       if (quant.effectiveBpw <= 5) auxScale = 0.42;
       else if (quant.effectiveBpw <= 9) auxScale = 0.62;
     } else if (model.primaryCategory === 'vision_multimodal') {
@@ -71,6 +89,7 @@ export function calculateModelWeightsGiB(
     mainWeightsGiB: round3(mainWeightsGiB),
     auxWeightsGiB: round3(auxWeightsGiB),
     totalWeightsGiB: round3(mainWeightsGiB + auxWeightsGiB),
+    explicitDiskGB,
   };
 }
 
@@ -94,12 +113,13 @@ export function calculateKvCacheGiB(model: AIModelSpec, params: WorkloadItemPara
   const batch = Math.max(1, params.batchSize);
 
   let bytes: number;
+  const kvLayers = tc.fullAttentionLayers ?? tc.numHiddenLayers;
   if (tc.isMLA && tc.kvLoraRank && tc.qkRopeHeadDim) {
     // DeepSeek MLA compresses KV into a single latent vector + decoupled RoPE key per layer
-    bytes = tc.numHiddenLayers * (tc.kvLoraRank + tc.qkRopeHeadDim) * effectiveSeqLen * batch * kvBytesPerElem;
+    bytes = kvLayers * (tc.kvLoraRank + tc.qkRopeHeadDim) * effectiveSeqLen * batch * kvBytesPerElem;
   } else {
-    // Standard MHA/GQA: 2 (K & V) * layers * kv_heads * head_dim * seq_len * batch * bytes_per_elem
-    bytes = 2 * tc.numHiddenLayers * tc.numKeyValueHeads * tc.headDim * effectiveSeqLen * batch * kvBytesPerElem;
+    // Standard MHA/GQA (or full-attention subset in hybrid linear/sparse architectures like Qwen4 DeltaNet)
+    bytes = 2 * kvLayers * tc.numKeyValueHeads * tc.headDim * effectiveSeqLen * batch * kvBytesPerElem;
   }
 
   return round3(bytes / GIB_BYTES);
@@ -113,7 +133,8 @@ export function calculateModelMemory(
   params: WorkloadItemParams,
 ): MemoryBreakdown {
   const backend = BACKEND_PROFILES[params.backend];
-  const { mainWeightsGiB, auxWeightsGiB, totalWeightsGiB } = calculateModelWeightsGiB(model, params);
+  const { mainWeightsGiB, auxWeightsGiB, totalWeightsGiB, explicitDiskGB } =
+    calculateModelWeightsGiB(model, params);
   const kvCacheGiB = calculateKvCacheGiB(model, params);
 
   let activationsGiB = 0;
@@ -154,19 +175,34 @@ export function calculateModelMemory(
       const frames = Math.max(17, Math.round(params.videoDurationSec * params.videoFps));
       const pixelRatio = (params.videoWidth * params.videoHeight) / (832 * 480);
       const frameRatio = frames / 81;
-      activationsGiB =
-        (vc?.activationBaseGiBAt480p81f ?? 5.0) *
-        Math.pow(pixelRatio, 1.08) *
-        Math.pow(frameRatio, 1.2);
-      // 3D temporal VAE decode buffer scales sharply with frame count & resolution
-      intermediateTensorsGiB = 1.6 * pixelRatio * frameRatio;
+      if (model.architectureType === 'omni_av_dit') {
+        // Flash-style MLX attention avoids materializing N×N score matrices (arXiv:2611.00843v2:
+        // 73f -> 25.61 GiB, 362f 576×1024 -> 27.47 GiB, 362f 768×1344 -> 29.01 GiB on 21.5 GiB Q8 DiT)
+        activationsGiB =
+          (vc?.activationBaseGiBAt480p81f ?? 2.2) *
+          Math.pow(pixelRatio, 0.45) *
+          Math.pow(frameRatio, 0.32);
+        intermediateTensorsGiB = 0.85 * Math.pow(pixelRatio, 0.5) * Math.pow(frameRatio, 0.25);
+      } else {
+        activationsGiB =
+          (vc?.activationBaseGiBAt480p81f ?? 5.0) *
+          Math.pow(pixelRatio, 1.08) *
+          Math.pow(frameRatio, 1.2);
+        // 3D temporal VAE decode buffer scales sharply with frame count & resolution
+        intermediateTensorsGiB = 1.6 * pixelRatio * frameRatio;
+      }
       break;
     }
     case 'music_generation': {
       const mc = model.musicConfig;
       const durRatio = Math.max(0.5, params.musicDurationSec / 60);
-      activationsGiB = (mc?.activationBaseGiB ?? 1.5) * Math.pow(durRatio, 0.75);
-      intermediateTensorsGiB = 0.45 * durRatio;
+      if (model.architectureType === 'staged_music_lm_dit' || model.architectureType === 'dit_sfx') {
+        activationsGiB = (mc?.activationBaseGiB ?? 0.5) * Math.pow(durRatio, 0.4);
+        intermediateTensorsGiB = 0.22 * Math.pow(durRatio, 0.45);
+      } else {
+        activationsGiB = (mc?.activationBaseGiB ?? 1.5) * Math.pow(durRatio, 0.75);
+        intermediateTensorsGiB = 0.45 * durRatio;
+      }
       break;
     }
     case 'audio_speech': {
@@ -204,8 +240,8 @@ export function calculateModelMemory(
       metalBuffersGiB,
   );
 
-  // Storage footprint is reported in decimal GB (matching SSD vendor capacities)
-  const storageFootprintGB = round3(totalWeightsGiB * GIB_TO_DECIMAL_GB * 1.04);
+  // Storage footprint is reported in decimal GB (respects explicit verified on-disk size when staged/AdaLN-stripped!)
+  const storageFootprintGB = round3(explicitDiskGB ?? totalWeightsGiB * GIB_TO_DECIMAL_GB * 1.04);
 
   return {
     modelWeightsGiB: totalWeightsGiB,
@@ -235,10 +271,11 @@ export function calculateMaxPracticalContext(
   const kvBytesPerElem = KV_CACHE_BYTES_PER_ELEM[params.kvCachePrecision];
   const batch = Math.max(1, params.batchSize);
 
+  const kvLayers = tc.fullAttentionLayers ?? tc.numHiddenLayers;
   const bytesPerToken =
     tc.isMLA && tc.kvLoraRank && tc.qkRopeHeadDim
-      ? tc.numHiddenLayers * (tc.kvLoraRank + tc.qkRopeHeadDim) * batch * kvBytesPerElem
-      : 2 * tc.numHiddenLayers * tc.numKeyValueHeads * tc.headDim * batch * kvBytesPerElem;
+      ? kvLayers * (tc.kvLoraRank + tc.qkRopeHeadDim) * batch * kvBytesPerElem
+      : 2 * kvLayers * tc.numKeyValueHeads * tc.headDim * batch * kvBytesPerElem;
 
   if (bytesPerToken <= 0) return tc.maxContextLength;
   const maxTokens = Math.floor((availableMemoryForKvGiB * GIB_BYTES) / bytesPerToken);

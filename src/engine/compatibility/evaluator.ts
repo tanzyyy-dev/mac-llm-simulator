@@ -59,13 +59,15 @@ export function evaluateModelCompatibility(args: {
     return { status: 'unsupported', reasons, reasonsJa };
   }
 
+  // Models with unverified Apple Silicon execution/metadata remain Unverified immediately
   if (model.appleSiliconStatus === 'unverified' || performance.bottleneck === 'unverified') {
     reasons.push('Apple Silicon execution and benchmarks are unverified; treating as Unverified.');
     reasonsJa.push('Apple Silicon上での実測・動作検証データが不足しているため未検証（Unverified）と判定しています。');
     return { status: 'unverified', reasons, reasonsJa };
   }
 
-  // Memory capacity & Metal GPU working set check (strictly never treat SSD swap as GPU RAM)
+  // Memory capacity & Metal GPU working set check (strictly never treat SSD swap as GPU RAM).
+  // Runs BEFORE memory_only_perf_unknown (bottleneck === 'unknown') so verified-geometry giants (e.g. 763B) fail memory honestly!
   const exceedsPhysical = workloadMemory.freeMemoryGiB < 0;
   const exceedsGpuLimit = workloadMemory.totalAiGpuGiB > workloadMemory.gpuWorkingSetLimitGiB;
   const modelExceedsSoloGpu = memory.gpuEligibleGiB > workloadMemory.gpuWorkingSetLimitGiB;
@@ -88,6 +90,16 @@ export function evaluateModelCompatibility(args: {
       );
     }
     return { status: 'insufficient_memory', reasons, reasonsJa };
+  }
+
+  if (performance.bottleneck === 'unknown') {
+    reasons.push(
+      `Fits in unified memory (${workloadMemory.freeMemoryGiB.toFixed(1)} GiB free), but Apple Silicon inference speed is Unknown due to insufficient verified benchmarks.`,
+    );
+    reasonsJa.push(
+      `ユニファイドメモリには収まります（空き ${workloadMemory.freeMemoryGiB.toFixed(1)} GiB）が、Apple Silicon実測根拠が不足しているため推論速度は推定不能（Unknown）としています。`,
+    );
+    return { status: 'unverified', reasons, reasonsJa };
   }
 
   // Check severe performance constraints (fits in RAM, but too slow / thermally constrained)

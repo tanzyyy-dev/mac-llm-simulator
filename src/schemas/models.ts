@@ -1,24 +1,36 @@
 import { z } from 'zod';
 import {
+  AppleSiliconCompatibilityTierSchema,
   BackendIdSchema,
+  CapabilityTagSchema,
   ModelCategorySchema,
   OperationalModeSchema,
   ProvenanceSchema,
   QuantizationIdSchema,
+  SimulationSupportTierSchema,
 } from './common';
 
 export const ModelArchitectureTypeSchema = z.enum([
   'dense_transformer',
   'moe_transformer',
   'moe_mla_transformer',
+  'hybrid_linear_moe_transformer',
   'vlm_transformer',
+  'ocr_vlm',
   'dit_image',
   'unet_image',
+  'diffusion_upscaler',
   'dit_video',
+  'omni_av_dit',
   'flow_music',
+  'staged_music_lm_dit',
+  'dit_sfx',
   'autoregressive_music',
   'asr_encoder_decoder',
   'tts_lightweight',
+  'rf_dit_tts',
+  'voice_conversion',
+  'audio_source_separation',
   'dense_embedding',
   'cross_encoder_reranker',
 ]);
@@ -26,6 +38,8 @@ export type ModelArchitectureType = z.infer<typeof ModelArchitectureTypeSchema>;
 
 export const TransformerConfigSchema = z.object({
   numHiddenLayers: z.number().int().positive(),
+  /** For hybrid linear/sparse architectures (e.g. Qwen4 Gated DeltaNet), number of full KV attention layers */
+  fullAttentionLayers: z.number().int().positive().optional(),
   hiddenSize: z.number().int().positive(),
   numAttentionHeads: z.number().int().positive(),
   numKeyValueHeads: z.number().int().positive(),
@@ -39,6 +53,7 @@ export const TransformerConfigSchema = z.object({
 });
 
 export const ImageGenConfigSchema = z.object({
+  subtype: z.enum(['generation', 'editing', 'upscaling']).default('generation'),
   defaultWidth: z.number().int().positive(),
   defaultHeight: z.number().int().positive(),
   defaultSteps: z.number().int().positive(),
@@ -49,6 +64,8 @@ export const ImageGenConfigSchema = z.object({
 });
 
 export const VideoGenConfigSchema = z.object({
+  supportsAudio: z.boolean().default(false),
+  isComputeBound: z.boolean().default(false),
   defaultWidth: z.number().int().positive(),
   defaultHeight: z.number().int().positive(),
   defaultDurationSec: z.number().positive(),
@@ -60,6 +77,7 @@ export const VideoGenConfigSchema = z.object({
 });
 
 export const MusicGenConfigSchema = z.object({
+  subtype: z.enum(['music', 'sfx', 'ambient']).default('music'),
   defaultDurationSec: z.number().positive(),
   defaultSampleRateHz: z.number().int().positive(),
   maxDurationSec: z.number().positive(),
@@ -68,12 +86,54 @@ export const MusicGenConfigSchema = z.object({
 });
 
 export const AudioSpeechConfigSchema = z.object({
-  subtype: z.enum(['asr', 'tts']),
+  subtype: z.enum(['asr', 'tts', 'voice_conversion', 'source_separation']),
   defaultDurationSec: z.number().positive(),
   supportsStreaming: z.boolean(),
   streamingMode: z.enum(['native', 'chunked', 'none']),
   baseRtfAt500GBs: z.number().positive(),
   activationBaseGiB: z.number().positive(),
+});
+
+export const ComponentEntrySchema = z.object({
+  name: z.string().min(1),
+  role: z.enum([
+    'backbone',
+    'text_encoder',
+    'vision_encoder',
+    'video_vae',
+    'audio_vae',
+    'audio_codec',
+    'drafter',
+    'watermark',
+    'adaln_cache',
+  ]),
+  diskSizeGB: z.number().nonnegative(),
+  residentAtPeak: z.boolean(),
+  notes: z.string().optional(),
+});
+
+export const ModelComponentProfileSchema = z.object({
+  loadingStrategy: z.enum(['monolithic', 'staged_offload', 'resident_multi']),
+  /** Exact verified on-disk footprint (decimal GB) per quantization when known */
+  diskSizeGBByQuant: z.record(z.string(), z.number().positive()).optional(),
+  /** Exact peak resident model weights (binary GiB) during generation when staged/precomputed */
+  residentPeakWeightsGiBByQuant: z.record(z.string(), z.number().positive()).optional(),
+  /** Effective resident DiT params (B) when projections like AdaLN are precomputed and dropped */
+  residentDiTParamsB: z.number().positive().optional(),
+  components: z.array(ComponentEntrySchema).min(1),
+  notes: z.string().optional(),
+});
+
+export const PriorityEvaluationSchema = z.object({
+  compatibility: z.number().min(0).max(25).nullable(),
+  practicality: z.number().min(0).max(20).nullable(),
+  community: z.number().min(0).max(15).nullable(),
+  freshness: z.number().min(0).max(15).nullable(),
+  efficiency: z.number().min(0).max(10).nullable(),
+  japaneseUtility: z.number().min(0).max(10).nullable(),
+  documentation: z.number().min(0).max(5).nullable(),
+  overrideReason: z.string().optional(),
+  rationale: z.string().min(1),
 });
 
 export const EmbeddingConfigSchema = z.object({
@@ -91,16 +151,20 @@ export const AIModelSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   shortName: z.string().min(1),
+  modelFamily: z.string().min(1).optional(),
   developer: z.string().min(1),
   releaseDate: z.string().regex(/^\d{4}-\d{2}$/),
+  deploymentType: z.enum(['local', 'cloud_only']).default('local'),
   primaryCategory: ModelCategorySchema,
   categories: z.array(ModelCategorySchema).min(1),
+  capabilityTags: z.array(CapabilityTagSchema).optional(),
   tasks: z.array(z.string().min(1)).min(1),
   architectureType: ModelArchitectureTypeSchema,
   isMoE: z.boolean(),
   totalParamsB: z.number().positive(),
   activeParamsB: z.number().positive(),
   auxiliaryWeightsGiBFp16: z.number().nonnegative().default(0),
+  componentProfile: ModelComponentProfileSchema.optional(),
   transformerConfig: TransformerConfigSchema.optional(),
   imageConfig: ImageGenConfigSchema.optional(),
   videoConfig: VideoGenConfigSchema.optional(),
@@ -112,6 +176,12 @@ export const AIModelSchema = z.object({
   supportedBackends: z.array(BackendIdSchema).min(1),
   defaultBackend: BackendIdSchema,
   appleSiliconStatus: z.enum(['verified', 'partial', 'unverified', 'unsupported']),
+  /** Granular 6-state compatibility tier separating catalog registration from verified execution */
+  compatibilityStatus: AppleSiliconCompatibilityTierSchema.optional(),
+  /** Distinguishes measured / estimated / memory-only-unknown / metadata-only simulation coverage */
+  simulationSupport: SimulationSupportTierSchema.optional(),
+  runtimeCompatibility: z.record(z.string(), AppleSiliconCompatibilityTierSchema).optional(),
+  priorityEvaluation: PriorityEvaluationSchema.optional(),
   appleSiliconNotes: z.string().min(1),
   appleSiliconNotesJa: z.string().min(1),
   description: z.string().min(1),

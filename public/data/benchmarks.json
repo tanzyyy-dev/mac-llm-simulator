@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-25",
+  "schemaVersion": "1.2.0",
+  "updatedAt": "2026-12-26",
   "benchmarks": [
     {
       "id": "apple-mlx-m5-qwen3-8b-4bit",
@@ -59,6 +59,187 @@
         "measuredAt": "2025-11-19",
         "license": "Apple ML Research public technical report",
         "methodology": "mlx_lm.generate, 4096 prompt / 128 gen tokens on 24GB M5 MacBook Pro (MXFP4/4-bit). Table 1 reports 12.08 GB (=11.25 GiB) memory, 3.33x TTFT speedup & 1.24x decode speedup vs M4.",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "local-m5-irodori-tts-v5-small-fp16",
+      "modelId": "irodori-tts-v5-small",
+      "socId": "m5-10-10",
+      "backend": "mlx",
+      "quantization": "fp16",
+      "durationSec": 7.56,
+      "steps": 40,
+      "metrics": {
+        "generationSeconds": 4.757,
+        "rtf": 0.629,
+        "memoryPeakGiB": 5.06
+      },
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/mlx-community/Irodori-TTS-v5-Small-fp16",
+        "sourceName": "Apple M5 (10c/10c, 24GB) Pure MLX Measurement — mlx-community/Irodori-TTS-v5-Small-fp16",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-26",
+        "license": "MIT",
+        "methodology": "Direct on-device Apple Silicon MLX inference synthesizing 7.56s 48kHz Japanese speech (ModernBERT-ja-310M + 1.19B RF-DiT + Semantic-DACVAE-32dim). Warm generation 4.757s (RTF 0.629), model load 0.915s, MLX peak 5,430.7 MB (5.06 GiB).",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "local-m5-irodori-tts-v5-small-8bit",
+      "modelId": "irodori-tts-v5-small",
+      "socId": "m5-10-10",
+      "backend": "mlx",
+      "quantization": "mlx_8bit",
+      "durationSec": 7.56,
+      "steps": 40,
+      "metrics": {
+        "memoryPeakGiB": 4.34
+      },
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/mlx-community/Irodori-TTS-v5-Small-8bit",
+        "sourceName": "Apple M5 (10c/10c, 24GB) Pure MLX Measurement — mlx-community/Irodori-TTS-v5-Small-8bit",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-26",
+        "license": "MIT",
+        "methodology": "Direct on-device Apple Silicon MLX inference synthesizing 7.56s 48kHz Japanese speech. Peak MLX memory 4,658.3 MB (4.34 GiB), model load 1.702s; cold-compile generation 8.571s (warm fp16 is faster on M5 due to lower dequantization overhead).",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "local-m5-irodori-tts-v5-small-mf-8bit",
+      "modelId": "irodori-tts-v5-small-mf",
+      "socId": "m5-10-10",
+      "backend": "mlx",
+      "quantization": "mlx_8bit",
+      "durationSec": 7.56,
+      "steps": 4,
+      "metrics": {
+        "generationSeconds": 2.567,
+        "rtf": 0.34,
+        "memoryPeakGiB": 4.35
+      },
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/mlx-community/Irodori-TTS-v5-Small-MF-8bit",
+        "sourceName": "Apple M5 (10c/10c, 24GB) Pure MLX Measurement — mlx-community/Irodori-TTS-v5-Small-MF-8bit (4-step MeanFlow)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-26",
+        "license": "MIT",
+        "methodology": "Direct on-device Apple Silicon MLX inference (4-step MeanFlow distilled variant) synthesizing 7.56s 48kHz Japanese speech in 2.567s (RTF 0.340, ~2.94x real-time), model load 0.831s, MLX peak 4,672.0 MB (4.35 GiB).",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "local-m5-ace-music-v1-flash-4bit",
+      "modelId": "ace-music-v1-flash",
+      "socId": "m5-10-10",
+      "backend": "mlx",
+      "quantization": "mlx_4bit",
+      "durationSec": 149.04,
+      "metrics": {
+        "generationSeconds": 93.71,
+        "rtf": 0.629,
+        "memoryPeakGiB": 5.87
+      },
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+        "sourceName": "Apple M5 (10c/10c, 24GB) Pure MLX Staged Measurement — ACE-Music/ACE-Music-V1-Flash",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-12",
+        "license": "ACE-Music Community License",
+        "methodology": "Pure MLX 4-bit 4-stage pipeline (LM -> Drafter -> DiT -> Decoder) on 24GB M5. 149.04s full song rendered in 93.71s (RTF 0.629) with 6,012 MiB (5.87 GiB) MLX peak; 23.2s clip rendered in 19.10s (RTF 0.823, 5.81 GiB peak).",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "local-m5-stable-audio-3-small-sfx-60s",
+      "modelId": "stable-audio-3-small-sfx",
+      "socId": "m5-10-10",
+      "backend": "mlx",
+      "quantization": "fp16",
+      "steps": 8,
+      "durationSec": 60,
+      "metrics": {
+        "generationSeconds": 1.78,
+        "rtf": 0.03,
+        "memoryPeakGiB": 1.72
+      },
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
+        "sourceName": "Apple M5 (10c/10c, 24GB) Pure MLX Measurement — Stable Audio 3 Small-SFX (60s, 8 steps)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-14",
+        "license": "Stability AI Community License",
+        "methodology": "Pure MLX (--free-models staged unload, 8 steps, FP16 DiT + T5-Gemma + FP32 S-AME) on 24GB M5: 60s stereo SFX in 1.78s (33.73x real-time, RTF 0.030), 1,843 MB (1.72 GiB) MLX peak, 0 MB swap. 10s SFX: 0.79s (1.47 GiB); 120s SFX: 3.29s (1.88 GiB).",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "arxiv-2611-00843-minimax-h3-m5pro-high-15s",
+      "modelId": "minimax-h3",
+      "socId": "m5-pro-18-20",
+      "backend": "mlx",
+      "quantization": "mlx_8bit",
+      "resolution": "576x1024",
+      "steps": 8,
+      "durationSec": 15.08,
+      "metrics": {
+        "generationSeconds": 4838.49,
+        "memoryPeakGiB": 27.467
+      },
+      "provenance": {
+        "sourceUrl": "https://arxiv.org/abs/2611.00843",
+        "sourceName": "arXiv:2611.00843v2 (Shi & Shi, Oct 2026) — MiniMax H3 Q8 g64 on Mac mini M5 Pro 64GB (High 576x1024, 15.08s)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-10-11",
+        "license": "CC BY 4.0",
+        "methodology": "Mac mini M5 Pro 64 GiB running Phosphene v4.19.0 / MLX Q8 g64 (20.38B deployed DiT, 55.75 GB deployed footprint). 576x1024 362 frames (15.08s) completed in 4,838.49s (80.6 min) with 27.467 GiB MLX peak and 96.8% mean GPU residency (31.4W avg / 41.2W peak).",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "arxiv-2611-00843-minimax-h3-m5pro-native-15s",
+      "modelId": "minimax-h3",
+      "socId": "m5-pro-18-20",
+      "backend": "mlx",
+      "quantization": "mlx_8bit",
+      "resolution": "768x1344",
+      "steps": 8,
+      "durationSec": 15.08,
+      "metrics": {
+        "generationSeconds": 6449,
+        "memoryPeakGiB": 29.01
+      },
+      "provenance": {
+        "sourceUrl": "https://arxiv.org/abs/2611.00843",
+        "sourceName": "arXiv:2611.00843v2 (Shi & Shi, Oct 2026) — MiniMax H3 Q8 g64 on Mac mini M5 Pro 64GB (Native 768x1344, 15.08s)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-10-12",
+        "license": "CC BY 4.0",
+        "methodology": "Mac mini M5 Pro 64 GiB running MLX Q8 g64 across 27 total renders (including 17 unattended production clips with 0 failures). Native 768x1344 15.08s clips averaged 6,449s (~107.5 min) with 29.010 GiB MLX peak.",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "pipenetwork-minimax-h3-m3ultra-4bit-15s",
+      "modelId": "minimax-h3",
+      "socId": "m3-ultra-32-80",
+      "backend": "mlx",
+      "quantization": "mlx_4bit",
+      "resolution": "1344x768",
+      "steps": 8,
+      "durationSec": 15.07,
+      "metrics": {
+        "generationSeconds": 25560,
+        "memoryPeakGiB": 36.2
+      },
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/pipenetwork/MiniMax-H3-MLX-4bit",
+        "sourceName": "PipeNetwork/minimax-h3-mlx — Full-Resolution 15.07s 1344x768 4-bit MLX Measurement (M3 Ultra)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-08-10",
+        "license": "MiniMax H3 Community License",
+        "methodology": "M3 Ultra running 4-bit MLX DiT (25.28 GB disk -> 11.45 GB resident DiT + 145 MB AdaLN cache, dense full attention over 109,110 packed rows): 8 forwards averaged 3,119s/step (426 min / 7.1h total), ~24.4 GB peak activations.",
         "confidence": "measured"
       }
     }

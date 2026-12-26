@@ -154,7 +154,7 @@ export interface ModelPerformanceMetrics {
   primaryMetricLabelJa: string;
   primaryMetricValue: NumericRange | null;
   primaryMetricUnit: string;
-  bottleneck: 'memory_capacity' | 'gpu_working_set' | 'memory_bandwidth' | 'gpu_compute' | 'thermal' | 'unverified' | 'unsupported';
+  bottleneck: 'memory_capacity' | 'gpu_working_set' | 'memory_bandwidth' | 'gpu_compute' | 'thermal' | 'unverified' | 'unsupported' | 'unknown';
   calculationNotes: string[];
   calculationNotesJa: string[];
 }

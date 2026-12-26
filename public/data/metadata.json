@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "lastUpdatedAt": "2026-12-25",
+  "schemaVersion": "1.2.0",
+  "lastUpdatedAt": "2026-12-26",
   "jpyPerUsdReference": 160,
   "disclaimer": "Silicon Lab is an independent, unofficial open-source simulator not affiliated with Apple Inc. or any AI model developer. Prices and specifications reflect publicly disclosed official data as of retrieval date and may change without notice.",
   "disclaimerJa": "Silicon LabはApple Inc.および各AIモデル開発元とは無関係な非公式オープンソースシミュレーターです。価格・仕様は取得時点の公開情報に基づいており、予告なく変更される場合があります。",
@@ -52,6 +52,38 @@
       "license": "Per-model open weights licenses (Apache 2.0, MIT, Gemma, Llama, OpenRAIL++)",
       "scope": "Exact parameter counts (total/active), layer/KV head/MLA geometry, context lengths, and licenses",
       "retrievedAt": "2026-12-25"
+    },
+    {
+      "id": "arxiv-minimax-h3-mlx",
+      "name": "arXiv:2611.00843v2 — Running a 20B Video Diffusion Transformer on Consumer Hardware (MiniMax H3 on Apple Silicon)",
+      "url": "https://arxiv.org/abs/2611.00843",
+      "license": "CC BY 4.0",
+      "scope": "Measured Mac mini M5 Pro 64GB MLX Q8 deployment footprint (55.75 GB), peak RAM (27.47–29.01 GiB), render times, and 96.8% GPU residency",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "id": "pipenetwork-minimax-h3-mlx",
+      "name": "PipeNetwork/minimax-h3-mlx & Hugging Face MiniMax-H3-MLX-4bit",
+      "url": "https://huggingface.co/pipenetwork/MiniMax-H3-MLX-4bit",
+      "license": "MiniMax H3 Community License",
+      "scope": "AdaLN ModulationCache precomputation (33.12B disk -> 20.11B / 11.45 GB resident 4-bit DiT), teacher-forcing quant evaluation, and M3 Ultra measurements",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "id": "aratako-irodori-tts",
+      "name": "Aratako/Irodori-TTS & mlx-community/Irodori-TTS-v5-Small-{fp16,8bit,MF-8bit}",
+      "url": "https://github.com/Aratako/Irodori-TTS",
+      "license": "MIT",
+      "scope": "Japanese 48kHz RF-DiT TTS architecture (ModernBERT-ja-310M + 1.19B RF-DiT + Semantic-DACVAE-32dim), 4-step MeanFlow distillation, and Apple M5 24GB MLX benchmarks",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "id": "mlx-audio-mflux",
+      "name": "ml-explore/mlx-audio (v0.6.x) & filipstrand/mflux (v0.25.x)",
+      "url": "https://github.com/Blaizzy/mlx-audio",
+      "license": "MIT",
+      "scope": "Apple Silicon MLX runtime registries for TTS/ASR/audio separation (Qwen3-TTS, Parakeet TDT, Irodori-TTS) and image DiTs (FLUX.2, Qwen-Image 2.1, Z-Image-Turbo)",
+      "retrievedAt": "2026-12-26"
     }
   ]
 }

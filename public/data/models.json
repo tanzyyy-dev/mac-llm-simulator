@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-25",
+  "schemaVersion": "2.0.0",
+  "updatedAt": "2026-12-26",
   "models": [
     {
       "id": "qwen3-8b",
@@ -9,8 +9,15 @@
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-04",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["chat", "reasoning", "coding", "multilingual"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "chat",
+        "reasoning",
+        "coding",
+        "multilingual"
+      ],
       "architectureType": "dense_transformer",
       "isMoE": false,
       "totalParamsB": 8.19,
@@ -26,9 +33,22 @@
         "defaultContextLength": 8192,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q5_k_m", "q6_k", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q5_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama", "mlc_llm"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama",
+        "mlc_llm"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Runs comfortably on 16GB Macs in 4-bit (~5.6 GB memory per Apple MLX M5 research). Native context 40,960 tokens in config.json (131K with YaRN).",
@@ -43,6 +63,31 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Qwen3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified",
+        "mlc_llm": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 10,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "Verified in Apple ML Research M5 MLX benchmark (5.61 GB memory); widely used 8B multilingual baseline."
       }
     },
     {
@@ -52,8 +97,15 @@
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-04",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["chat", "coding", "reasoning", "agentic"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "chat",
+        "coding",
+        "reasoning",
+        "agentic"
+      ],
       "architectureType": "moe_transformer",
       "isMoE": true,
       "totalParamsB": 30.5,
@@ -69,9 +121,21 @@
         "defaultContextLength": 16384,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q5_k_m", "q6_k", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q5_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "All 30.5B weights reside in unified memory (~17.3 GB in 4-bit MLX per Apple ML Research), while only 3.3B active params stream per token. Native context 40,960 tokens.",
@@ -86,6 +150,31 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Qwen3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 10,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "Verified in Apple ML Research M5 MLX benchmark (17.31 GB memory); flagship 24–32GB sparse MoE workhorse."
       }
     },
     {
@@ -95,8 +184,15 @@
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-04",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["coding", "reasoning", "chat", "multilingual"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "coding",
+        "reasoning",
+        "chat",
+        "multilingual"
+      ],
       "architectureType": "dense_transformer",
       "isMoE": false,
       "totalParamsB": 32.8,
@@ -112,9 +208,21 @@
         "defaultContextLength": 16384,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q5_k_m", "q6_k", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q5_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Sweet-spot dense coding model for 36GB–64GB M4/M5 Pro & Max Macs (native 40,960 context in config.json; 131K with YaRN).",
@@ -129,6 +237,30 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Qwen3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 10,
+        "efficiency": 8,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "Popular dense 32B coding and multilingual model across mlx-lm, llama.cpp, and Ollama."
       }
     },
     {
@@ -138,8 +270,15 @@
       "developer": "Microsoft",
       "releaseDate": "2024-12",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["reasoning", "math", "coding", "chat"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "reasoning",
+        "math",
+        "coding",
+        "chat"
+      ],
       "architectureType": "dense_transformer",
       "isMoE": false,
       "totalParamsB": 14.7,
@@ -155,9 +294,20 @@
         "defaultContextLength": 8192,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q5_k_m", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q5_k_m",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Fits well in 16GB–24GB Macs at 4-bit (~8.4 GiB weights) with strong STEM performance.",
@@ -172,6 +322,30 @@
         "retrievedAt": "2026-12-25",
         "license": "MIT",
         "confidence": "official"
+      },
+      "modelFamily": "Phi-4",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 15,
+        "community": 11,
+        "freshness": 8,
+        "efficiency": 9,
+        "japaneseUtility": 5,
+        "documentation": 5,
+        "rationale": "Compact MIT-licensed 14.7B STEM/reasoning baseline for 16–24GB Macs."
       }
     },
     {
@@ -181,11 +355,18 @@
       "developer": "OpenAI",
       "releaseDate": "2025-08",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["chat", "reasoning", "agentic", "coding"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "chat",
+        "reasoning",
+        "agentic",
+        "coding"
+      ],
       "architectureType": "moe_transformer",
       "isMoE": true,
-      "totalParamsB": 21.0,
+      "totalParamsB": 21,
       "activeParamsB": 3.6,
       "auxiliaryWeightsGiBFp16": 0,
       "transformerConfig": {
@@ -198,9 +379,19 @@
         "defaultContextLength": 16384,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Designed for 16GB–24GB+ consumer systems in MXFP4/4-bit (~12 GiB weights) with fast 3.6B active decode.",
@@ -215,6 +406,31 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "gpt-oss",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 11,
+        "efficiency": 10,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "rationale": "Verified in Apple ML Research M5 MLX paper (12.08 GB memory, MXFP4/4-bit) with strong agentic tool use."
       }
     },
     {
@@ -224,11 +440,18 @@
       "developer": "OpenAI",
       "releaseDate": "2025-08",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["reasoning", "coding", "agentic", "chat"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "chat"
+      ],
       "architectureType": "moe_transformer",
       "isMoE": true,
-      "totalParamsB": 117.0,
+      "totalParamsB": 117,
       "activeParamsB": 5.1,
       "auxiliaryWeightsGiBFp16": 0,
       "transformerConfig": {
@@ -241,9 +464,18 @@
         "defaultContextLength": 32768,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "mlx_8bit", "q8_0"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "mlx_8bit",
+        "q8_0"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Requires ~63–68 GiB for all 117B weights at 4-bit (needs 96GB–128GB+ Mac), but streams only 5.1B active params per token.",
@@ -258,6 +490,31 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "gpt-oss",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 19,
+        "community": 14,
+        "freshness": 11,
+        "efficiency": 9,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "rationale": "Apache-2.0 117B-A5.1B sparse MoE ideal for 96–128GB Mac Studio/MacBook Pro."
       }
     },
     {
@@ -267,8 +524,15 @@
       "developer": "Meta",
       "releaseDate": "2024-12",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["chat", "coding", "summarization", "multilingual"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "chat",
+        "coding",
+        "summarization",
+        "multilingual"
+      ],
       "architectureType": "dense_transformer",
       "isMoE": false,
       "totalParamsB": 70.6,
@@ -284,9 +548,20 @@
         "defaultContextLength": 16384,
         "isMLA": false
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q5_k_m", "q6_k", "mlx_8bit", "q8_0"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q5_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Widely benchmarked 70B dense reference; requires 64GB+ (recommended 96GB/128GB) and high memory bandwidth (Max/Ultra).",
@@ -301,6 +576,29 @@
         "retrievedAt": "2026-12-25",
         "license": "Llama 3.3 Community License",
         "confidence": "official"
+      },
+      "modelFamily": "Llama 3.3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "coding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 15,
+        "community": 12,
+        "freshness": 6,
+        "efficiency": 6,
+        "japaneseUtility": 5,
+        "documentation": 5,
+        "rationale": "Reference dense 70B architecture useful for 64GB+ bandwidth benchmarking."
       }
     },
     {
@@ -310,12 +608,19 @@
       "developer": "DeepSeek",
       "releaseDate": "2025-01",
       "primaryCategory": "language",
-      "categories": ["language"],
-      "tasks": ["deep-reasoning", "math", "coding", "research"],
+      "categories": [
+        "language"
+      ],
+      "tasks": [
+        "deep-reasoning",
+        "math",
+        "coding",
+        "research"
+      ],
       "architectureType": "moe_mla_transformer",
       "isMoE": true,
-      "totalParamsB": 671.0,
-      "activeParamsB": 37.0,
+      "totalParamsB": 671,
+      "activeParamsB": 37,
       "auxiliaryWeightsGiBFp16": 0,
       "transformerConfig": {
         "numHiddenLayers": 61,
@@ -329,9 +634,18 @@
         "kvLoraRank": 512,
         "qkRopeHeadDim": 64
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q3_k_m", "iq2_xxs", "mlx_8bit"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q3_k_m",
+        "iq2_xxs",
+        "mlx_8bit"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Requires 512GB Mac Studio (M3 Ultra / M5 Ultra) at 4-bit (~360–385 GiB weights), or 256GB at aggressive 2-bit IQ2_XXS. Multi-head Latent Attention (MLA) keeps KV cache remarkably compact.",
@@ -346,6 +660,30 @@
         "retrievedAt": "2026-12-25",
         "license": "MIT",
         "confidence": "official"
+      },
+      "modelFamily": "DeepSeek-R1",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": 17,
+        "community": 14,
+        "freshness": 8,
+        "efficiency": 7,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "Canonical 671B MLA MoE stress test for 512GB M3/M5 Ultra Mac Studio."
       }
     },
     {
@@ -355,8 +693,16 @@
       "developer": "Google",
       "releaseDate": "2025-03",
       "primaryCategory": "vision_multimodal",
-      "categories": ["vision_multimodal", "language"],
-      "tasks": ["vision-qa", "chat", "document-ocr", "multilingual"],
+      "categories": [
+        "vision_multimodal",
+        "language"
+      ],
+      "tasks": [
+        "vision-qa",
+        "chat",
+        "document-ocr",
+        "multilingual"
+      ],
       "architectureType": "vlm_transformer",
       "isMoE": false,
       "totalParamsB": 27.4,
@@ -373,9 +719,21 @@
         "isMLA": false,
         "visionTokensPerImage": 256
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q5_k_m", "q6_k", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q5_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Integrated SigLIP vision encoder (~0.85 GiB FP16) + 27B language backbone; runs smoothly on 32GB–48GB+ Macs.",
@@ -390,6 +748,30 @@
         "retrievedAt": "2026-12-25",
         "license": "Gemma Terms of Use",
         "confidence": "official"
+      },
+      "modelFamily": "Gemma 3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "vlm",
+        "document_parsing"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 17,
+        "community": 13,
+        "freshness": 8,
+        "efficiency": 8,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "rationale": "Mature single-machine 27B multimodal VLM with wide MLX/llama.cpp support."
       }
     },
     {
@@ -399,12 +781,21 @@
       "developer": "Google",
       "releaseDate": "2026-04",
       "primaryCategory": "vision_multimodal",
-      "categories": ["vision_multimodal", "language", "audio_speech"],
-      "tasks": ["vision-qa", "audio-understanding", "reasoning", "coding"],
+      "categories": [
+        "vision_multimodal",
+        "language",
+        "audio_speech"
+      ],
+      "tasks": [
+        "vision-qa",
+        "audio-understanding",
+        "reasoning",
+        "coding"
+      ],
       "architectureType": "vlm_transformer",
       "isMoE": false,
-      "totalParamsB": 31.0,
-      "activeParamsB": 31.0,
+      "totalParamsB": 31,
+      "activeParamsB": 31,
       "auxiliaryWeightsGiBFp16": 1.2,
       "transformerConfig": {
         "numHiddenLayers": 60,
@@ -417,9 +808,20 @@
         "isMLA": false,
         "visionTokensPerImage": 280
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "q6_k", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Apache-2.0 native multimodal (text, vision, audio) model verified via google/gemma-4-31B-it config.json (60 layers, head_dim=256, 256K max context).",
@@ -435,6 +837,31 @@
         "license": "Apache-2.0",
         "confidence": "official",
         "notes": "Verified directly against live Hugging Face config.json (num_hidden_layers=60, hidden_size=5376, num_key_value_heads=16, head_dim=256, max_position_embeddings=262144)."
+      },
+      "modelFamily": "Gemma 4",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "vlm",
+        "document_parsing"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 19,
+        "community": 14,
+        "freshness": 13,
+        "efficiency": 8,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "Apache-2.0 31B multimodal successor to Gemma 3 with 256K context and native mlx-vlm/llama.cpp support."
       }
     },
     {
@@ -444,8 +871,16 @@
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-01",
       "primaryCategory": "vision_multimodal",
-      "categories": ["vision_multimodal", "language"],
-      "tasks": ["ocr", "ui-grounding", "vision-qa", "chart-analysis"],
+      "categories": [
+        "vision_multimodal",
+        "language"
+      ],
+      "tasks": [
+        "ocr",
+        "ui-grounding",
+        "vision-qa",
+        "chart-analysis"
+      ],
       "architectureType": "vlm_transformer",
       "isMoE": false,
       "totalParamsB": 8.29,
@@ -462,9 +897,19 @@
         "isMLA": false,
         "visionTokensPerImage": 512
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "mlx_8bit", "q8_0", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Excellent OCR, chart reading, and GUI grounding on 16GB+ Macs via mlx-vlm.",
@@ -479,6 +924,30 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Qwen2.5-VL",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "vlm",
+        "ocr",
+        "document_parsing"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "supported",
+        "ollama": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 16,
+        "community": 12,
+        "freshness": 7,
+        "efficiency": 9,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "Lightweight 8.3B VLM suitable for 16GB Macs."
       }
     },
     {
@@ -488,8 +957,16 @@
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-10",
       "primaryCategory": "vision_multimodal",
-      "categories": ["vision_multimodal", "language"],
-      "tasks": ["vision-qa", "document-ocr", "spatial-reasoning", "coding"],
+      "categories": [
+        "vision_multimodal",
+        "language"
+      ],
+      "tasks": [
+        "vision-qa",
+        "document-ocr",
+        "spatial-reasoning",
+        "coding"
+      ],
       "architectureType": "vlm_transformer",
       "isMoE": false,
       "totalParamsB": 33.4,
@@ -506,9 +983,17 @@
         "isMLA": false,
         "visionTokensPerImage": 512
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "mlx_8bit", "q8_0"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "mlx_8bit",
+        "q8_0"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "llama_cpp"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "High-accuracy multimodal flagship verified via Qwen/Qwen3-VL-32B-Instruct config.json (64 layers, 262K max context).",
@@ -523,6 +1008,31 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Qwen3-VL",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "vlm",
+        "ocr",
+        "document_parsing",
+        "reasoning"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "supported",
+        "ollama": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 19,
+        "community": 14,
+        "freshness": 11,
+        "efficiency": 8,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "High-accuracy multilingual VLM and OCR backbone (also used truncated inside MiniMax H3)."
       }
     },
     {
@@ -532,12 +1042,18 @@
       "developer": "Black Forest Labs",
       "releaseDate": "2024-08",
       "primaryCategory": "image_generation",
-      "categories": ["image_generation"],
-      "tasks": ["text-to-image", "fast-prototyping", "typography"],
+      "categories": [
+        "image_generation"
+      ],
+      "tasks": [
+        "text-to-image",
+        "fast-prototyping",
+        "typography"
+      ],
       "architectureType": "dit_image",
       "isMoE": false,
-      "totalParamsB": 12.0,
-      "activeParamsB": 12.0,
+      "totalParamsB": 12,
+      "activeParamsB": 12,
       "auxiliaryWeightsGiBFp16": 9.8,
       "imageConfig": {
         "defaultWidth": 1024,
@@ -548,9 +1064,18 @@
         "baseSecAt500GBs1024PerStep": 1.65,
         "activationBaseGiBAt1024": 2.4
       },
-      "supportedQuantizations": ["mlx_4bit", "mlx_8bit", "fp8", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "fp8",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "mflux",
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Includes 12B DiT + T5-XXL (4.7B) + CLIP-L + VAE (~12–14 GiB in 4-bit MLX / mflux; ~24–28 GiB in BF16). 4 steps deliver fast iteration.",
@@ -565,6 +1090,29 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "FLUX.1",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "image_generation"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mflux": "verified",
+        "mlx": "verified",
+        "pytorch_mps": "supported",
+        "core_ml": "community_port"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 17,
+        "community": 13,
+        "freshness": 8,
+        "efficiency": 9,
+        "japaneseUtility": 6,
+        "documentation": 5,
+        "rationale": "Apache-2.0 4-step distilled DiT image generator with mature mflux 4-bit/8-bit Apple Silicon support."
       }
     },
     {
@@ -574,12 +1122,18 @@
       "developer": "Black Forest Labs",
       "releaseDate": "2024-08",
       "primaryCategory": "image_generation",
-      "categories": ["image_generation"],
-      "tasks": ["text-to-image", "high-fidelity-art", "lora-inference"],
+      "categories": [
+        "image_generation"
+      ],
+      "tasks": [
+        "text-to-image",
+        "high-fidelity-art",
+        "lora-inference"
+      ],
       "architectureType": "dit_image",
       "isMoE": false,
-      "totalParamsB": 12.0,
-      "activeParamsB": 12.0,
+      "totalParamsB": 12,
+      "activeParamsB": 12,
       "auxiliaryWeightsGiBFp16": 9.8,
       "imageConfig": {
         "defaultWidth": 1024,
@@ -590,9 +1144,18 @@
         "baseSecAt500GBs1024PerStep": 1.65,
         "activationBaseGiBAt1024": 2.6
       },
-      "supportedQuantizations": ["mlx_4bit", "mlx_8bit", "fp8", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "fp8",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_8bit",
-      "supportedBackends": ["mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "mflux",
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Guidance-distilled 12B DiT requiring 20–28 steps (~30–45s on M4/M5 Max at 1024x1024 via mflux). Non-commercial weights license.",
@@ -607,6 +1170,28 @@
         "retrievedAt": "2026-12-25",
         "license": "FLUX.1-dev Non-Commercial License",
         "confidence": "official"
+      },
+      "modelFamily": "FLUX.1",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "image_generation"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mflux": "verified",
+        "mlx": "verified",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 17,
+        "community": 13,
+        "freshness": 8,
+        "efficiency": 7,
+        "japaneseUtility": 6,
+        "documentation": 5,
+        "rationale": "Referenced in Apple ML Research M5 post; standard 20-step 12B DiT reference."
       }
     },
     {
@@ -616,8 +1201,14 @@
       "developer": "Stability AI",
       "releaseDate": "2023-07",
       "primaryCategory": "image_generation",
-      "categories": ["image_generation"],
-      "tasks": ["text-to-image", "inpainting", "style-transfer"],
+      "categories": [
+        "image_generation"
+      ],
+      "tasks": [
+        "text-to-image",
+        "inpainting",
+        "style-transfer"
+      ],
       "architectureType": "unet_image",
       "isMoE": false,
       "totalParamsB": 2.6,
@@ -632,9 +1223,17 @@
         "baseSecAt500GBs1024PerStep": 0.42,
         "activationBaseGiBAt1024": 1.8
       },
-      "supportedQuantizations": ["fp16", "mlx_8bit", "mlx_4bit"],
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit",
+        "mlx_4bit"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["core_ml", "mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "core_ml",
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "core_ml",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Mature Core ML (with Neural Engine split-einsum option) and MLX support; runs cleanly on 16GB Macs.",
@@ -649,6 +1248,28 @@
         "retrievedAt": "2026-12-25",
         "license": "CreativeML Open RAIL++-M",
         "confidence": "official"
+      },
+      "modelFamily": "Stable Diffusion XL",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "image_generation"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "core_ml": "verified",
+        "mlx": "supported",
+        "pytorch_mps": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 14,
+        "community": 11,
+        "freshness": 4,
+        "efficiency": 9,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "rationale": "Legacy 2.6B UNet baseline useful for comparing older 16GB/Core ML workflows against modern DiTs."
       }
     },
     {
@@ -658,12 +1279,17 @@
       "developer": "Lightricks",
       "releaseDate": "2025-03",
       "primaryCategory": "video_generation",
-      "categories": ["video_generation"],
-      "tasks": ["text-to-video", "image-to-video"],
+      "categories": [
+        "video_generation"
+      ],
+      "tasks": [
+        "text-to-video",
+        "image-to-video"
+      ],
       "architectureType": "dit_video",
       "isMoE": false,
-      "totalParamsB": 2.0,
-      "activeParamsB": 2.0,
+      "totalParamsB": 2,
+      "activeParamsB": 2,
       "auxiliaryWeightsGiBFp16": 9.5,
       "videoConfig": {
         "defaultWidth": 768,
@@ -675,9 +1301,16 @@
         "baseSecAt500GBs480p81fPerStep": 1.8,
         "activationBaseGiBAt480p81f": 4.2
       },
-      "supportedQuantizations": ["mlx_8bit", "mlx_4bit", "bf16"],
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_8bit",
-      "supportedBackends": ["mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "2B DiT + T5-XXL + 3D VAE; most accessible local video model on 24GB–36GB+ Apple Silicon Macs.",
@@ -692,6 +1325,27 @@
         "retrievedAt": "2026-12-25",
         "license": "LTX-Video Open Weights License",
         "confidence": "official"
+      },
+      "modelFamily": "LTX-Video",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "video_generation"
+      ],
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "mlx": "community_port"
+      },
+      "priorityEvaluation": {
+        "compatibility": 20,
+        "practicality": 15,
+        "community": 11,
+        "freshness": 8,
+        "efficiency": 9,
+        "japaneseUtility": 5,
+        "documentation": 4,
+        "rationale": "Compact 2B video DiT for entry-level 24–32GB local video experiments (superseded for AV by LTX-2.5)."
       }
     },
     {
@@ -701,12 +1355,17 @@
       "developer": "Alibaba Wan-AI",
       "releaseDate": "2025-02",
       "primaryCategory": "video_generation",
-      "categories": ["video_generation"],
-      "tasks": ["text-to-video", "cinematic-motion"],
+      "categories": [
+        "video_generation"
+      ],
+      "tasks": [
+        "text-to-video",
+        "cinematic-motion"
+      ],
       "architectureType": "dit_video",
       "isMoE": false,
-      "totalParamsB": 14.0,
-      "activeParamsB": 14.0,
+      "totalParamsB": 14,
+      "activeParamsB": 14,
       "auxiliaryWeightsGiBFp16": 11.4,
       "videoConfig": {
         "defaultWidth": 832,
@@ -718,9 +1377,17 @@
         "baseSecAt500GBs480p81fPerStep": 9.8,
         "activationBaseGiBAt480p81f": 8.5
       },
-      "supportedQuantizations": ["mlx_4bit", "mlx_8bit", "fp8", "bf16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "fp8",
+        "bf16"
+      ],
       "defaultQuantization": "mlx_4bit",
-      "supportedBackends": ["mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "partial",
       "appleSiliconNotes": "14B DiT + umT5-XXL + 3D VAE; requires 48GB–64GB+ unified memory and high-GPU-core Max/Ultra silicon for multi-minute clips.",
@@ -735,6 +1402,27 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Wan 2.1",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "video_generation"
+      ],
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "pytorch_mps": "community_port",
+        "mlx": "experimental"
+      },
+      "priorityEvaluation": {
+        "compatibility": 16,
+        "practicality": 16,
+        "community": 12,
+        "freshness": 8,
+        "efficiency": 5,
+        "japaneseUtility": 6,
+        "documentation": 4,
+        "rationale": "Widely adopted 14B open video DiT on ComfyUI/MPS; heavy 64GB+ memory footprint."
       }
     },
     {
@@ -744,13 +1432,17 @@
       "developer": "Tencent",
       "releaseDate": "2024-12",
       "primaryCategory": "video_generation",
-      "categories": ["video_generation"],
-      "tasks": ["text-to-video"],
+      "categories": [
+        "video_generation"
+      ],
+      "tasks": [
+        "text-to-video"
+      ],
       "architectureType": "dit_video",
       "isMoE": false,
-      "totalParamsB": 13.0,
-      "activeParamsB": 13.0,
-      "auxiliaryWeightsGiBFp16": 16.0,
+      "totalParamsB": 13,
+      "activeParamsB": 13,
+      "auxiliaryWeightsGiBFp16": 16,
       "videoConfig": {
         "defaultWidth": 960,
         "defaultHeight": 544,
@@ -758,12 +1450,18 @@
         "defaultFps": 24,
         "defaultSteps": 30,
         "maxPracticalFramesRef": 129,
-        "baseSecAt500GBs480p81fPerStep": 11.0,
+        "baseSecAt500GBs480p81fPerStep": 11,
         "activationBaseGiBAt480p81f": 10.5
       },
-      "supportedQuantizations": ["bf16", "fp8", "mlx_8bit"],
+      "supportedQuantizations": [
+        "bf16",
+        "fp8",
+        "mlx_8bit"
+      ],
       "defaultQuantization": "bf16",
-      "supportedBackends": ["pytorch_mps"],
+      "supportedBackends": [
+        "pytorch_mps"
+      ],
       "defaultBackend": "pytorch_mps",
       "appleSiliconStatus": "unverified",
       "appleSiliconNotes": "Official implementation targets NVIDIA CUDA/FlashAttention; native Apple Silicon MLX/MPS stability and reproducible throughput benchmarks are unverified. Performance is reported as Unknown.",
@@ -779,6 +1477,26 @@
         "license": "Tencent Hunyuan Community License",
         "confidence": "unknown",
         "notes": "No reliable standardized Apple Silicon benchmark dataset available; simulation intentionally outputs Unverified / Unknown."
+      },
+      "modelFamily": "HunyuanVideo",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "video_generation"
+      ],
+      "compatibilityStatus": "unknown",
+      "simulationSupport": "unverified_metadata_only",
+      "runtimeCompatibility": {
+        "pytorch_mps": "unknown"
+      },
+      "priorityEvaluation": {
+        "compatibility": null,
+        "practicality": 14,
+        "community": 10,
+        "freshness": 6,
+        "efficiency": null,
+        "japaneseUtility": 5,
+        "documentation": 4,
+        "rationale": "Cataloged intentionally with Unverified status to demonstrate honest Unknown handling without CUDA extrapolation."
       }
     },
     {
@@ -788,8 +1506,15 @@
       "developer": "ACE Studio & StepFun",
       "releaseDate": "2025-05",
       "primaryCategory": "music_generation",
-      "categories": ["music_generation", "audio_speech"],
-      "tasks": ["text-to-music", "vocal-synthesis", "lyric-to-song"],
+      "categories": [
+        "music_generation",
+        "audio_speech"
+      ],
+      "tasks": [
+        "text-to-music",
+        "vocal-synthesis",
+        "lyric-to-song"
+      ],
       "architectureType": "flow_music",
       "isMoE": false,
       "totalParamsB": 3.5,
@@ -802,9 +1527,16 @@
         "baseRtfAt500GBs": 0.24,
         "activationBaseGiB": 1.8
       },
-      "supportedQuantizations": ["fp16", "bf16", "mlx_8bit"],
+      "supportedQuantizations": [
+        "fp16",
+        "bf16",
+        "mlx_8bit"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Flow-matching music foundation model generating full vocal/instrumental tracks faster than real-time (~6–10 GiB memory) on Apple Silicon.",
@@ -819,6 +1551,27 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "ACE-Step",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "music_generation"
+      ],
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "community_port",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 21,
+        "practicality": 17,
+        "community": 12,
+        "freshness": 9,
+        "efficiency": 9,
+        "japaneseUtility": 7,
+        "documentation": 4,
+        "rationale": "Apache-2.0 3.5B flow-matching song generator; predecessor to ACE Music V1 Flash."
       }
     },
     {
@@ -828,13 +1581,18 @@
       "developer": "Meta",
       "releaseDate": "2023-06",
       "primaryCategory": "music_generation",
-      "categories": ["music_generation"],
-      "tasks": ["text-to-music", "bgm-generation"],
+      "categories": [
+        "music_generation"
+      ],
+      "tasks": [
+        "text-to-music",
+        "bgm-generation"
+      ],
       "architectureType": "autoregressive_music",
       "isMoE": false,
       "totalParamsB": 1.5,
       "activeParamsB": 1.5,
-      "auxiliaryWeightsGiBFp16": 1.0,
+      "auxiliaryWeightsGiBFp16": 1,
       "musicConfig": {
         "defaultDurationSec": 30,
         "defaultSampleRateHz": 32000,
@@ -842,9 +1600,16 @@
         "baseRtfAt500GBs": 0.34,
         "activationBaseGiB": 1.4
       },
-      "supportedQuantizations": ["fp16", "mlx_8bit", "mlx_4bit"],
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit",
+        "mlx_4bit"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["mlx", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Runs reliably on 16GB Macs via mlx-examples / Audiocraft MPS (~6–9 GiB peak).",
@@ -859,6 +1624,27 @@
         "retrievedAt": "2026-12-25",
         "license": "CC-BY-NC-4.0",
         "confidence": "official"
+      },
+      "modelFamily": "MusicGen",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "music_generation"
+      ],
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "mlx": "community_port"
+      },
+      "priorityEvaluation": {
+        "compatibility": 20,
+        "practicality": 12,
+        "community": 10,
+        "freshness": 4,
+        "efficiency": 8,
+        "japaneseUtility": 5,
+        "documentation": 5,
+        "rationale": "Classic 1.5B autoregressive music baseline for comparison with modern staged DiT music models."
       }
     },
     {
@@ -868,8 +1654,14 @@
       "developer": "OpenAI",
       "releaseDate": "2024-10",
       "primaryCategory": "audio_speech",
-      "categories": ["audio_speech"],
-      "tasks": ["speech-to-text", "transcription", "multilingual-asr"],
+      "categories": [
+        "audio_speech"
+      ],
+      "tasks": [
+        "speech-to-text",
+        "transcription",
+        "multilingual-asr"
+      ],
       "architectureType": "asr_encoder_decoder",
       "isMoE": false,
       "totalParamsB": 0.809,
@@ -883,9 +1675,19 @@
         "baseRtfAt500GBs": 0.032,
         "activationBaseGiB": 0.55
       },
-      "supportedQuantizations": ["fp16", "mlx_8bit", "q8_0", "mlx_4bit"],
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit",
+        "q8_0",
+        "mlx_4bit"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["mlx", "llama_cpp", "core_ml"],
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "llama_cpp",
+        "core_ml"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Exceeds 20–30x real-time transcription speed via mlx-whisper (~1.8–2.5 GiB memory). Supports chunked streaming.",
@@ -900,6 +1702,30 @@
         "retrievedAt": "2026-12-25",
         "license": "MIT",
         "confidence": "official"
+      },
+      "modelFamily": "Whisper",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "asr"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx_audio": "verified",
+        "mlx": "verified",
+        "core_ml": "verified",
+        "llama_cpp": "verified",
+        "pytorch_mps": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 15,
+        "freshness": 9,
+        "efficiency": 10,
+        "japaneseUtility": 10,
+        "documentation": 5,
+        "rationale": "MIT 809M multilingual ASR staple; verified locally in MLX cache (1.5 GB fp16 / 442 MB q4) with strong Japanese accuracy."
       }
     },
     {
@@ -909,8 +1735,14 @@
       "developer": "hexgrad",
       "releaseDate": "2025-01",
       "primaryCategory": "audio_speech",
-      "categories": ["audio_speech"],
-      "tasks": ["text-to-speech", "voice-assistant", "realtime-streaming"],
+      "categories": [
+        "audio_speech"
+      ],
+      "tasks": [
+        "text-to-speech",
+        "voice-assistant",
+        "realtime-streaming"
+      ],
       "architectureType": "tts_lightweight",
       "isMoE": false,
       "totalParamsB": 0.082,
@@ -924,9 +1756,17 @@
         "baseRtfAt500GBs": 0.018,
         "activationBaseGiB": 0.25
       },
-      "supportedQuantizations": ["fp16", "mlx_8bit"],
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["mlx", "onnx_runtime", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "onnx_runtime",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Ultra-lightweight 82M TTS (< 1 GiB footprint) delivering sub-300ms time-to-first-audio and native streaming via mlx-audio.",
@@ -941,6 +1781,29 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Kokoro",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "tts"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx_audio": "verified",
+        "mlx": "verified",
+        "onnx_runtime": "verified",
+        "pytorch_mps": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 9,
+        "efficiency": 10,
+        "japaneseUtility": 6,
+        "documentation": 4,
+        "rationale": "Apache-2.0 82M ultra-lightweight TTS widely used in mlx-audio and ONNX pipelines."
       }
     },
     {
@@ -950,8 +1813,14 @@
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-06",
       "primaryCategory": "embedding_reranking",
-      "categories": ["embedding_reranking"],
-      "tasks": ["dense-retrieval", "code-search", "multilingual-rag"],
+      "categories": [
+        "embedding_reranking"
+      ],
+      "tasks": [
+        "dense-retrieval",
+        "code-search",
+        "multilingual-rag"
+      ],
       "architectureType": "dense_embedding",
       "isMoE": false,
       "totalParamsB": 7.57,
@@ -967,9 +1836,19 @@
         "baseTokSecAt500GBs": 6200,
         "activationBaseGiB": 0.9
       },
-      "supportedQuantizations": ["mlx_4bit", "q4_k_m", "mlx_8bit", "q8_0", "fp16"],
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "mlx_8bit",
+        "q8_0",
+        "fp16"
+      ],
       "defaultQuantization": "mlx_8bit",
-      "supportedBackends": ["mlx", "llama_cpp", "ollama"],
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Top-tier multilingual & code retrieval quality; ~8.5 GiB in 8-bit or ~4.6 GiB in 4-bit via MLX/llama.cpp.",
@@ -984,6 +1863,29 @@
         "retrievedAt": "2026-12-25",
         "license": "Apache-2.0",
         "confidence": "official"
+      },
+      "modelFamily": "Qwen3-Embedding",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "embedding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "llama_cpp": "verified",
+        "ollama": "verified",
+        "pytorch_mps": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 11,
+        "efficiency": 8,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "Apache-2.0 7.57B high-accuracy multilingual embedding model."
       }
     },
     {
@@ -993,8 +1895,14 @@
       "developer": "BAAI",
       "releaseDate": "2024-02",
       "primaryCategory": "embedding_reranking",
-      "categories": ["embedding_reranking"],
-      "tasks": ["dense-retrieval", "sparse-retrieval", "multilingual-rag"],
+      "categories": [
+        "embedding_reranking"
+      ],
+      "tasks": [
+        "dense-retrieval",
+        "sparse-retrieval",
+        "multilingual-rag"
+      ],
       "architectureType": "dense_embedding",
       "isMoE": false,
       "totalParamsB": 0.568,
@@ -1010,9 +1918,18 @@
         "baseTokSecAt500GBs": 24000,
         "activationBaseGiB": 0.45
       },
-      "supportedQuantizations": ["fp16", "mlx_8bit", "q8_0"],
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit",
+        "q8_0"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["mlx", "onnx_runtime", "llama_cpp", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx",
+        "onnx_runtime",
+        "llama_cpp",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Lightweight 568M multi-functionality embedder (~1.4 GiB FP16) ideal for always-resident private RAG.",
@@ -1027,6 +1944,29 @@
         "retrievedAt": "2026-12-25",
         "license": "MIT",
         "confidence": "official"
+      },
+      "modelFamily": "BGE-M3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "embedding"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "onnx_runtime": "verified",
+        "pytorch_mps": "verified",
+        "ollama": "verified"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 17,
+        "community": 13,
+        "freshness": 7,
+        "efficiency": 10,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "MIT 568M dense+sparse multilingual RAG embedding standard."
       }
     },
     {
@@ -1036,8 +1976,13 @@
       "developer": "BAAI",
       "releaseDate": "2024-03",
       "primaryCategory": "embedding_reranking",
-      "categories": ["embedding_reranking"],
-      "tasks": ["reranking", "rag-precision"],
+      "categories": [
+        "embedding_reranking"
+      ],
+      "tasks": [
+        "reranking",
+        "rag-precision"
+      ],
       "architectureType": "cross_encoder_reranker",
       "isMoE": false,
       "totalParamsB": 0.568,
@@ -1053,9 +1998,16 @@
         "baseTokSecAt500GBs": 16500,
         "activationBaseGiB": 0.45
       },
-      "supportedQuantizations": ["fp16", "mlx_8bit"],
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit"
+      ],
       "defaultQuantization": "fp16",
-      "supportedBackends": ["mlx", "onnx_runtime", "pytorch_mps"],
+      "supportedBackends": [
+        "mlx",
+        "onnx_runtime",
+        "pytorch_mps"
+      ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
       "appleSiliconNotes": "Compact 568M multilingual cross-encoder (~1.4 GiB FP16) pairing cleanly with BGE-M3 in RAG pipelines.",
@@ -1068,6 +2020,2739 @@
         "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
         "sourceName": "Hugging Face — BAAI/bge-reranker-v2-m3",
         "retrievedAt": "2026-12-25",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      },
+      "modelFamily": "BGE-M3",
+      "deploymentType": "local",
+      "capabilityTags": [
+        "reranking"
+      ],
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "onnx_runtime": "verified",
+        "pytorch_mps": "verified",
+        "mlx": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 17,
+        "community": 12,
+        "freshness": 7,
+        "efficiency": 10,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "Apache-2.0 568M multilingual cross-encoder reranker."
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B (Hybrid MoE)",
+      "shortName": "Qwen4 35B-A3B",
+      "modelFamily": "Qwen4",
+      "developer": "Alibaba Qwen",
+      "releaseDate": "2026-12",
+      "deploymentType": "local",
+      "primaryCategory": "language",
+      "categories": [
+        "language",
+        "vision_multimodal"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent",
+        "vlm"
+      ],
+      "tasks": [
+        "chat",
+        "reasoning",
+        "coding",
+        "agentic",
+        "vision",
+        "long-context"
+      ],
+      "architectureType": "hybrid_linear_moe_transformer",
+      "isMoE": true,
+      "totalParamsB": 56.82,
+      "activeParamsB": 3,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "monolithic",
+        "diskSizeGBByQuant": {
+          "mlx_4bit": 32.15,
+          "q4_k_m": 33.4,
+          "mlx_8bit": 58.6,
+          "bf16": 113.65
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_4bit": 29.94,
+          "q4_k_m": 31.1,
+          "mlx_8bit": 54.6,
+          "bf16": 105.85
+        },
+        "components": [
+          {
+            "name": "Qwen4-35B-A3B MoE Core (35B / 3B active)",
+            "role": "backbone",
+            "diskSizeGB": 20.1,
+            "residentAtPeak": true,
+            "notes": "256 experts, 8 active; 30 Gated DeltaNet + 10 full attention layers"
+          },
+          {
+            "name": "N-gram Embedding Table + MTP Heads (~21.8B)",
+            "role": "text_encoder",
+            "diskSizeGB": 12.05,
+            "residentAtPeak": true,
+            "notes": "Included in mlx-community/Qwen4-35B-A3B-4bit (55.96B safetensors params = 32.15 GB)"
+          }
+        ],
+        "notes": "Verified from Qwen/Qwen4-35B-A3B (56.82B safetensors params, 113.65 GB BF16) and mlx-community/Qwen4-35B-A3B-4bit (32.15 GB). Only 10 of 40 layers allocate KV cache."
+      },
+      "transformerConfig": {
+        "numHiddenLayers": 40,
+        "fullAttentionLayers": 10,
+        "hiddenSize": 2048,
+        "numAttentionHeads": 16,
+        "numKeyValueHeads": 2,
+        "headDim": 256,
+        "maxContextLength": 1048576,
+        "defaultContextLength": 32768,
+        "isMLA": false,
+        "visionTokensPerImage": 576
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "q8_0",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "llama_cpp": "supported",
+        "ollama": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 20,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": 9,
+        "japaneseUtility": 10,
+        "documentation": 5,
+        "rationale": "Top HF trending Dec 2026 release (536k dl, 11.7k likes; mlx-community 224k+ combined dl across 4bit/oQ4e-mtp). Total footprint is 56.82B (32.15 GB in MLX 4-bit), requiring 48GB+ Macs."
+      },
+      "appleSiliconNotes": "Despite the \"35B\" name, safetensors contain 56.82B total params (including 20B N-gram embeddings + MTP): mlx-community/Qwen4-35B-A3B-4bit is 32.15 GB on disk (~30 GiB RAM), requiring 48GB+ Macs, while hybrid 10-layer full attention keeps 1M-context KV compact.",
+      "appleSiliconNotesJa": "名称は35Bですが、N-gram埋め込み等を含む総パラメータは56.82B（mlx-community 4-bitで32.15 GB / 約30 GiB）のため48GB以上のMac推奨。40層中10層のみFull Attentionのハイブリッド構造により長文KVキャッシュは極めて省メモリです。",
+      "description": "Flagship December 2026 hybrid Gated DeltaNet + MoE model (3B active, native 1M context, multimodal) with huge MLX adoption.",
+      "descriptionJa": "2026年12月公開のハイブリッド線形注意＋MoE次世代主力モデル（3Bアクティブ・1Mコンテキスト・マルチモーダル対応）。",
+      "huggingfaceRepo": "Qwen/Qwen4-35B-A3B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "sourceName": "Hugging Face — Qwen/Qwen4-35B-A3B & mlx-community/Qwen4-35B-A3B-4bit",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "nemotron-cascade-3-30b-a3b",
+      "name": "Nemotron Cascade 3 30B-A3B",
+      "shortName": "Nemotron Cascade 3",
+      "modelFamily": "Nemotron Cascade 3",
+      "developer": "NVIDIA",
+      "releaseDate": "2026-12",
+      "deploymentType": "local",
+      "primaryCategory": "language",
+      "categories": [
+        "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
+      ],
+      "tasks": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "math"
+      ],
+      "architectureType": "hybrid_linear_moe_transformer",
+      "isMoE": true,
+      "totalParamsB": 31.58,
+      "activeParamsB": 3.2,
+      "auxiliaryWeightsGiBFp16": 0,
+      "transformerConfig": {
+        "numHiddenLayers": 52,
+        "fullAttentionLayers": 12,
+        "hiddenSize": 2688,
+        "numAttentionHeads": 32,
+        "numKeyValueHeads": 2,
+        "headDim": 128,
+        "maxContextLength": 1048576,
+        "defaultContextLength": 32768,
+        "isMLA": false
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "q4_k_m",
+        "q6_k",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "llama_cpp": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": 18,
+        "community": 13,
+        "freshness": 15,
+        "efficiency": 10,
+        "japaneseUtility": 6,
+        "documentation": 4,
+        "rationale": "Released Dec 2026 (NemotronH hybrid Mamba/Attention MoE, 1M context) with official mlx-community 4-bit port (1,503 dl in first week). Fits 24–32GB Macs."
+      },
+      "appleSiliconNotes": "Hybrid NemotronH Mamba/Attention MoE (31.58B total, ~3.2B active) with mlx-community/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit port; fits 24GB–32GB Macs.",
+      "appleSiliconNotesJa": "Mamba＋Attentionハイブリッド構造の31.58B MoE推論モデル。mlx-community 4-bit移植版があり、24GB〜32GB Macで動作可能です。",
+      "description": "December 2026 NVIDIA hybrid Mamba-Transformer reasoning & coding MoE with 1M context window.",
+      "descriptionJa": "2026年12月公開のNVIDIA製ハイブリッドMamba-Transformer推論・コーディング特化MoEモデル（1Mコンテキスト）。",
+      "huggingfaceRepo": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "license": "NVIDIA Open Model License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "sourceName": "Hugging Face — nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "retrievedAt": "2026-12-26",
+        "license": "NVIDIA Open Model License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek-V4.1-Flash (763B MoE)",
+      "shortName": "DeepSeek-V4.1-Flash",
+      "modelFamily": "DeepSeek-V4",
+      "developer": "DeepSeek",
+      "releaseDate": "2026-12",
+      "deploymentType": "local",
+      "primaryCategory": "language",
+      "categories": [
+        "language",
+        "vision_multimodal"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent",
+        "vlm"
+      ],
+      "tasks": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "multimodal"
+      ],
+      "architectureType": "moe_mla_transformer",
+      "isMoE": true,
+      "totalParamsB": 763.21,
+      "activeParamsB": 38,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "monolithic",
+        "diskSizeGBByQuant": {
+          "iq2_xxs": 265,
+          "mlx_4bit": 418,
+          "fp8": 510.3
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "iq2_xxs": 247,
+          "mlx_4bit": 389.3,
+          "fp8": 475.3
+        },
+        "components": [
+          {
+            "name": "DeepSeek-V4.1-Flash 763.21B MoE/MLA Checkpoint",
+            "role": "backbone",
+            "diskSizeGB": 510.3,
+            "residentAtPeak": true,
+            "notes": "Official FP8/mixed checkpoint is 510.3 GB; mlx-community 2.5-bit/4-bit ports exist for 512GB Mac Studio."
+          }
+        ],
+        "notes": "Verified safetensors total = 763,205,315,794 params (510.3 GB upstream). Throughput on Apple Silicon is marked Unknown until verified M3/M5 Ultra benchmarks are published."
+      },
+      "transformerConfig": {
+        "numHiddenLayers": 40,
+        "hiddenSize": 5120,
+        "numAttentionHeads": 64,
+        "numKeyValueHeads": 1,
+        "headDim": 512,
+        "maxContextLength": 1048576,
+        "defaultContextLength": 32768,
+        "isMLA": true,
+        "kvLoraRank": 512,
+        "qkRopeHeadDim": 64,
+        "visionTokensPerImage": 576
+      },
+      "supportedQuantizations": [
+        "iq2_xxs",
+        "mlx_4bit",
+        "fp8"
+      ],
+      "defaultQuantization": "iq2_xxs",
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx": "community_port",
+        "llama_cpp": "experimental"
+      },
+      "priorityEvaluation": {
+        "compatibility": 12,
+        "practicality": 16,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": null,
+        "japaneseUtility": 8,
+        "documentation": 4,
+        "rationale": "Major Dec 2026 MIT release (210k dl, 5.1k likes; mlx-community oQ2.5e/oQ4e 24.5k dl). Memory is strictly modeled (512GB Mac Studio class), while Apple Silicon throughput remains Unknown."
+      },
+      "appleSiliconNotes": "Despite the \"Flash\" moniker, safetensors hold 763.21B params (510.3 GB upstream; ~389 GiB in 4-bit / ~247 GiB in 2.5-bit MLX). Requires 512GB Mac Studio; Apple Silicon tok/s is unverified and marked Unknown.",
+      "appleSiliconNotesJa": "「Flash」という名称に反して総パラメータは763.21B（公式510.3 GB、4-bit約389 GiB）の超巨大モデルであり512GB Mac Studio級が必須です。メモリ容量のみ正確に判定し、Apple Silicon上の実測速度は未検証のためUnknownとしています。",
+      "description": "MIT-licensed December 2026 763B frontier MoE+MLA multimodal model (requires 512GB Ultra-class unified memory).",
+      "descriptionJa": "2026年12月公開・MITライセンスの763B超巨大MoE＋MLAマルチモーダルモデル（512GB級Mac Studio向け）。",
+      "huggingfaceRepo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "sourceName": "Hugging Face — deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "retrievedAt": "2026-12-26",
+        "license": "MIT",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "plamo-3-translate-8b",
+      "name": "PLaMo-3-Translate 8B",
+      "shortName": "PLaMo-3-Translate 8B",
+      "modelFamily": "PLaMo-3",
+      "developer": "Preferred Networks",
+      "releaseDate": "2026-10",
+      "deploymentType": "local",
+      "primaryCategory": "language",
+      "categories": [
+        "language"
+      ],
+      "capabilityTags": [
+        "translation",
+        "general_llm"
+      ],
+      "tasks": [
+        "translation",
+        "japanese-english",
+        "localization"
+      ],
+      "architectureType": "dense_transformer",
+      "isMoE": false,
+      "totalParamsB": 8.53,
+      "activeParamsB": 8.53,
+      "auxiliaryWeightsGiBFp16": 0,
+      "transformerConfig": {
+        "numHiddenLayers": 32,
+        "hiddenSize": 4096,
+        "numAttentionHeads": 32,
+        "numKeyValueHeads": 4,
+        "headDim": 128,
+        "maxContextLength": 262144,
+        "defaultContextLength": 16384,
+        "isMLA": false
+      },
+      "supportedQuantizations": [
+        "q4_k_m",
+        "q5_k_m",
+        "q6_k",
+        "q8_0",
+        "bf16"
+      ],
+      "defaultQuantization": "q4_k_m",
+      "supportedBackends": [
+        "llama_cpp",
+        "ollama"
+      ],
+      "defaultBackend": "llama_cpp",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "llama_cpp": "supported",
+        "ollama": "supported",
+        "mlx": "experimental"
+      },
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": 19,
+        "community": 12,
+        "freshness": 14,
+        "efficiency": 9,
+        "japaneseUtility": 10,
+        "documentation": 4,
+        "overrideReason": "Japanese ecosystem essential: official PFN GGUF releases exceed 109k combined downloads across 0.8B/2B/8B/31B tiers.",
+        "rationale": "Dedicated Japanese-English local translation model by Preferred Networks with official GGUF (28.2k dl for 8B GGUF)."
+      },
+      "appleSiliconNotes": "Official GGUF weights (pfnet/plamo-3-translate-8b-GGUF) run cleanly via llama.cpp & Ollama on 16GB+ Apple Silicon Macs.",
+      "appleSiliconNotesJa": "Preferred Networks公式GGUF版（pfnet/plamo-3-translate-8b-GGUF）が提供されており、16GB以上のMacでllama.cpp/Ollamaによりローカル日英翻訳が可能です。",
+      "description": "Preferred Networks 8.5B Japanese-English translation specialist LLM with 256K context and official GGUF weights.",
+      "descriptionJa": "Preferred Networks開発の8.5B日英翻訳特化モデル（256Kコンテキスト・公式GGUF提供）。",
+      "huggingfaceRepo": "pfnet/plamo-3-translate-8b",
+      "license": "PLaMo Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/pfnet/plamo-3-translate-8b",
+        "sourceName": "Hugging Face — pfnet/plamo-3-translate-8b & pfnet/plamo-3-translate-8b-GGUF",
+        "retrievedAt": "2026-12-26",
+        "license": "PLaMo Community License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "glm-ocr-1.3b",
+      "name": "GLM-OCR (1.3B)",
+      "shortName": "GLM-OCR 1.3B",
+      "modelFamily": "GLM-OCR",
+      "developer": "Zhipu AI (zai-org)",
+      "releaseDate": "2026-01",
+      "deploymentType": "local",
+      "primaryCategory": "vision_multimodal",
+      "categories": [
+        "vision_multimodal"
+      ],
+      "capabilityTags": [
+        "ocr",
+        "document_parsing",
+        "vlm"
+      ],
+      "tasks": [
+        "ocr",
+        "document-parsing",
+        "table-extraction",
+        "markdown-conversion"
+      ],
+      "architectureType": "ocr_vlm",
+      "isMoE": false,
+      "totalParamsB": 1.33,
+      "activeParamsB": 1.33,
+      "auxiliaryWeightsGiBFp16": 0,
+      "transformerConfig": {
+        "numHiddenLayers": 16,
+        "hiddenSize": 1536,
+        "numAttentionHeads": 16,
+        "numKeyValueHeads": 8,
+        "headDim": 128,
+        "maxContextLength": 131072,
+        "defaultContextLength": 8192,
+        "isMLA": false,
+        "visionTokensPerImage": 1024
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 20,
+        "community": 15,
+        "freshness": 13,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "1.71M HF downloads + 143.7k downloads on mlx-community/GLM-OCR-8bit; MIT-licensed 1.33B document/OCR VLM running effortlessly on 8–16GB Macs."
+      },
+      "appleSiliconNotes": "Supported natively in mlx-vlm via mlx-community/GLM-OCR-8bit (143.7k+ downloads) and 4-bit; requires <2.5 GiB unified memory.",
+      "appleSiliconNotesJa": "mlx-vlmおよびmlx-community/GLM-OCR-8bit（14.3万DL超）でネイティブ対応。2.5 GiB未満で高速なローカルOCR・文書Markdown化が可能です。",
+      "description": "MIT-licensed 1.33B vision-language OCR & structured document parser with massive Apple Silicon MLX adoption.",
+      "descriptionJa": "MITライセンスの1.33B軽量OCR・文書構造化VLM。mlx-communityで最も利用されるローカルOCRモデルの一つ。",
+      "huggingfaceRepo": "zai-org/GLM-OCR",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/zai-org/GLM-OCR",
+        "sourceName": "Hugging Face — zai-org/GLM-OCR & mlx-community/GLM-OCR-8bit",
+        "retrievedAt": "2026-12-26",
+        "license": "MIT",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "paddleocr-vl-0.9b",
+      "name": "PaddleOCR-VL (0.96B)",
+      "shortName": "PaddleOCR-VL",
+      "modelFamily": "PaddleOCR-VL",
+      "developer": "Baidu PaddlePaddle",
+      "releaseDate": "2025-10",
+      "deploymentType": "local",
+      "primaryCategory": "vision_multimodal",
+      "categories": [
+        "vision_multimodal"
+      ],
+      "capabilityTags": [
+        "ocr",
+        "document_parsing",
+        "vlm"
+      ],
+      "tasks": [
+        "ocr",
+        "document-parsing",
+        "multilingual-ocr",
+        "formula-recognition"
+      ],
+      "architectureType": "ocr_vlm",
+      "isMoE": false,
+      "totalParamsB": 0.96,
+      "activeParamsB": 0.96,
+      "auxiliaryWeightsGiBFp16": 0,
+      "transformerConfig": {
+        "numHiddenLayers": 18,
+        "hiddenSize": 1024,
+        "numAttentionHeads": 16,
+        "numKeyValueHeads": 2,
+        "headDim": 128,
+        "maxContextLength": 131072,
+        "defaultContextLength": 8192,
+        "isMLA": false,
+        "visionTokensPerImage": 1024
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 19,
+        "community": 13,
+        "freshness": 12,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "Apache-2.0 sub-1B multilingual OCR VLM (Japanese/CJK/tables/formulas) with mlx-community 4-bit/8-bit/bf16 ports."
+      },
+      "appleSiliconNotes": "Runs via mlx-vlm (mlx-community/PaddleOCR-VL-4bit/8bit, ~1.1–1.9 GB) with strong Japanese/CJK document layout parsing.",
+      "appleSiliconNotesJa": "mlx-vlm向け4-bit/8-bit版が存在し、日本語を含む多言語文書・数式・表解析を2 GiB未満で実行できます。",
+      "description": "Apache-2.0 0.96B multilingual document OCR & layout parsing VLM covering Japanese, CJK, formulas, and tables.",
+      "descriptionJa": "日本語・数式・表解析に強いApache-2.0の0.96B超軽量ドキュメントOCR・レイアウト解析VLM。",
+      "huggingfaceRepo": "PaddlePaddle/PaddleOCR-VL",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL",
+        "sourceName": "Hugging Face — PaddlePaddle/PaddleOCR-VL",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "deepseek-ocr-2",
+      "name": "DeepSeek-OCR-2 (3.4B MoE)",
+      "shortName": "DeepSeek-OCR-2",
+      "modelFamily": "DeepSeek-OCR",
+      "developer": "DeepSeek",
+      "releaseDate": "2026-01",
+      "deploymentType": "local",
+      "primaryCategory": "vision_multimodal",
+      "categories": [
+        "vision_multimodal"
+      ],
+      "capabilityTags": [
+        "ocr",
+        "document_parsing"
+      ],
+      "tasks": [
+        "ocr",
+        "document-parsing",
+        "optical-compression"
+      ],
+      "architectureType": "ocr_vlm",
+      "isMoE": true,
+      "totalParamsB": 3.39,
+      "activeParamsB": 0.57,
+      "auxiliaryWeightsGiBFp16": 0,
+      "transformerConfig": {
+        "numHiddenLayers": 12,
+        "hiddenSize": 1280,
+        "numAttentionHeads": 10,
+        "numKeyValueHeads": 10,
+        "headDim": 128,
+        "maxContextLength": 8192,
+        "defaultContextLength": 4096,
+        "isMLA": false,
+        "visionTokensPerImage": 512
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx": "community_port",
+        "pytorch_mps": "experimental"
+      },
+      "priorityEvaluation": {
+        "compatibility": 18,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 13,
+        "efficiency": null,
+        "japaneseUtility": 8,
+        "documentation": 4,
+        "rationale": "Apache-2.0 3.39B MoE visual-causal OCR model (95k dl, 1.1k likes); MLX ports exist for DeepSeek-OCR lineage, speed marked Unknown pending verified v2 Apple Silicon timings."
+      },
+      "appleSiliconNotes": "64-expert 3.39B OCR MoE (6.78 GB BF16); memory footprint is modeled from config.json, while Apple Silicon OCR-2 throughput is marked Unknown pending direct measurement.",
+      "appleSiliconNotesJa": "64エキスパートの3.39B OCR MoEモデル（BF16 6.78 GB）。メモリ所要量はconfig.jsonから算出していますが、v2実測速度が未確認のため速度はUnknownとしています。",
+      "description": "Apache-2.0 3.39B MoE optical document compression & reading-order OCR model.",
+      "descriptionJa": "視覚的因果フローを採用したApache-2.0の3.39B MoEドキュメントOCRモデル。",
+      "huggingfaceRepo": "deepseek-ai/DeepSeek-OCR-2",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+        "sourceName": "Hugging Face — deepseek-ai/DeepSeek-OCR-2",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "flux-2-klein-4b",
+      "name": "FLUX.2 [klein] 4B",
+      "shortName": "FLUX.2 klein 4B",
+      "modelFamily": "FLUX.2",
+      "developer": "Black Forest Labs",
+      "releaseDate": "2026-01",
+      "deploymentType": "local",
+      "primaryCategory": "image_generation",
+      "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
+        "image_generation",
+        "image_editing"
+      ],
+      "tasks": [
+        "text-to-image",
+        "image-editing",
+        "fast-generation"
+      ],
+      "architectureType": "dit_image",
+      "isMoE": false,
+      "totalParamsB": 3.88,
+      "activeParamsB": 3.88,
+      "auxiliaryWeightsGiBFp16": 4.2,
+      "componentProfile": {
+        "loadingStrategy": "staged_offload",
+        "diskSizeGBByQuant": {
+          "mlx_4bit": 6.4,
+          "mlx_8bit": 9.8,
+          "bf16": 23.72
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_4bit": 4.8,
+          "mlx_8bit": 7.4,
+          "bf16": 12.2
+        },
+        "components": [
+          {
+            "name": "FLUX.2-klein 3.88B DiT",
+            "role": "backbone",
+            "diskSizeGB": 7.75,
+            "residentAtPeak": true
+          },
+          {
+            "name": "Text Encoder & VAE (staged)",
+            "role": "text_encoder",
+            "diskSizeGB": 8.2,
+            "residentAtPeak": false,
+            "notes": "Prompt encoded and freed prior to DiT loop in mflux."
+          }
+        ]
+      },
+      "imageConfig": {
+        "subtype": "editing",
+        "defaultWidth": 1024,
+        "defaultHeight": 1024,
+        "defaultSteps": 4,
+        "minResolution": 512,
+        "maxResolution": 2048,
+        "baseSecAt500GBs1024PerStep": 0.42,
+        "activationBaseGiBAt1024": 1.8
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mflux",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mflux",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mflux": "supported",
+        "mlx": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 20,
+        "community": 15,
+        "freshness": 13,
+        "efficiency": 10,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "rationale": "Apache-2.0 3.88B DiT supporting both fast 4-step generation and image-to-image editing (570k HF dl); officially supported in mflux v0.25."
+      },
+      "appleSiliconNotes": "Officially supported in mflux (MLX native); 3.88B DiT fits comfortably on 16GB Apple Silicon Macs for both T2I and image editing.",
+      "appleSiliconNotesJa": "mflux（MLXネイティブ）公式対応の3.88B Apache-2.0モデル。16GB Macでも高速な画像生成と画像編集の両方を実行できます。",
+      "description": "Apache-2.0 3.88B compact FLUX.2 DiT engineered for sub-second-class local image generation and editing on consumer Macs.",
+      "descriptionJa": "16GB Macでも軽快に画像生成・画像編集をこなすApache-2.0の3.88B次世代FLUX.2コンパクトDiT。",
+      "huggingfaceRepo": "black-forest-labs/FLUX.2-klein-4B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+        "sourceName": "Hugging Face — black-forest-labs/FLUX.2-klein-4B",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "flux-3-image-klein",
+      "name": "FLUX.3 Image Klein (5.5B)",
+      "shortName": "FLUX.3 Klein",
+      "modelFamily": "FLUX.3",
+      "developer": "Black Forest Labs",
+      "releaseDate": "2026-10",
+      "deploymentType": "local",
+      "primaryCategory": "image_generation",
+      "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
+        "image_generation",
+        "image_editing"
+      ],
+      "tasks": [
+        "text-to-image",
+        "image-editing"
+      ],
+      "architectureType": "dit_image",
+      "isMoE": false,
+      "totalParamsB": 5.55,
+      "activeParamsB": 5.55,
+      "auxiliaryWeightsGiBFp16": 5,
+      "imageConfig": {
+        "subtype": "editing",
+        "defaultWidth": 1024,
+        "defaultHeight": 1024,
+        "defaultSteps": 8,
+        "minResolution": 512,
+        "maxResolution": 2048,
+        "baseSecAt500GBs1024PerStep": 0.65,
+        "activationBaseGiBAt1024": 2.2
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "mflux",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx": "community_port",
+        "mflux": "experimental",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 18,
+        "practicality": 18,
+        "community": 14,
+        "freshness": 15,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 4,
+        "rationale": "Oct 2026 BFL release (130k dl, 1.4k likes) with mlx-community 8-bit/bf16 ports; speed marked Unknown until M4/M5 timings are measured."
+      },
+      "appleSiliconNotes": "5.55B DiT with community MLX ports (mlx-community/flux-3-image-klein-pup-8bit); memory footprint modeled, generation speed marked Unknown pending verified Apple Silicon benchmarks.",
+      "appleSiliconNotesJa": "2026年10月公開の5.55B DiT（mlx-community 8-bit移植版あり）。必要メモリを算出しており、生成速度は実測データ不足のためUnknown表示です。",
+      "description": "Latest October 2026 Black Forest Labs 5.55B image generation & editing DiT.",
+      "descriptionJa": "2026年10月公開のBlack Forest Labs最新5.55B画像生成・編集DiTモデル。",
+      "huggingfaceRepo": "black-forest-labs/flux-3-image-klein",
+      "license": "BFL Non-Commercial License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+        "sourceName": "Hugging Face — black-forest-labs/flux-3-image-klein",
+        "retrievedAt": "2026-12-26",
+        "license": "BFL Non-Commercial License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "qwen-image-2.1",
+      "name": "Qwen-Image 2.1 (7.1B)",
+      "shortName": "Qwen-Image 2.1",
+      "modelFamily": "Qwen-Image",
+      "developer": "Alibaba Qwen",
+      "releaseDate": "2026-09",
+      "deploymentType": "local",
+      "primaryCategory": "image_generation",
+      "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
+        "image_generation",
+        "image_editing"
+      ],
+      "tasks": [
+        "text-to-image",
+        "image-editing",
+        "cjk-typography"
+      ],
+      "architectureType": "dit_image",
+      "isMoE": false,
+      "totalParamsB": 7.12,
+      "activeParamsB": 7.12,
+      "auxiliaryWeightsGiBFp16": 6.5,
+      "componentProfile": {
+        "loadingStrategy": "staged_offload",
+        "diskSizeGBByQuant": {
+          "mlx_4bit": 10.8,
+          "mlx_8bit": 16.5,
+          "bf16": 33.12
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_4bit": 7.2,
+          "mlx_8bit": 11.4,
+          "bf16": 19.5
+        },
+        "components": [
+          {
+            "name": "Qwen-Image 2.1 7.12B DiT",
+            "role": "backbone",
+            "diskSizeGB": 14.24,
+            "residentAtPeak": true
+          },
+          {
+            "name": "Multimodal Text Encoder & VAE (staged)",
+            "role": "text_encoder",
+            "diskSizeGB": 18.88,
+            "residentAtPeak": false,
+            "notes": "Offloaded after prompt encoding in mflux."
+          }
+        ]
+      },
+      "imageConfig": {
+        "subtype": "editing",
+        "defaultWidth": 1024,
+        "defaultHeight": 1024,
+        "defaultSteps": 20,
+        "minResolution": 512,
+        "maxResolution": 2048,
+        "baseSecAt500GBs1024PerStep": 0.72,
+        "activationBaseGiBAt1024": 2.3
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mflux",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mflux",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mflux": "supported",
+        "mlx": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 14,
+        "efficiency": 8,
+        "japaneseUtility": 10,
+        "documentation": 4,
+        "rationale": "374k HF dl + 14.6k dl on mlx-community/Qwen-Image-2.1-mflux-q4; native mflux support with best-in-class Japanese/CJK text rendering in images."
+      },
+      "appleSiliconNotes": "Native mflux support (mlx-community/Qwen-Image-2.1-mflux-q4, 14.5k+ downloads); excels at Japanese/CJK text rendering and image editing on 24GB+ Macs.",
+      "appleSiliconNotesJa": "mfluxネイティブ対応（mlx-community/Qwen-Image-2.1-mflux-q4で1.4万DL超）。画像内への日本語テキスト描画や画像編集に強く、24GB以上のMacで実用動作します。",
+      "description": "September 2026 7.12B multimodal image generation & editing DiT renowned for crisp Japanese/CJK typography and native mflux support.",
+      "descriptionJa": "2026年9月公開の7.12B画像生成・編集DiT。日本語テキスト描画性能が高くmfluxにネイティブ対応。",
+      "huggingfaceRepo": "Qwen/Qwen-Image-2.1",
+      "license": "Qwen Model License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "sourceName": "Hugging Face — Qwen/Qwen-Image-2.1 & mlx-community/Qwen-Image-2.1-mflux-q4",
+        "retrievedAt": "2026-12-26",
+        "license": "Qwen Model License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "z-image-turbo-6b",
+      "name": "Z-Image-Turbo (6.15B)",
+      "shortName": "Z-Image-Turbo",
+      "modelFamily": "Z-Image",
+      "developer": "Tongyi-MAI",
+      "releaseDate": "2025-11",
+      "deploymentType": "local",
+      "primaryCategory": "image_generation",
+      "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
+        "image_generation"
+      ],
+      "tasks": [
+        "text-to-image",
+        "fast-generation",
+        "bilingual-text-rendering"
+      ],
+      "architectureType": "dit_image",
+      "isMoE": false,
+      "totalParamsB": 6.15,
+      "activeParamsB": 6.15,
+      "auxiliaryWeightsGiBFp16": 4.5,
+      "imageConfig": {
+        "subtype": "generation",
+        "defaultWidth": 1024,
+        "defaultHeight": 1024,
+        "defaultSteps": 8,
+        "minResolution": 512,
+        "maxResolution": 2048,
+        "baseSecAt500GBs1024PerStep": 0.56,
+        "activationBaseGiBAt1024": 2
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mflux",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mflux",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mflux": "supported",
+        "mlx": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 12,
+        "efficiency": 10,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "Apache-2.0 8-step 6.15B distilled DiT (854k dl, 5,445 likes) with native mflux support."
+      },
+      "appleSiliconNotes": "Supported directly in mflux v0.25+; 8-step distillation delivers fast photorealistic generation on 16–24GB Macs.",
+      "appleSiliconNotesJa": "mflux v0.25+でネイティブ対応するApache-2.0の8ステップ高速DiT。16GB〜24GB Macで高速に高品質な画像生成が可能です。",
+      "description": "Apache-2.0 6.15B 8-step distilled Single-Stream DiT with strong photorealism and native mflux Apple Silicon support.",
+      "descriptionJa": "8ステップ蒸留で高速・高精細な生成を実現するApache-2.0の6.15B画像生成DiT（mflux対応）。",
+      "huggingfaceRepo": "Tongyi-MAI/Z-Image-Turbo",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "sourceName": "Hugging Face — Tongyi-MAI/Z-Image-Turbo",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "seedvr2-3b",
+      "name": "SeedVR2 3B (Upscaler)",
+      "shortName": "SeedVR2 3B",
+      "modelFamily": "SeedVR2",
+      "developer": "ByteDance Seed",
+      "releaseDate": "2025-06",
+      "deploymentType": "local",
+      "primaryCategory": "image_generation",
+      "categories": [
+        "image_generation",
+        "video_generation"
+      ],
+      "capabilityTags": [
+        "image_upscaling",
+        "video_editing"
+      ],
+      "tasks": [
+        "super-resolution",
+        "image-upscaling",
+        "video-restoration"
+      ],
+      "architectureType": "diffusion_upscaler",
+      "isMoE": false,
+      "totalParamsB": 3,
+      "activeParamsB": 3,
+      "auxiliaryWeightsGiBFp16": 1.5,
+      "imageConfig": {
+        "subtype": "upscaling",
+        "defaultWidth": 2048,
+        "defaultHeight": 2048,
+        "defaultSteps": 1,
+        "minResolution": 1024,
+        "maxResolution": 4096,
+        "baseSecAt500GBs1024PerStep": 1.4,
+        "activationBaseGiBAt1024": 2.2
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "fp16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx": "community_port",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 19,
+        "practicality": 18,
+        "community": 12,
+        "freshness": 11,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 4,
+        "overrideReason": "Essential coverage for image upscaling & video restoration category with Apache-2.0 weights and MLX community ports.",
+        "rationale": "Apache-2.0 one-step diffusion image/video restoration model with mlx-community/SeedVR2-3B-mlx-int8 port; speed marked Unknown pending verified M4/M5 timing."
+      },
+      "appleSiliconNotes": "One-step diffusion upscaler with mlx-community/SeedVR2-3B-mlx-int8 port; memory modeled, runtime speed on Apple Silicon is marked Unknown until directly measured.",
+      "appleSiliconNotesJa": "1ステップ拡散方式の画像高解像度化・動画修復モデル（mlx-community INT8移植版あり）。メモリ算出対応・速度は実測待ちのためUnknownです。",
+      "description": "Apache-2.0 one-step diffusion transformer for high-fidelity image upscaling and video restoration.",
+      "descriptionJa": "1ステップ拡散で高精細な画像高解像度化・動画リストアを行うApache-2.0モデル。",
+      "huggingfaceRepo": "ByteDance-Seed/SeedVR2-3B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+        "sourceName": "Hugging Face — ByteDance-Seed/SeedVR2-3B & mlx-community/SeedVR2-3B-mlx-int8",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "minimax-h3",
+      "name": "MiniMax H3 (Joint Audio-Video DiT)",
+      "shortName": "MiniMax H3",
+      "modelFamily": "MiniMax H3",
+      "developer": "MiniMax",
+      "releaseDate": "2026-07",
+      "deploymentType": "local",
+      "primaryCategory": "video_generation",
+      "categories": [
+        "video_generation"
+      ],
+      "capabilityTags": [
+        "video_generation",
+        "av_joint_generation",
+        "video_editing"
+      ],
+      "tasks": [
+        "text-to-video",
+        "image-to-video",
+        "audio-video-joint-generation",
+        "ref-to-video"
+      ],
+      "architectureType": "omni_av_dit",
+      "isMoE": false,
+      "totalParamsB": 33.12,
+      "activeParamsB": 33.12,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "staged_offload",
+        "diskSizeGBByQuant": {
+          "mlx_4bit": 48,
+          "mlx_8bit": 55.75,
+          "bf16": 144
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_4bit": 11.45,
+          "mlx_8bit": 21.5,
+          "bf16": 40.3
+        },
+        "residentDiTParamsB": 20.38,
+        "components": [
+          {
+            "name": "MiniMax-H3 DiT Core (50 blocks, 20.11–20.38B resident)",
+            "role": "backbone",
+            "diskSizeGB": 25.28,
+            "residentAtPeak": true,
+            "notes": "Shipped 33.12B DiT drops 13.01B adaln_proj after precomputing timestep modulation table (145–745 MB)."
+          },
+          {
+            "name": "AdaLN ModulationCache (precomputed schedule)",
+            "role": "adaln_cache",
+            "diskSizeGB": 0.15,
+            "residentAtPeak": true,
+            "notes": "145 MB (9-step) to 745 MB (40-step), replacing 26 GB of BF16 adaln_proj."
+          },
+          {
+            "name": "Qwen3-VL-32B Text Encoder (layers 0–49, staged)",
+            "role": "text_encoder",
+            "diskSizeGB": 66.7,
+            "residentAtPeak": false,
+            "notes": "Truncated at layer 50/64 (25.16B / 50.3 GB BF16); unloaded before DiT denoising."
+          },
+          {
+            "name": "MiniMaxH3VideoVAE (f16t4d24, staged)",
+            "role": "video_vae",
+            "diskSizeGB": 10.4,
+            "residentAtPeak": false,
+            "notes": "Loaded after DiT completes to decode video latents."
+          },
+          {
+            "name": "MiniMaxH3AudioVAE (32kHz stereo, 40Hz latents, staged)",
+            "role": "audio_vae",
+            "diskSizeGB": 0.6,
+            "residentAtPeak": false,
+            "notes": "Decodes synchronized stereo audio track jointly denoised by DiT."
+          }
+        ],
+        "notes": "Verified from arXiv:2611.00843v2 (M5 Pro 64GB Q8 g64: 55.75 GB deployed, 27.47–29.01 GiB MLX peak) and pipenetwork/MiniMax-H3-MLX-4bit (25.28 GB DiT disk -> 11.45 GB resident DiT). Dense full attention makes inference 96.8% GPU-compute-bound."
+      },
+      "videoConfig": {
+        "supportsAudio": true,
+        "isComputeBound": true,
+        "defaultWidth": 576,
+        "defaultHeight": 1024,
+        "defaultDurationSec": 15.08,
+        "defaultFps": 24,
+        "defaultSteps": 8,
+        "maxPracticalFramesRef": 362,
+        "baseSecAt500GBs480p81fPerStep": 14.2,
+        "activationBaseGiBAt480p81f": 2
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_measured",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": 6,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "6.8M HF downloads (+38.2M Comfy-Org); full primary-source Apple Silicon M5 Pro 64GB measurements in arXiv:2611.00843v2 + PipeNetwork MLX 4/6/8-bit ports."
+      },
+      "appleSiliconNotes": "Verified on M5 Pro 64GB (arXiv:2611.00843v2, MLX Q8 g64): 55.75 GB deployed, 27.47 GiB peak RAM (576×1024 15.08s = 80.6 min) / 29.01 GiB peak (768×1344 = 107.5 min), 96.8% GPU-compute-bound. 4-bit MLX DiT is 25.28 GB disk / 11.45 GB resident after AdaLN precompute (36GB+ Mac minimum; 64GB+ recommended).",
+      "appleSiliconNotesJa": "arXiv:2611.00843v2にてM5 Pro 64GB実測確認済み（MLX Q8展開55.75 GB・ピーク27.47〜29.01 GiB・576×1024 15秒に80.6分、GPU演算律速96.8%）。AdaLN事前計算で33.1B DiTの常駐を20.38Bへ削減（4-bit常駐11.45 GB）。36GB以上必須・64GB以上推奨。",
+      "description": "Flagship synchronized video + 32kHz stereo audio Diffusion Transformer with AdaLN precomputation and verified Apple Silicon M5 Pro / M3 Ultra MLX benchmarks.",
+      "descriptionJa": "映像と32kHzステレオ音声を同時生成する33B DiT。AdaLN事前計算＋段階的ロードによりApple Silicon（M5 Pro 64GB等）での実測動作が報告済み。",
+      "huggingfaceRepo": "MiniMaxAI/MiniMax-H3",
+      "license": "MiniMax H3 Community License",
+      "provenance": {
+        "sourceUrl": "https://arxiv.org/abs/2611.00843",
+        "sourceName": "arXiv:2611.00843v2 & pipenetwork/MiniMax-H3-MLX-4bit",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-10-12",
+        "license": "CC BY 4.0 (report) / MiniMax H3 Community License (weights)",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "ltx-2.5",
+      "name": "LTX-2.5 (Joint Audio-Video)",
+      "shortName": "LTX-2.5",
+      "modelFamily": "LTX-2",
+      "developer": "Lightricks",
+      "releaseDate": "2026-07",
+      "deploymentType": "local",
+      "primaryCategory": "video_generation",
+      "categories": [
+        "video_generation"
+      ],
+      "capabilityTags": [
+        "video_generation",
+        "av_joint_generation",
+        "video_editing"
+      ],
+      "tasks": [
+        "text-to-video",
+        "image-to-video",
+        "audio-video-joint-generation"
+      ],
+      "architectureType": "omni_av_dit",
+      "isMoE": false,
+      "totalParamsB": 19,
+      "activeParamsB": 19,
+      "auxiliaryWeightsGiBFp16": 6,
+      "componentProfile": {
+        "loadingStrategy": "staged_offload",
+        "diskSizeGBByQuant": {
+          "mlx_8bit": 24.5,
+          "mlx_4bit": 14.8,
+          "bf16": 46
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_8bit": 19.6,
+          "mlx_4bit": 11.2,
+          "bf16": 36.2
+        },
+        "components": [
+          {
+            "name": "LTX-2.5 Audio-Video DiT (~19B)",
+            "role": "backbone",
+            "diskSizeGB": 20.5,
+            "residentAtPeak": true
+          },
+          {
+            "name": "Text Encoder & AV VAEs (staged)",
+            "role": "text_encoder",
+            "diskSizeGB": 8.5,
+            "residentAtPeak": false
+          }
+        ],
+        "notes": "Upstream repo bundles multiple checkpoints (200.85 GB total); MLX single-variant ports (mlx-community/ltx-2.5-mlx-q8) isolate a ~24.5 GB deployed footprint. Throughput marked Unknown pending verified Apple Silicon benchmark."
+      },
+      "videoConfig": {
+        "supportsAudio": true,
+        "isComputeBound": true,
+        "defaultWidth": 768,
+        "defaultHeight": 512,
+        "defaultDurationSec": 5,
+        "defaultFps": 24,
+        "defaultSteps": 20,
+        "maxPracticalFramesRef": 241,
+        "baseSecAt500GBs480p81fPerStep": 5.5,
+        "activationBaseGiBAt480p81f": 4.5
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx": "community_port",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 19,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 4,
+        "rationale": "3.74M HF downloads and 17,286 likes with active mlx-community/ltx-2.5-mlx-q8 port; memory modeled while render speed remains Unknown until measured on Apple Silicon."
+      },
+      "appleSiliconNotes": "Community MLX ports (mlx-community/ltx-2.5-mlx & ltx-2.5-mlx-q8) exist for 36GB–64GB+ Macs; memory is modeled while Apple Silicon render time is marked Unknown pending direct measurement.",
+      "appleSiliconNotesJa": "mlx-community/ltx-2.5-mlx-q8移植版が存在する映像＋音声同時生成モデル（36GB〜64GB以上推奨）。メモリ所要量は算出可能ですが、実測速度未確認のため速度はUnknownです。",
+      "description": "Lightricks flagship synchronized audio-video generation & I2V DiT with community MLX Q8 port.",
+      "descriptionJa": "HFで1.7万Likes超を集めるLightricks最新の映像・音声同時生成DiT（コミュニティMLX Q8版あり）。",
+      "huggingfaceRepo": "Lightricks/LTX-2.5",
+      "license": "LTX Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
+        "sourceName": "Hugging Face — Lightricks/LTX-2.5 & mlx-community/ltx-2.5-mlx-q8",
+        "retrievedAt": "2026-12-26",
+        "license": "LTX Community License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "wan-2.2-ti2v-5b",
+      "name": "Wan 2.2 TI2V 5B",
+      "shortName": "Wan 2.2 5B",
+      "modelFamily": "Wan 2.2",
+      "developer": "Alibaba Wan",
+      "releaseDate": "2025-07",
+      "deploymentType": "local",
+      "primaryCategory": "video_generation",
+      "categories": [
+        "video_generation"
+      ],
+      "capabilityTags": [
+        "video_generation",
+        "video_editing"
+      ],
+      "tasks": [
+        "text-to-video",
+        "image-to-video",
+        "720p-video"
+      ],
+      "architectureType": "dit_video",
+      "isMoE": false,
+      "totalParamsB": 5,
+      "activeParamsB": 5,
+      "auxiliaryWeightsGiBFp16": 5.6,
+      "videoConfig": {
+        "supportsAudio": false,
+        "isComputeBound": true,
+        "defaultWidth": 1280,
+        "defaultHeight": 704,
+        "defaultDurationSec": 5,
+        "defaultFps": 24,
+        "defaultSteps": 30,
+        "maxPracticalFramesRef": 121,
+        "baseSecAt500GBs480p81fPerStep": 2.1,
+        "activationBaseGiBAt480p81f": 3.4
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "q8_0",
+        "q4_k_m"
+      ],
+      "defaultQuantization": "q8_0",
+      "supportedBackends": [
+        "pytorch_mps",
+        "mlx"
+      ],
+      "defaultBackend": "pytorch_mps",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "mlx": "experimental"
+      },
+      "priorityEvaluation": {
+        "compatibility": 18,
+        "practicality": 18,
+        "community": 13,
+        "freshness": 11,
+        "efficiency": 9,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "rationale": "Apache-2.0 5B high-compression 720p T2V/I2V model bridging consumer 24–36GB Macs and ComfyUI workflows."
+      },
+      "appleSiliconNotes": "High-compression Wan2.2-VAE enables 720p T2V/I2V on 24GB–36GB Macs via ComfyUI/Diffusers MPS (slower than CUDA; active cooling recommended).",
+      "appleSiliconNotesJa": "高圧縮VAEにより24GB〜36GB MacでもComfyUI/Diffusers MPS経由で720p T2V/I2Vが実行可能なApache-2.0の5B動画モデル。",
+      "description": "Apache-2.0 5B unified Text-to-Video & Image-to-Video DiT with high-compression 720p VAE.",
+      "descriptionJa": "高圧縮VAEにより24GB級Macでも扱いやすいApache-2.0の5Bテキスト/画像→動画生成モデル。",
+      "huggingfaceRepo": "Wan-AI/Wan2.2-TI2V-5B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "sourceName": "Hugging Face — Wan-AI/Wan2.2-TI2V-5B",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "ace-music-v1-flash",
+      "name": "ACE Music V1 Flash",
+      "shortName": "ACE Music V1 Flash",
+      "modelFamily": "ACE Music V1",
+      "developer": "ACE-Music (StepFun / ACE Studio)",
+      "releaseDate": "2026-12",
+      "deploymentType": "local",
+      "primaryCategory": "music_generation",
+      "categories": [
+        "music_generation"
+      ],
+      "capabilityTags": [
+        "music_generation"
+      ],
+      "tasks": [
+        "full-song-generation",
+        "vocal-music",
+        "instrumental-music",
+        "bgm"
+      ],
+      "architectureType": "staged_music_lm_dit",
+      "isMoE": false,
+      "totalParamsB": 8,
+      "activeParamsB": 8,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "staged_offload",
+        "diskSizeGBByQuant": {
+          "mlx_4bit": 12.73,
+          "mlx_8bit": 18.2,
+          "bf16": 26.49
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_4bit": 4.45,
+          "mlx_8bit": 7.6,
+          "bf16": 12.8
+        },
+        "components": [
+          {
+            "name": "Semantic LM (4-bit MLX, Stage 1)",
+            "role": "backbone",
+            "diskSizeGB": 3.66,
+            "residentAtPeak": false,
+            "notes": "Generates lyrics/structure tokens then unloaded."
+          },
+          {
+            "name": "Acoustic Drafter (Stage 2)",
+            "role": "drafter",
+            "diskSizeGB": 2.9,
+            "residentAtPeak": false,
+            "notes": "Staged prior to DiT synthesis."
+          },
+          {
+            "name": "Flow-Matching DiT (Stage 3 peak)",
+            "role": "backbone",
+            "diskSizeGB": 5.49,
+            "residentAtPeak": true,
+            "notes": "Dominates peak resident memory (5.87 GiB total MLX peak measured on M5 24GB)."
+          },
+          {
+            "name": "Audio VAE Decoder (Stage 4)",
+            "role": "audio_vae",
+            "diskSizeGB": 0.69,
+            "residentAtPeak": false,
+            "notes": "Decodes 48kHz stereo waveform."
+          }
+        ],
+        "notes": "Directly measured on Apple M5 (10c/10c, 24GB) in Pure MLX 4-bit staged mode: 12.73 GB on disk, peak MLX memory only 5.87 GiB (6,012 MiB), 149.04s full song rendered in 93.71s (RTF 0.629)."
+      },
+      "musicConfig": {
+        "subtype": "music",
+        "defaultDurationSec": 120,
+        "defaultSampleRateHz": 48000,
+        "maxDurationSec": 240,
+        "baseRtfAt500GBs": 0.24,
+        "activationBaseGiB": 0.55
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_measured",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 14,
+        "freshness": 15,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 4,
+        "rationale": "Dec 2026 release verified & benchmarked directly on Apple M5 24GB Pure MLX (5.87 GiB peak RAM, RTF 0.629 faster-than-real-time full vocal/instrumental song generation)."
+      },
+      "appleSiliconNotes": "Verified on M5 10c/10c 24GB (Pure MLX 4-bit staged): 12.73 GB on disk across 4 stages, but staged loading caps peak MLX memory at 5.87 GiB; generates a 149s song in 93.7s (RTF 0.629). Runs smoothly even on 16GB Macs.",
+      "appleSiliconNotesJa": "M5（10c/10c・24GB）Pure MLX 4-bit段階ロードで実測検証済み：ディスク12.73 GBながらピークMLXメモリは5.87 GiBに抑制され、149秒の楽曲を93.7秒（RTF 0.629・リアルタイム超）で生成可能。16GB Macでも動作します。",
+      "description": "December 2026 4-stage LM + Drafter + DiT + Decoder music model delivering faster-than-real-time full-song synthesis under 6 GiB RAM on Apple Silicon MLX.",
+      "descriptionJa": "2026年12月公開の4段階パイプライン音楽生成モデル。Apple Silicon MLXで6 GiB未満・リアルタイム超（RTF 0.63）のフル楽曲生成を実現。",
+      "huggingfaceRepo": "ACE-Music/ACE-Music-V1-Flash",
+      "license": "ACE-Music Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+        "sourceName": "Hugging Face — ACE-Music/ACE-Music-V1-Flash & Apple M5 24GB Pure MLX Measurement",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-12",
+        "license": "ACE-Music Community License",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "stable-audio-3-small-sfx",
+      "name": "Stable Audio 3 Small-SFX",
+      "shortName": "Stable Audio 3 SFX",
+      "modelFamily": "Stable Audio 3",
+      "developer": "Stability AI",
+      "releaseDate": "2026-05",
+      "deploymentType": "local",
+      "primaryCategory": "music_generation",
+      "categories": [
+        "music_generation"
+      ],
+      "capabilityTags": [
+        "sfx_generation",
+        "ambient_sound"
+      ],
+      "tasks": [
+        "sfx-generation",
+        "foley",
+        "ambient-soundscape",
+        "sound-design"
+      ],
+      "architectureType": "dit_sfx",
+      "isMoE": false,
+      "totalParamsB": 0.568,
+      "activeParamsB": 0.568,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "staged_offload",
+        "diskSizeGBByQuant": {
+          "fp16": 1.62,
+          "bf16": 3.45
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "fp16": 1.15,
+          "bf16": 2.1
+        },
+        "components": [
+          {
+            "name": "DiT Small-SFX FP16 (568M)",
+            "role": "backbone",
+            "diskSizeGB": 0.88,
+            "residentAtPeak": true
+          },
+          {
+            "name": "T5-Gemma Text Encoder FP16 (staged)",
+            "role": "text_encoder",
+            "diskSizeGB": 0.54,
+            "residentAtPeak": false,
+            "notes": "Freed prior to 8-step DiT denoising with --free-models."
+          },
+          {
+            "name": "S-AME Audio Decoder FP32 (staged)",
+            "role": "audio_vae",
+            "diskSizeGB": 0.21,
+            "residentAtPeak": false,
+            "notes": "44.1kHz stereo decoder."
+          }
+        ],
+        "notes": "Directly measured on Apple M5 (10c/10c, 24GB) Pure MLX (--free-models, 8 steps): 10s SFX in 0.79s (1.47 GiB peak), 60s SFX in 1.78s (RTF 0.030, 1.72 GiB peak), 120s SFX in 3.29s (1.88 GiB peak, 0 MB swap)."
+      },
+      "musicConfig": {
+        "subtype": "sfx",
+        "defaultDurationSec": 30,
+        "defaultSampleRateHz": 44100,
+        "maxDurationSec": 120,
+        "baseRtfAt500GBs": 0.014,
+        "activationBaseGiB": 0.45
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "bf16"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_measured",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 14,
+        "freshness": 14,
+        "efficiency": 10,
+        "japaneseUtility": 8,
+        "documentation": 4,
+        "rationale": "Verified & measured on Apple M5 24GB Pure MLX: 33.7× real-time (1.78s for 60s stereo SFX/ambient) using only 1.72 GiB peak RAM."
+      },
+      "appleSiliconNotes": "Verified on M5 10c/10c 24GB (Pure MLX 8-step --free-models): 1.62 GB on disk, 1.47–1.88 GiB peak RAM, generates 60s stereo SFX/ambient in 1.78s (33.7× real-time, RTF 0.030).",
+      "appleSiliconNotesJa": "M5（10c/10c・24GB）Pure MLX 8ステップで実測検証済み：ディスク1.62 GB・ピーク1.47〜1.88 GiBの極小負荷で、60秒の効果音・環境音を1.78秒（実時間の33.7倍速・RTF 0.030）で生成可能。",
+      "description": "8-step distilled 568M sound effects & ambient soundscape DiT achieving >30× real-time stereo generation under 2 GiB RAM on Apple Silicon MLX.",
+      "descriptionJa": "2 GiB未満のメモリで実時間30倍超の超高速な効果音・環境音生成を実現する8ステップ蒸留568M DiT。",
+      "huggingfaceRepo": "stabilityai/stable-audio-3-small-sfx",
+      "license": "Stability AI Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
+        "sourceName": "Hugging Face — stabilityai/stable-audio-3-small-sfx & Apple M5 24GB MLX Measurement",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-14",
+        "license": "Stability AI Community License",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "irodori-tts-v5-small",
+      "name": "Irodori-TTS v5 Small (Japanese VoiceDesign)",
+      "shortName": "Irodori-TTS v5",
+      "modelFamily": "Irodori-TTS",
+      "developer": "Aratako",
+      "releaseDate": "2026-12",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "tts",
+        "voice_design",
+        "voice_cloning"
+      ],
+      "tasks": [
+        "japanese-tts",
+        "voice-design",
+        "voice-cloning",
+        "48khz-speech"
+      ],
+      "architectureType": "rf_dit_tts",
+      "isMoE": false,
+      "totalParamsB": 1.19,
+      "activeParamsB": 1.19,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "resident_multi",
+        "diskSizeGBByQuant": {
+          "fp16": 2.81,
+          "mlx_8bit": 1.98,
+          "bf16": 4.75
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "fp16": 3.65,
+          "mlx_8bit": 2.95,
+          "bf16": 4.9
+        },
+        "components": [
+          {
+            "name": "Irodori RF-DiT v5 Small (1.19B, 12L×1280H, 48kHz)",
+            "role": "backbone",
+            "diskSizeGB": 2.38,
+            "residentAtPeak": true,
+            "notes": "Rectified Flow DiT predicting 32-dim Semantic-DACVAE latents (max 60s)."
+          },
+          {
+            "name": "ModernBERT-ja-310M Text Encoder (sbintuitions)",
+            "role": "text_encoder",
+            "diskSizeGB": 0.62,
+            "residentAtPeak": true,
+            "notes": "25L×768H Japanese encoder conditioning both text & natural-language VoiceDesign prompts."
+          },
+          {
+            "name": "Semantic-DACVAE-Japanese-32dim Audio Codec",
+            "role": "audio_codec",
+            "diskSizeGB": 0.43,
+            "residentAtPeak": true,
+            "notes": "48kHz Japanese acoustic codec by Aratako."
+          },
+          {
+            "name": "SilentCipher Watermark Module (optional)",
+            "role": "watermark",
+            "diskSizeGB": 0.07,
+            "residentAtPeak": false
+          }
+        ],
+        "notes": "Live-measured on Apple M5 (10c/10c, 24GB) synthesizing 7.56s 48kHz Japanese speech: mlx-community/Irodori-TTS-v5-Small-fp16 ran in 4.757s (RTF 0.629, 5.06 GiB MLX peak); 8-bit used 4.34 GiB peak (smaller RAM, but fp16 is faster on M5 due to lower dequantization overhead)."
+      },
+      "audioConfig": {
+        "subtype": "tts",
+        "defaultDurationSec": 15,
+        "supportsStreaming": false,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.34,
+        "activationBaseGiB": 1.4
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_measured",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "mlx_audio": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 14,
+        "freshness": 15,
+        "efficiency": 9,
+        "japaneseUtility": 10,
+        "documentation": 5,
+        "overrideReason": "Flagship MIT Japanese 48kHz VoiceDesign + VoiceCloning TTS; live-verified on Apple M5 24GB.",
+        "rationale": "December 2026 MIT release (1.19B RF-DiT + ModernBERT-ja-310M + 48kHz Semantic-DACVAE) with official mlx-community fp16/8bit ports; live M5 RTF 0.629 at 5.06 GiB peak."
+      },
+      "appleSiliconNotes": "Verified live on M5 10c/10c 24GB: fp16 (2.81 GB disk) achieves RTF 0.629 at 5.06 GiB MLX peak and is faster than 8-bit (4.34 GiB peak) on M5. Supports Japanese VoiceDesign & zero-shot VoiceCloning at 48kHz (max 60s).",
+      "appleSiliconNotesJa": "M5（10c/10c・24GB）で実測検証済み：fp16版（2.81 GB）はRTF 0.629・ピーク5.06 GiBで8-bit版（ピーク4.34 GiB）より高速に動作。MITライセンスで日本語48kHzのVoiceDesignとVoiceCloning両対応（最大60秒）。",
+      "description": "MIT-licensed 1.19B Japanese 48kHz Rectified Flow DiT TTS supporting both natural-language VoiceDesign and VoiceCloning on Apple Silicon MLX.",
+      "descriptionJa": "自然言語によるVoiceDesignとVoiceCloningに両対応するMITライセンスの日本語48kHz 1.19B RF-DiT音声合成モデル（Apple Silicon MLX実測済み）。",
+      "huggingfaceRepo": "Aratako/Irodori-TTS-v5-Small",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://github.com/Aratako/Irodori-TTS",
+        "sourceName": "GitHub — Aratako/Irodori-TTS & mlx-community/Irodori-TTS-v5-Small-fp16 (M5 Live Measurement)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-26",
+        "license": "MIT",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "irodori-tts-v5-small-mf",
+      "name": "Irodori-TTS v5 Small MF (4-Step MeanFlow)",
+      "shortName": "Irodori-TTS v5 MF",
+      "modelFamily": "Irodori-TTS",
+      "developer": "Aratako",
+      "releaseDate": "2026-12",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "tts",
+        "voice_cloning"
+      ],
+      "tasks": [
+        "japanese-tts",
+        "voice-cloning",
+        "fast-48khz-speech"
+      ],
+      "architectureType": "rf_dit_tts",
+      "isMoE": false,
+      "totalParamsB": 1.19,
+      "activeParamsB": 1.19,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "resident_multi",
+        "diskSizeGBByQuant": {
+          "mlx_8bit": 2,
+          "fp16": 2.83
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_8bit": 2.96,
+          "fp16": 3.66
+        },
+        "components": [
+          {
+            "name": "Irodori MeanFlow RF-DiT v5 Small (1.19B, 4 steps)",
+            "role": "backbone",
+            "diskSizeGB": 2,
+            "residentAtPeak": true,
+            "notes": "4-step MeanFlow distillation (VoiceCloning focus; VoiceDesign omitted vs base v5)."
+          },
+          {
+            "name": "ModernBERT-ja-310M + Semantic-DACVAE-32dim",
+            "role": "audio_codec",
+            "diskSizeGB": 1.05,
+            "residentAtPeak": true
+          }
+        ],
+        "notes": "Live-measured on Apple M5 (10c/10c, 24GB): mlx-community/Irodori-TTS-v5-Small-MF-8bit synthesized 7.56s 48kHz Japanese speech in 2.567s (RTF 0.340, ~2.94× real-time) with 4.35 GiB MLX peak."
+      },
+      "audioConfig": {
+        "subtype": "tts",
+        "defaultDurationSec": 15,
+        "supportsStreaming": false,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.18,
+        "activationBaseGiB": 1.38
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "fp16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "verified",
+      "simulationSupport": "full_measured",
+      "runtimeCompatibility": {
+        "mlx": "verified",
+        "mlx_audio": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 13,
+        "freshness": 15,
+        "efficiency": 10,
+        "japaneseUtility": 10,
+        "documentation": 5,
+        "overrideReason": "4-step MeanFlow distilled variant delivering ~2.94× real-time Japanese 48kHz TTS on M5.",
+        "rationale": "Live M5 measured RTF 0.340 (2.57s for 7.56s 48kHz audio) at 4.35 GiB peak RAM — nearly 2× faster than standard v5 for voice cloning."
+      },
+      "appleSiliconNotes": "Verified live on M5 10c/10c 24GB: 4-step MeanFlow distilled variant achieves RTF 0.340 (~2.94× real-time) at 4.35 GiB MLX peak. Fast zero-shot VoiceCloning (use base v5 for text-prompt VoiceDesign).",
+      "appleSiliconNotesJa": "M5（10c/10c・24GB）実測検証済み：4ステップMeanFlow蒸留によりRTF 0.340（実時間の約2.94倍速）・ピーク4.35 GiBを実現。高速ボイスクローニング向け（テキスト指定のVoiceDesignは通常版v5を使用）。",
+      "description": "4-step MeanFlow distilled Irodori-TTS v5 achieving ~3× real-time 48kHz Japanese voice-cloning synthesis on Apple Silicon.",
+      "descriptionJa": "4ステップMeanFlow蒸留によりApple Siliconで実時間約3倍速の日本語48kHz音声合成を実現するIrodori-TTS高速版。",
+      "huggingfaceRepo": "mlx-community/Irodori-TTS-v5-Small-MF-8bit",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://github.com/Aratako/Irodori-TTS",
+        "sourceName": "GitHub — Aratako/Irodori-TTS & mlx-community/Irodori-TTS-v5-Small-MF-8bit (M5 Live Measurement)",
+        "retrievedAt": "2026-12-26",
+        "measuredAt": "2026-12-26",
+        "license": "MIT",
+        "confidence": "measured"
+      }
+    },
+    {
+      "id": "qwen3-tts-1.7b",
+      "name": "Qwen3-TTS 12Hz 1.7B",
+      "shortName": "Qwen3-TTS 1.7B",
+      "modelFamily": "Qwen3-TTS",
+      "developer": "Alibaba Qwen",
+      "releaseDate": "2026-01",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "tts",
+        "voice_design",
+        "voice_cloning"
+      ],
+      "tasks": [
+        "multilingual-tts",
+        "japanese-tts",
+        "voice-design",
+        "voice-cloning",
+        "streaming-tts"
+      ],
+      "architectureType": "tts_lightweight",
+      "isMoE": false,
+      "totalParamsB": 1.92,
+      "activeParamsB": 1.92,
+      "auxiliaryWeightsGiBFp16": 0.4,
+      "audioConfig": {
+        "subtype": "tts",
+        "defaultDurationSec": 20,
+        "supportsStreaming": true,
+        "streamingMode": "native",
+        "baseRtfAt500GBs": 0.25,
+        "activationBaseGiB": 0.9
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx_audio",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx_audio": "supported",
+        "mlx": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 15,
+        "freshness": 13,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "1.4M HF downloads + 56k+ downloads across mlx-community 8-bit/4-bit ports; first-class mlx-audio support for Japanese/English CustomVoice & VoiceDesign."
+      },
+      "appleSiliconNotes": "First-class mlx-audio support (mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit & Base/VoiceDesign variants); runs under 3.5 GiB on 8GB/16GB Macs.",
+      "appleSiliconNotesJa": "mlx-audio公式対応のApache-2.0 1.92B多言語TTS（日本語含む）。8-bit版で約3.5 GiB未満と軽く、CustomVoice/VoiceDesign/VoiceCloningに対応します。",
+      "description": "Apache-2.0 1.92B streaming multilingual TTS (Japanese, English, Chinese, etc.) with VoiceDesign, VoiceCloning, and native mlx-audio support.",
+      "descriptionJa": "日本語・英語対応のストリーミング音声合成・VoiceDesign・ボイスクローニングモデル（Apache-2.0・mlx-audio対応）。",
+      "huggingfaceRepo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "sourceName": "Hugging Face — Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "fish-audio-drama-3",
+      "name": "Fish Audio Drama-3 (35.9B MoE TTS)",
+      "shortName": "Fish Drama-3",
+      "modelFamily": "Fish Audio Drama",
+      "developer": "Fish Audio",
+      "releaseDate": "2026-10",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "tts",
+        "voice_cloning",
+        "voice_design"
+      ],
+      "tasks": [
+        "expressive-tts",
+        "dialogue-tts",
+        "voice-cloning",
+        "voice-design"
+      ],
+      "architectureType": "moe_transformer",
+      "isMoE": true,
+      "totalParamsB": 35.9,
+      "activeParamsB": 2.4,
+      "auxiliaryWeightsGiBFp16": 0.6,
+      "componentProfile": {
+        "loadingStrategy": "resident_multi",
+        "diskSizeGBByQuant": {
+          "mlx_4bit": 20.8,
+          "mlx_8bit": 38.4,
+          "bf16": 41.47
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "mlx_4bit": 19.4,
+          "mlx_8bit": 35.8,
+          "bf16": 38.6
+        },
+        "components": [
+          {
+            "name": "FishOmniModel 35.9B MoE (256 experts, 8 active)",
+            "role": "backbone",
+            "diskSizeGB": 20.2,
+            "residentAtPeak": true
+          },
+          {
+            "name": "Audio Codec Decoder",
+            "role": "audio_codec",
+            "diskSizeGB": 0.6,
+            "residentAtPeak": true
+          }
+        ]
+      },
+      "audioConfig": {
+        "subtype": "tts",
+        "defaultDurationSec": 30,
+        "supportsStreaming": true,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.4,
+        "activationBaseGiB": 1.8
+      },
+      "supportedQuantizations": [
+        "mlx_4bit",
+        "mlx_8bit",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_4bit",
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx_audio",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx_audio": "community_port",
+        "mlx": "community_port",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 19,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": null,
+        "japaneseUtility": 9,
+        "documentation": 4,
+        "rationale": "Oct 2026 35.9B MoE multi-speaker/expressive speech model (191k dl, 1.46k likes; mlx-community 4-bit 3.9k dl). Needs 32GB+ Macs; speed marked Unknown pending Apple Silicon RTF measurements."
+      },
+      "appleSiliconNotes": "35.9B MoE speech model (256 experts, mlx-community/fish-audio-drama-3-4bit = ~20.8 GB). Requires 32GB–36GB+ Macs; Apple Silicon RTF is marked Unknown pending direct measurement.",
+      "appleSiliconNotesJa": "256エキスパート構成の35.9B MoE演技音声合成モデル（4-bit約20.8 GBで32GB以上推奨）。必要メモリは算出済み、RTF速度は実測待ちのためUnknownです。",
+      "description": "October 2026 35.9B MoE expressive & multi-speaker dialogue TTS with MLX 4-bit/8-bit community builds.",
+      "descriptionJa": "2026年10月公開の35.9B MoEによる感情表現・複数話者対話向け次世代音声合成モデル（MLX 4-bit版あり）。",
+      "huggingfaceRepo": "fishaudio/drama-3",
+      "license": "Fish Audio Research / Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
+        "sourceName": "Hugging Face — fishaudio/drama-3 & mlx-community/fish-audio-drama-3-4bit",
+        "retrievedAt": "2026-12-26",
+        "license": "Fish Audio Research / Community License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "parakeet-tdt-0.6b-v3",
+      "name": "Parakeet TDT 0.6B v3 (ASR)",
+      "shortName": "Parakeet TDT 0.6B",
+      "modelFamily": "Parakeet TDT",
+      "developer": "NVIDIA",
+      "releaseDate": "2025-08",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "asr"
+      ],
+      "tasks": [
+        "speech-to-text",
+        "transcription",
+        "fast-asr"
+      ],
+      "architectureType": "asr_encoder_decoder",
+      "isMoE": false,
+      "totalParamsB": 0.627,
+      "activeParamsB": 0.627,
+      "auxiliaryWeightsGiBFp16": 0,
+      "audioConfig": {
+        "subtype": "asr",
+        "defaultDurationSec": 60,
+        "supportsStreaming": true,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.015,
+        "activationBaseGiB": 0.6
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "bf16",
+        "mlx_8bit"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "core_ml",
+        "onnx_runtime"
+      ],
+      "defaultBackend": "mlx_audio",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx_audio": "supported",
+        "mlx": "supported",
+        "core_ml": "community_port",
+        "onnx_runtime": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 20,
+        "community": 15,
+        "freshness": 12,
+        "efficiency": 10,
+        "japaneseUtility": 6,
+        "documentation": 5,
+        "rationale": "Most downloaded Apple Silicon MLX ASR repo on Hugging Face (mlx-community/parakeet-tdt-0.6b-v3: 3.43M downloads, CC-BY-4.0)."
+      },
+      "appleSiliconNotes": "Top downloaded MLX ASR model (mlx-community/parakeet-tdt-0.6b-v3: 3.43M+ downloads; Japanese-specialized parakeet-tdt_ctc-0.6b-ja variant also exists). Runs <2 GiB RAM on any Apple Silicon Mac.",
+      "appleSiliconNotesJa": "mlx-communityで343万DL超を誇る超高速ASRモデル（CC-BY-4.0）。2 GiB未満で動作し、日本語向け派生版（parakeet-tdt_ctc-0.6b-ja）も展開されています。",
+      "description": "CC-BY-4.0 627M FastConformer-TDT speech recognition model — the #1 most downloaded ASR model on Apple Silicon MLX.",
+      "descriptionJa": "mlx-communityで343万DL超を記録するCC-BY-4.0の627M超高速音声認識（ASR）モデル。",
+      "huggingfaceRepo": "nvidia/parakeet-tdt-0.6b-v3",
+      "license": "CC-BY-4.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+        "sourceName": "Hugging Face — nvidia/parakeet-tdt-0.6b-v3 & mlx-community/parakeet-tdt-0.6b-v3",
+        "retrievedAt": "2026-12-26",
+        "license": "CC-BY-4.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "htdemucs",
+      "name": "HTDemucs (4-Stem Source Separation)",
+      "shortName": "HTDemucs",
+      "modelFamily": "Demucs",
+      "developer": "Meta / Alexandre Défossez",
+      "releaseDate": "2023-01",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "source_separation"
+      ],
+      "tasks": [
+        "audio-source-separation",
+        "vocal-extraction",
+        "stem-splitting"
+      ],
+      "architectureType": "audio_source_separation",
+      "isMoE": false,
+      "totalParamsB": 0.042,
+      "activeParamsB": 0.042,
+      "auxiliaryWeightsGiBFp16": 0,
+      "componentProfile": {
+        "loadingStrategy": "monolithic",
+        "diskSizeGBByQuant": {
+          "fp16": 0.08
+        },
+        "residentPeakWeightsGiBByQuant": {
+          "fp16": 0.16
+        },
+        "components": [
+          {
+            "name": "Hybrid Transformer Demucs v4 (80 MB weights)",
+            "role": "backbone",
+            "diskSizeGB": 0.08,
+            "residentAtPeak": true
+          }
+        ]
+      },
+      "audioConfig": {
+        "subtype": "source_separation",
+        "defaultDurationSec": 180,
+        "supportsStreaming": false,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.08,
+        "activationBaseGiB": 0.8
+      },
+      "supportedQuantizations": [
+        "fp16"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "pytorch_mps",
+        "onnx_runtime"
+      ],
+      "defaultBackend": "pytorch_mps",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "onnx_runtime": "community_port"
+      },
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": 19,
+        "community": 13,
+        "freshness": 6,
+        "efficiency": 10,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "overrideReason": "Locally installed in developer cache (80 MB); de facto MIT standard for 4-stem vocal/drum/bass/other separation.",
+        "rationale": "Tiny 80 MB MIT Hybrid Transformer model for music stem separation; memory footprint verified, Apple Silicon MPS RTF marked Unknown pending direct timing."
+      },
+      "appleSiliconNotes": "Tiny 80 MB weights (verified locally); runs easily on any 8GB+ Apple Silicon Mac via PyTorch MPS. Direct M5 RTF not yet benchmarked here, so throughput is marked Unknown.",
+      "appleSiliconNotesJa": "わずか80 MBの軽量MIT音源分離モデル（ボーカル・ドラム・ベース・その他4ステム）。8GB以上の全Apple Silicon Macでメモリ余裕を持って収容可能です（速度は実測待ちのためUnknown）。",
+      "description": "MIT-licensed 80 MB Hybrid Transformer Demucs model for 4-stem music source separation (vocals, drums, bass, other).",
+      "descriptionJa": "ボーカル・ドラム・ベース・その他の4ステム分離を行うMITライセンスの80 MB定番音源分離モデル。",
+      "huggingfaceRepo": "adefossez/HTDemucs",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/adefossez/HTDemucs",
+        "sourceName": "Hugging Face — adefossez/HTDemucs & facebookresearch/demucs",
+        "retrievedAt": "2026-12-26",
+        "license": "MIT",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "sam-audio-large",
+      "name": "SAM-Audio Large (Prompted Separation)",
+      "shortName": "SAM-Audio Large",
+      "modelFamily": "SAM-Audio",
+      "developer": "Meta",
+      "releaseDate": "2025-12",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "source_separation"
+      ],
+      "tasks": [
+        "prompted-audio-separation",
+        "sound-isolation",
+        "denoising"
+      ],
+      "architectureType": "audio_source_separation",
+      "isMoE": false,
+      "totalParamsB": 2.6,
+      "activeParamsB": 2.6,
+      "auxiliaryWeightsGiBFp16": 1.4,
+      "audioConfig": {
+        "subtype": "source_separation",
+        "defaultDurationSec": 30,
+        "supportsStreaming": false,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.35,
+        "activationBaseGiB": 1.8
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "bf16"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "mlx_audio",
+        "mlx",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx_audio",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "community_port",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "mlx_audio": "community_port",
+        "mlx": "community_port",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 19,
+        "practicality": 18,
+        "community": 12,
+        "freshness": 13,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 4,
+        "rationale": "Next-gen text/span-prompted audio separation by Meta with mlx-community/sam-audio-large-fp16 port; memory modeled, Apple Silicon RTF marked Unknown."
+      },
+      "appleSiliconNotes": "Text/span-prompted audio isolation model with mlx-community/sam-audio-large-fp16 port (~7–9 GiB peak); RTF marked Unknown pending direct measurement.",
+      "appleSiliconNotesJa": "テキスト指示で特定音源を抽出できるMetaの音源分離モデル（mlx-community FP16移植版あり）。メモリ算出対応・速度は実測待ちのためUnknownです。",
+      "description": "Meta promptable audio source separation model isolating arbitrary sounds via text or time spans, with MLX community port.",
+      "descriptionJa": "テキストや区間指定で任意の音だけを分離抽出できるMetaの次世代音源分離モデル（MLX移植版あり）。",
+      "huggingfaceRepo": "facebook/sam-audio-large",
+      "license": "SAM License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/facebook/sam-audio-large",
+        "sourceName": "Hugging Face — facebook/sam-audio-large & mlx-community/sam-audio-large-fp16",
+        "retrievedAt": "2026-12-26",
+        "license": "SAM License",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "seed-vc-v2",
+      "name": "Seed-VC (Zero-Shot Voice Conversion)",
+      "shortName": "Seed-VC",
+      "modelFamily": "Seed-VC",
+      "developer": "Plachta",
+      "releaseDate": "2025-04",
+      "deploymentType": "local",
+      "primaryCategory": "audio_speech",
+      "categories": [
+        "audio_speech"
+      ],
+      "capabilityTags": [
+        "voice_conversion"
+      ],
+      "tasks": [
+        "voice-conversion",
+        "singing-voice-conversion",
+        "real-time-vc"
+      ],
+      "architectureType": "voice_conversion",
+      "isMoE": false,
+      "totalParamsB": 0.45,
+      "activeParamsB": 0.45,
+      "auxiliaryWeightsGiBFp16": 0.6,
+      "audioConfig": {
+        "subtype": "voice_conversion",
+        "defaultDurationSec": 30,
+        "supportsStreaming": true,
+        "streamingMode": "chunked",
+        "baseRtfAt500GBs": 0.22,
+        "activationBaseGiB": 1
+      },
+      "supportedQuantizations": [
+        "fp16"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "pytorch_mps"
+      ],
+      "defaultBackend": "pytorch_mps",
+      "appleSiliconStatus": "partial",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "memory_only_perf_unknown",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "mlx": "unsupported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 18,
+        "practicality": 18,
+        "community": 12,
+        "freshness": 10,
+        "efficiency": null,
+        "japaneseUtility": 9,
+        "documentation": 4,
+        "overrideReason": "Essential coverage for local zero-shot speech & singing voice conversion (widely used in Japanese creator workflows).",
+        "rationale": "Leading open-source zero-shot speech/singing voice conversion pipeline with PyTorch MPS support; speed marked Unknown pending Apple Silicon RTF benchmark."
+      },
+      "appleSiliconNotes": "Supports Apple Silicon via PyTorch MPS (no MLX port); fits easily in 16GB Macs (~2.5 GiB). Direct M5 RTF not yet benchmarked, so speed is marked Unknown.",
+      "appleSiliconNotesJa": "PyTorch MPSで動作するゼロショット音声変換・歌声変換モデル（MLX未移植）。16GB Macでも余裕で動作しますが、速度は実測待ちのためUnknownとしています。",
+      "description": "GPL-3.0 zero-shot speech and singing voice conversion model running locally via PyTorch MPS.",
+      "descriptionJa": "少ない参照音声で話声・歌声を変換できるGPL-3.0のゼロショット音声変換（VC）モデル。",
+      "huggingfaceRepo": "Plachta/Seed-VC",
+      "license": "GPL-3.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Plachta/Seed-VC",
+        "sourceName": "Hugging Face — Plachta/Seed-VC",
+        "retrievedAt": "2026-12-26",
+        "license": "GPL-3.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "ruri-v3-310m",
+      "name": "Ruri v3 310M (Japanese Embedding)",
+      "shortName": "Ruri v3 310M",
+      "modelFamily": "Ruri v3",
+      "developer": "cl-nagoya (Nagoya University)",
+      "releaseDate": "2025-04",
+      "deploymentType": "local",
+      "primaryCategory": "embedding_reranking",
+      "categories": [
+        "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "embedding"
+      ],
+      "tasks": [
+        "japanese-embedding",
+        "rag",
+        "semantic-search"
+      ],
+      "architectureType": "dense_embedding",
+      "isMoE": false,
+      "totalParamsB": 0.315,
+      "activeParamsB": 0.315,
+      "auxiliaryWeightsGiBFp16": 0,
+      "embeddingConfig": {
+        "subtype": "embedding",
+        "embeddingDim": 768,
+        "maxInputTokens": 8192,
+        "defaultInputTokens": 512,
+        "defaultBatchSize": 32,
+        "defaultDocCount": 500,
+        "baseTokSecAt500GBs": 36000,
+        "activationBaseGiB": 0.65
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "bf16",
+        "q8_0"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "pytorch_mps",
+        "onnx_runtime",
+        "llama_cpp"
+      ],
+      "defaultBackend": "pytorch_mps",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "onnx_runtime": "supported",
+        "llama_cpp": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 20,
+        "community": 14,
+        "freshness": 11,
+        "efficiency": 10,
+        "japaneseUtility": 10,
+        "documentation": 5,
+        "overrideReason": "Japanese RAG standard (369k HF downloads, Apache-2.0, ModernBERT-ja 8192 context).",
+        "rationale": "De facto Apache-2.0 Japanese embedding model based on ModernBERT-ja with 8,192-token context and sub-1.5 GiB footprint."
+      },
+      "appleSiliconNotes": "ModernBERT-ja 315M encoder (1.26 GB BF16 / 0.63 GB FP16); runs rapidly on all Apple Silicon Macs via PyTorch MPS, ONNX Runtime, or llama.cpp.",
+      "appleSiliconNotesJa": "ModernBERT-jaベースの日本語特化埋め込みモデル（8,192トークン・Apache-2.0）。FP16で約0.63 GBと超軽量で全Apple Silicon Macで高速動作します。",
+      "description": "Apache-2.0 315M ModernBERT-based Japanese embedding model with 8,192-token context for local Japanese RAG.",
+      "descriptionJa": "日本語RAGの定番となっている名古屋大学開発のApache-2.0 ModernBERTベース315M日本語埋め込みモデル（8,192トークン対応）。",
+      "huggingfaceRepo": "cl-nagoya/ruri-v3-310m",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/cl-nagoya/ruri-v3-310m",
+        "sourceName": "Hugging Face — cl-nagoya/ruri-v3-310m",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "ruri-v3-reranker-310m",
+      "name": "Ruri v3 Reranker 310M (Japanese)",
+      "shortName": "Ruri v3 Reranker",
+      "modelFamily": "Ruri v3",
+      "developer": "cl-nagoya (Nagoya University)",
+      "releaseDate": "2025-04",
+      "deploymentType": "local",
+      "primaryCategory": "embedding_reranking",
+      "categories": [
+        "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "reranking"
+      ],
+      "tasks": [
+        "japanese-reranking",
+        "rag",
+        "search-reranking"
+      ],
+      "architectureType": "cross_encoder_reranker",
+      "isMoE": false,
+      "totalParamsB": 0.315,
+      "activeParamsB": 0.315,
+      "auxiliaryWeightsGiBFp16": 0,
+      "embeddingConfig": {
+        "subtype": "reranking",
+        "embeddingDim": null,
+        "maxInputTokens": 8192,
+        "defaultInputTokens": 512,
+        "defaultBatchSize": 16,
+        "defaultDocCount": 200,
+        "baseTokSecAt500GBs": 28000,
+        "activationBaseGiB": 0.65
+      },
+      "supportedQuantizations": [
+        "fp16",
+        "bf16",
+        "q8_0"
+      ],
+      "defaultQuantization": "fp16",
+      "supportedBackends": [
+        "pytorch_mps",
+        "onnx_runtime"
+      ],
+      "defaultBackend": "pytorch_mps",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "pytorch_mps": "supported",
+        "onnx_runtime": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 23,
+        "practicality": 19,
+        "community": 12,
+        "freshness": 11,
+        "efficiency": 10,
+        "japaneseUtility": 10,
+        "documentation": 5,
+        "overrideReason": "Japanese RAG reranking pair for Ruri v3 310M (Apache-2.0, 59k HF downloads).",
+        "rationale": "Dedicated Japanese ModernBERT cross-encoder reranker pairing directly with Ruri v3 Embedding in local RAG pipelines."
+      },
+      "appleSiliconNotes": "Pairs cleanly with Ruri v3 310M for resident Japanese RAG pipelines (<1.5 GiB combined footprint).",
+      "appleSiliconNotesJa": "Ruri v3 310Mと組み合わせることで1.5 GiB未満の超省メモリ日本語RAG検索＋リランキング構成を構築できます。",
+      "description": "Apache-2.0 315M ModernBERT-based Japanese cross-encoder reranker for high-precision local Japanese RAG.",
+      "descriptionJa": "Ruri v3埋め込みモデルと対をなすApache-2.0の315M日本語特化クロスエンコーダ・リランカー。",
+      "huggingfaceRepo": "cl-nagoya/ruri-v3-reranker-310m",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/cl-nagoya/ruri-v3-reranker-310m",
+        "sourceName": "Hugging Face — cl-nagoya/ruri-v3-reranker-310m",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "embeddinggemma-2",
+      "name": "EmbeddingGemma 2 (744M)",
+      "shortName": "EmbeddingGemma 2",
+      "modelFamily": "EmbeddingGemma",
+      "developer": "Google",
+      "releaseDate": "2026-09",
+      "deploymentType": "local",
+      "primaryCategory": "embedding_reranking",
+      "categories": [
+        "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "embedding"
+      ],
+      "tasks": [
+        "multilingual-embedding",
+        "long-context-rag",
+        "semantic-search"
+      ],
+      "architectureType": "dense_embedding",
+      "isMoE": false,
+      "totalParamsB": 0.744,
+      "activeParamsB": 0.744,
+      "auxiliaryWeightsGiBFp16": 0,
+      "embeddingConfig": {
+        "subtype": "embedding",
+        "embeddingDim": 512,
+        "maxInputTokens": 262144,
+        "defaultInputTokens": 1024,
+        "defaultBatchSize": 32,
+        "defaultDocCount": 500,
+        "baseTokSecAt500GBs": 26000,
+        "activationBaseGiB": 0.9
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "fp16",
+        "q8_0"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "llama_cpp": "supported",
+        "ollama": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 25,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": 10,
+        "japaneseUtility": 8,
+        "documentation": 5,
+        "rationale": "Sept 2026 Apache-2.0 Google 744M 262K-context embedding model (216k dl, 3.4k likes) with mlx-community/embeddinggemma-2-8bit."
+      },
+      "appleSiliconNotes": "Native MLX (mlx-community/embeddinggemma-2-8bit), llama.cpp, and Ollama support; sub-1.5 GiB resident RAM with 262K max context.",
+      "appleSiliconNotesJa": "2026年9月公開・Apache-2.0のGoogle製744M長文埋め込みモデル（最大262K・mlx-community 8-bit版あり）。1.5 GiB未満で常駐可能です。",
+      "description": "September 2026 Apache-2.0 744M multilingual long-context (262K) on-device embedding model with native MLX support.",
+      "descriptionJa": "2026年9月公開のApache-2.0・744Mオンデバイス多言語埋め込みモデル（262K長文・MLX対応）。",
+      "huggingfaceRepo": "google/embeddinggemma-2",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
+        "sourceName": "Hugging Face — google/embeddinggemma-2 & mlx-community/embeddinggemma-2-8bit",
+        "retrievedAt": "2026-12-26",
+        "license": "Apache-2.0",
+        "confidence": "official"
+      }
+    },
+    {
+      "id": "qwen3-reranker-4b",
+      "name": "Qwen3-Reranker 4B",
+      "shortName": "Qwen3-Reranker 4B",
+      "modelFamily": "Qwen3-Reranker",
+      "developer": "Alibaba Qwen",
+      "releaseDate": "2025-06",
+      "deploymentType": "local",
+      "primaryCategory": "embedding_reranking",
+      "categories": [
+        "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "reranking"
+      ],
+      "tasks": [
+        "multilingual-reranking",
+        "japanese-reranking",
+        "rag"
+      ],
+      "architectureType": "cross_encoder_reranker",
+      "isMoE": false,
+      "totalParamsB": 4.02,
+      "activeParamsB": 4.02,
+      "auxiliaryWeightsGiBFp16": 0,
+      "embeddingConfig": {
+        "subtype": "reranking",
+        "embeddingDim": null,
+        "maxInputTokens": 40960,
+        "defaultInputTokens": 1024,
+        "defaultBatchSize": 16,
+        "defaultDocCount": 200,
+        "baseTokSecAt500GBs": 9200,
+        "activationBaseGiB": 1.3
+      },
+      "supportedQuantizations": [
+        "mlx_8bit",
+        "mlx_4bit",
+        "q8_0",
+        "q4_k_m",
+        "bf16"
+      ],
+      "defaultQuantization": "mlx_8bit",
+      "supportedBackends": [
+        "mlx",
+        "llama_cpp",
+        "ollama",
+        "pytorch_mps"
+      ],
+      "defaultBackend": "mlx",
+      "appleSiliconStatus": "verified",
+      "compatibilityStatus": "supported",
+      "simulationSupport": "full_estimated",
+      "runtimeCompatibility": {
+        "mlx": "supported",
+        "llama_cpp": "supported",
+        "ollama": "supported",
+        "pytorch_mps": "supported"
+      },
+      "priorityEvaluation": {
+        "compatibility": 24,
+        "practicality": 19,
+        "community": 15,
+        "freshness": 12,
+        "efficiency": 9,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "rationale": "1.94M HF downloads with Apache-2.0 license and mlx-community/Qwen3-Reranker-4B-mxfp8 port; high-accuracy multilingual/Japanese reranker."
+      },
+      "appleSiliconNotes": "Runs via MLX (mlx-community/Qwen3-Reranker-4B-mxfp8) and llama.cpp (~4.4 GiB at 8-bit); strong multilingual & Japanese retrieval precision.",
+      "appleSiliconNotesJa": "HFで194万DL超のApache-2.0多言語リランカー（mlx-community 8-bit版約4.4 GiB）。日本語を含む高精度RAGリランキングに最適です。",
+      "description": "Apache-2.0 4.02B instruction-aware multilingual reranker (40K context) with MLX and llama.cpp support.",
+      "descriptionJa": "指示対応・40KコンテキストのApache-2.0 4B多言語リランカー（MLX・llama.cpp対応）。",
+      "huggingfaceRepo": "Qwen/Qwen3-Reranker-4B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Reranker-4B",
+        "sourceName": "Hugging Face — Qwen/Qwen3-Reranker-4B",
+        "retrievedAt": "2026-12-26",
         "license": "Apache-2.0",
         "confidence": "official"
       }

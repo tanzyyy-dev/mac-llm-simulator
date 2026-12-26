@@ -59,9 +59,11 @@ export function ModelExplorerView({
         return (
           m.name.toLowerCase().includes(q) ||
           m.developer.toLowerCase().includes(q) ||
+          (m.modelFamily?.toLowerCase().includes(q) ?? false) ||
           m.description.toLowerCase().includes(q) ||
           m.descriptionJa.toLowerCase().includes(q) ||
-          m.tasks.some((tk) => tk.toLowerCase().includes(q))
+          m.tasks.some((tk) => tk.toLowerCase().includes(q)) ||
+          (m.capabilityTags?.some((tag) => tag.toLowerCase().includes(q)) ?? false)
         );
       })
       .map((model) => {

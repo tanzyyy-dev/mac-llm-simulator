@@ -53,7 +53,7 @@ Silicon Lab is an interactive, 100% browser-native **3D Apple Silicon AI Hardwar
   - **5 Distinct Templates**: `Hardware Race`, `Memory Stress Test`, `Thermal Endurance`, `Local AI Agent`, `Cinematic Hardware Comparison`.
   - Bespoke **16:9**, **9:16 Vertical Shorts** (with SNS safe-zone margins), and **1:1** compositions; `720p`–`4K` (runtime codec-gated), `30/60fps`, `15/30/60s/custom`, `MP4/WebM`, editable scene captions, auto-extracted event callouts, uniform time-scale across compared Macs, and permanent `SIMULATED PERFORMANCE · NOT A REAL BENCHMARK` disclosures.
 - **Full Purchase Configurator & Analysis Suite (`Build` | `Explore` | `Compare` | `Models`)**:
-  - Preserves both **Standard Mode** (guided BTO product-page configurator) and **Expert Mode** (collapsible 3-pane cockpit), 7 Pareto-optimized recommendations, 25 curated models across 7 categories, 4 multi-model operational modes (`Sequential`, `Resident`, `Concurrent`, `Pipeline`), side-by-side matrix + CSV export, JSON export, and lossless URL sharing (`?s=...`).
+  - Preserves both **Standard Mode** (guided BTO product-page configurator) and **Expert Mode** (collapsible 3-pane cockpit), 7 Pareto-optimized recommendations, **54 live-verified local AI models across 47 families & all 24 use cases** (including Japanese TTS `Irodori-TTS v5`, joint audio-video `MiniMax H3`, `ACE Music V1 Flash`, `Stable Audio 3 SFX`, `Qwen4 35B-A3B`, `GLM-OCR`, `Ruri v3`, `PLaMo-3-Translate`, `Parakeet TDT`, `SeedVR2`, `HTDemucs`, and `Seed-VC`), 4 multi-model operational modes (`Sequential`, `Resident`, `Concurrent`, `Pipeline`), side-by-side matrix + CSV export, JSON export, and lossless URL sharing (`?s=...`).
 - **Scientifically Honest Engineering**:
   - Strict separation of **total vs. active parameters** for MoE models (`Qwen3 30B-A3B`, `gpt-oss-20b/120b`, `DeepSeek-R1 671B`), GQA/MHA/DeepSeek MLA KV cache math, binary GiB vs. decimal GB discipline, and macOS `MTLDevice.recommendedMaxWorkingSetSize` limits.
   - Explicit 5-tier provenance: `Measured`, `Interpolated`, `Estimated`, `Conceptual`, `Unknown` — conceptual thermal/acoustic models are never used to drive purchase recommendations.
@@ -88,7 +88,8 @@ Open `http://localhost:5173/` in your browser.
 ### Validation, Tests & Production Build
 
 ```bash
-pnpm run validate:data   # Zod schema + BTO physical integrity checks on public/data/*.json
+pnpm run validate:data   # Zod schema + BTO + Phase 5 coverage & PII safety checks on public/data/*.json
+pnpm run discover:models # 12-stage live HF / mlx-community / runtime discovery -> public/data/discovery-candidates.json (staging only)
 pnpm run typecheck       # Strict TypeScript check (tsc -b)
 pnpm run lint            # ESLint check
 pnpm run test            # Vitest unit tests (simulation, memory, Pareto, Phase 3 timeline/OOM/race/video)
@@ -120,6 +121,12 @@ Silicon Lab includes a ready-to-use GitHub Actions workflow ([.github/workflows/
 
 ## Documentation
 
+- [Phase 5: Model Selection Criteria & 12-Stage Discovery Governance](./docs/model-selection-criteria.md)
+- [Phase 5: Coverage Audit Across All 24 Local AI Use Cases](./docs/phase5-coverage-audit.md)
+- [Phase 5: Deep-Dive Technical Audit — Irodori-TTS & MiniMax H3](./docs/deep-dive-irodori-minimax.md)
+- [Phase 5: Apple Silicon Compatibility Matrix (54 Models × 9 Runtimes)](./docs/apple-silicon-compatibility-matrix.md)
+- [Phase 5: Model-Specific Simulation Support Matrix](./docs/simulation-support-matrix.md)
+- [Phase 5: Live Staged Discovery Candidates Report](./docs/discovery-candidates.md)
 - [Phase 4: Product Polish, Sound Design & Cinematic Video Engine](./docs/phase4-polish-and-audio.md)
 - [Phase 3: Live Simulation, Race Mode & Video Studio](./docs/phase3-simulation-and-video.md)
 - [Static Audio Asset Manifest (`public/assets/audio/manifest.json`)](./public/assets/audio/manifest.json)

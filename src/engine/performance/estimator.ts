@@ -104,24 +104,37 @@ export function estimateModelPerformance(ctx: PerformanceContext): ModelPerforma
     };
   }
 
-  // Honest handling for Unverified models (never fabricate numbers!)
-  if (model.appleSiliconStatus === 'unverified') {
+  // Honest handling for Unverified or Memory-Only-Perf-Unknown models (never fabricate speeds!)
+  if (
+    model.appleSiliconStatus === 'unverified' ||
+    model.simulationSupport === 'memory_only_perf_unknown' ||
+    model.simulationSupport === 'unverified_metadata_only'
+  ) {
+    const isMemoryKnown = model.simulationSupport === 'memory_only_perf_unknown';
     return {
       category: model.primaryCategory,
       confidence: 'unknown',
       estimatedRunSec: null,
-      primaryMetricLabel: 'Unverified on Apple Silicon',
-      primaryMetricLabelJa: 'Apple Silicon動作未検証',
+      primaryMetricLabel: isMemoryKnown
+        ? 'Performance Unknown (Memory Modeled)'
+        : 'Unverified on Apple Silicon',
+      primaryMetricLabelJa: isMemoryKnown
+        ? '速度推定不能（メモリのみ算出）'
+        : 'Apple Silicon動作未検証',
       primaryMetricValue: null,
       primaryMetricUnit: '',
-      bottleneck: 'unverified',
+      bottleneck: isMemoryKnown ? 'unknown' : 'unverified',
       calculationNotes: [
         model.appleSiliconNotes,
-        'Performance is explicitly marked Unknown rather than extrapolated from CUDA benchmarks.',
+        isMemoryKnown
+          ? 'Memory footprint is modeled from verified checkpoint structure, but insufficient Apple Silicon runtime benchmarks exist to claim an inference speed.'
+          : 'Performance is explicitly marked Unknown rather than extrapolated from CUDA benchmarks.',
       ],
       calculationNotesJa: [
         model.appleSiliconNotesJa,
-        'CUDA向けベンチマークから架空のApple Silicon性能を推定せず、推定不能（Unknown）として表示しています。',
+        isMemoryKnown
+          ? '配布チェックポイント構造から必要メモリは算出していますが、Apple Silicon実測根拠が不足しているため推論速度は推定不能（Unknown）としています。'
+          : 'CUDA向けベンチマークから架空のApple Silicon性能を推定せず、推定不能（Unknown）として表示しています。',
       ],
     };
   }
@@ -408,24 +421,67 @@ export function estimateModelPerformance(ctx: PerformanceContext): ModelPerforma
       // 3D spatiotemporal attention scales super-linearly with frames and spatial pixels
       const workloadScale = Math.pow(pixelRatio, 1.18) * Math.pow(frameRatio, 1.32);
 
+      // Compute-bound AV DiTs (e.g. MiniMax H3 at 96.8% GPU residency) scale predominantly with GPU TFLOPS
+      const gpuWeight = vc.isComputeBound ? 0.88 : 0.72;
+      const bwWeight = 1 - gpuWeight;
       const gpuFactor = (effGpuTflops * (soc.hasGpuNeuralAccelerators ? 1.28 : 1.0)) / 18.4;
       const bwFactor = effBandwidthGBs / 546;
-      const combinedSpeedup = Math.max(0.1, gpuFactor * 0.72 + bwFactor * 0.28);
+      const combinedSpeedup = Math.max(0.08, gpuFactor * gpuWeight + bwFactor * bwWeight);
       const quantPenalty = quant.effectiveBpw > 10 ? 1.38 : quant.effectiveBpw > 6 ? 1.12 : 1.0;
 
-      const rawSec =
-        (vc.baseSecAt500GBs480p81fPerStep * params.videoSteps * workloadScale * quantPenalty) /
-        (combinedSpeedup * backend.imageComputeEfficiency);
-      const finalSec = rawSec / macFamily.sustainedThermalFactor;
+      let finalSec: number;
+      let confidence: ConfidenceLevel;
+      let spread: number;
 
-      notes.push(
-        `3D DiT spatiotemporal scaling (${params.videoWidth}×${params.videoHeight}, ${frames} frames @ ${params.videoFps}fps, ${params.videoSteps} steps). Sustained thermal factor ${Math.round(macFamily.sustainedThermalFactor * 100)}%.`,
-      );
-      notesJa.push(
-        `3D DiT時空間スケーリング推定（${params.videoWidth}×${params.videoHeight}、${frames}フレーム@${params.videoFps}fps、${params.videoSteps}ステップ）。持続冷却係数 ${Math.round(macFamily.sustainedThermalFactor * 100)}%。`,
-      );
+      if (bench?.metrics.generationSeconds && socsById.has(bench.socId)) {
+        const refSoc = socsById.get(bench.socId)!;
+        const refGpu = (refSoc.gpuFp16Tflops * (refSoc.hasGpuNeuralAccelerators ? 1.28 : 1.0)) / 18.4;
+        const refBw = refSoc.memoryBandwidthGBs / 546;
+        const refSpeed = Math.max(0.08, refGpu * gpuWeight + refBw * bwWeight);
+        const refDur = bench.durationSec ?? vc.defaultDurationSec;
+        const refFrames = Math.max(17, Math.round(refDur * vc.defaultFps));
+        const [refW, refH] = (bench.resolution ?? `${vc.defaultWidth}x${vc.defaultHeight}`)
+          .split('x')
+          .map(Number);
+        const refPix = ((refW || vc.defaultWidth) * (refH || vc.defaultHeight)) / (832 * 480);
+        const refScale = Math.pow(refPix, 1.18) * Math.pow(refFrames / 81, 1.32);
+        const refSteps = bench.steps ?? vc.defaultSteps;
+        const stepRatio = params.videoSteps / Math.max(1, refSteps);
+        const relScale = workloadScale / Math.max(0.05, refScale);
 
-      const genRange = makeRange(finalSec, 0.28);
+        finalSec =
+          (bench.metrics.generationSeconds * relScale * stepRatio * (refSpeed / combinedSpeedup)) /
+          macFamily.sustainedThermalFactor;
+
+        const isExact =
+          matchQuality === 'exact' &&
+          Math.abs(relScale - 1) < 0.15 &&
+          Math.abs(stepRatio - 1) < 0.15 &&
+          bandwidthShare >= 0.99;
+        confidence = isExact ? 'measured' : 'interpolated';
+        spread = isExact ? 0.1 : 0.22;
+        notes.push(
+          `${isExact ? 'Anchored directly to measured' : 'Interpolated from'} ${refSoc.shortName} benchmark (${bench.metrics.generationSeconds}s @ ${bench.resolution ?? 'default'}, ${bench.provenance.sourceName}).`,
+        );
+        notesJa.push(
+          `${refSoc.shortName}実測ベンチマーク（${bench.metrics.generationSeconds}秒、${bench.provenance.sourceName}）を${isExact ? '直接参照' : '基準にGPU演算/解像度/フレーム比で補間'}しています。`,
+        );
+      } else {
+        const rawSec =
+          (vc.baseSecAt500GBs480p81fPerStep * params.videoSteps * workloadScale * quantPenalty) /
+          (combinedSpeedup * backend.imageComputeEfficiency);
+        finalSec = rawSec / macFamily.sustainedThermalFactor;
+        confidence = 'estimated';
+        spread = 0.28;
+        notes.push(
+          `3D DiT spatiotemporal scaling (${params.videoWidth}×${params.videoHeight}, ${frames} frames @ ${params.videoFps}fps, ${params.videoSteps} steps). Sustained thermal factor ${Math.round(macFamily.sustainedThermalFactor * 100)}%.`,
+        );
+        notesJa.push(
+          `3D DiT時空間スケーリング推定（${params.videoWidth}×${params.videoHeight}、${frames}フレーム@${params.videoFps}fps、${params.videoSteps}ステップ）。持続冷却係数 ${Math.round(macFamily.sustainedThermalFactor * 100)}%。`,
+        );
+      }
+
+      const genRange = makeRange(finalSec, spread);
       const headroomForAct = Math.max(0, availableGpuForModelGiB - memory.modelWeightsGiB - memory.metalBuffersGiB);
       const maxFrames = Math.max(
         0,
@@ -443,14 +499,16 @@ export function estimateModelPerformance(ctx: PerformanceContext): ModelPerforma
 
       return {
         category: 'video_generation',
-        confidence: 'estimated',
+        confidence,
+        benchmarkSourceId: bench?.id,
+        benchmarkSourceUrl: bench?.provenance.sourceUrl,
         videoFrames: frames,
         videoGenSec: genRange,
         maxPracticalFrames: maxFrames,
         maxPracticalVideoRes: maxRes,
         estimatedRunSec: genRange,
-        primaryMetricLabel: 'Video Render Time',
-        primaryMetricLabelJa: '動画生成時間',
+        primaryMetricLabel: vc.supportsAudio ? 'AV Render Time' : 'Video Render Time',
+        primaryMetricLabelJa: vc.supportsAudio ? '映像+音声 生成時間' : '動画生成時間',
         primaryMetricValue: genRange,
         primaryMetricUnit: 's',
         bottleneck: macFamily.sustainedThermalFactor < 0.9 ? 'thermal' : 'gpu_compute',
@@ -463,24 +521,50 @@ export function estimateModelPerformance(ctx: PerformanceContext): ModelPerforma
       const mc = model.musicConfig!;
       const gpuFactor = (effGpuTflops * (soc.hasGpuNeuralAccelerators ? 1.25 : 1.0)) / 18.4;
       const bwFactor = effBandwidthGBs / 546;
-      const combinedSpeedup = Math.max(0.15, gpuFactor * 0.5 + bwFactor * 0.5);
+      const combinedSpeedup = Math.max(0.15, gpuFactor * 0.55 + bwFactor * 0.45);
       const sampleRateFactor = params.musicSampleRateHz / mc.defaultSampleRateHz;
-      const rtfMid =
-        (mc.baseRtfAt500GBs * Math.sqrt(sampleRateFactor)) /
-        (combinedSpeedup * backend.imageComputeEfficiency * macFamily.sustainedThermalFactor);
-      const genSecMid = rtfMid * params.musicDurationSec;
 
-      const genRange = makeRange(genSecMid, 0.24);
-      const rtfRange = makeRange(rtfMid, 0.24);
+      let rtfMid: number;
+      let confidence: ConfidenceLevel;
+      let spread: number;
+
+      if (bench?.metrics.rtf && matchQuality === 'exact' && bandwidthShare >= 0.99) {
+        rtfMid = bench.metrics.rtf * Math.sqrt(sampleRateFactor);
+        confidence = 'measured';
+        spread = 0.1;
+        notes.push(`Anchored directly to measured benchmark (${bench.provenance.sourceName}, RTF ${bench.metrics.rtf}×).`);
+        notesJa.push(`実測ベンチマーク（${bench.provenance.sourceName}、RTF ${bench.metrics.rtf}×）を直接参照しています。`);
+      } else if (bench?.metrics.rtf && socsById.has(bench.socId)) {
+        const refSoc = socsById.get(bench.socId)!;
+        const refGpu = (refSoc.gpuFp16Tflops * (refSoc.hasGpuNeuralAccelerators ? 1.25 : 1.0)) / 18.4;
+        const refBw = refSoc.memoryBandwidthGBs / 546;
+        const refSpeed = Math.max(0.15, refGpu * 0.55 + refBw * 0.45);
+        rtfMid = (bench.metrics.rtf * (refSpeed / combinedSpeedup) * Math.sqrt(sampleRateFactor)) / macFamily.sustainedThermalFactor;
+        confidence = 'interpolated';
+        spread = 0.18;
+        notes.push(`Interpolated from ${refSoc.shortName} benchmark (RTF ${bench.metrics.rtf}×, ${bench.provenance.sourceName}).`);
+        notesJa.push(`${refSoc.shortName}での実測値（RTF ${bench.metrics.rtf}×）からGPU演算・帯域比で補間しています。`);
+      } else {
+        rtfMid =
+          (mc.baseRtfAt500GBs * Math.sqrt(sampleRateFactor)) /
+          (combinedSpeedup * backend.imageComputeEfficiency * macFamily.sustainedThermalFactor);
+        confidence = 'estimated';
+        spread = 0.24;
+        notes.push(`Music/SFX generation RTF modeled from audio duration (${params.musicDurationSec}s @ ${params.musicSampleRateHz}Hz) and mixed bandwidth/GPU throughput.`);
+        notesJa.push(`生成尺（${params.musicDurationSec}秒・${params.musicSampleRateHz}Hz）と帯域・GPU演算比からReal-time Factorを推定しています。`);
+      }
+
+      const genSecMid = rtfMid * params.musicDurationSec;
+      const genRange = makeRange(genSecMid, spread);
+      const rtfRange = makeRange(rtfMid, spread);
       const headroom = Math.max(0, availableGpuForModelGiB - memory.modelWeightsGiB);
       const maxDur = Math.min(mc.maxDurationSec, Math.max(15, Math.floor((headroom / Math.max(0.5, mc.activationBaseGiB)) * 60)));
 
-      notes.push(`Music generation RTF modeled from audio duration (${params.musicDurationSec}s @ ${params.musicSampleRateHz}Hz) and mixed bandwidth/GPU throughput.`);
-      notesJa.push(`生成尺（${params.musicDurationSec}秒・${params.musicSampleRateHz}Hz）と帯域・GPU演算比からReal-time Factorを推定しています。`);
-
       return {
         category: 'music_generation',
-        confidence: 'estimated',
+        confidence,
+        benchmarkSourceId: bench?.id,
+        benchmarkSourceUrl: bench?.provenance.sourceUrl,
         musicGenSec: genRange,
         musicRtf: rtfRange,
         maxPracticalMusicSec: maxDur,

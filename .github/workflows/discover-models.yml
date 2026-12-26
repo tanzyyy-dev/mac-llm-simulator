@@ -1,0 +1,49 @@
+name: Weekly AI Model Discovery (Staging Only)
+
+on:
+  schedule:
+    - cron: '0 3 * * 2' # Every Tuesday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run 12-stage Model Discovery Pipeline (staging output only)
+        run: pnpm run discover:models -- --limit=24
+      - name: Verify production catalog remains untouched & valid
+        run: |
+          git diff --exit-code public/data/models.json
+          pnpm run validate:data
+      - name: Upload staged candidates artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-candidates
+          path: public/data/discovery-candidates.json
+      - name: Open staging PR for human review (never auto-merges into models.json)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(discovery): stage newly discovered local AI model candidates'
+          title: 'chore(discovery): weekly staged AI model candidates (human review required)'
+          body: |
+            Automated output of the 12-stage Silicon Lab Model Discovery Pipeline (`scripts/discover-models.mjs`).
+
+            **Safety Guarantee**:
+            - `public/data/models.json` is **never** modified automatically.
+            - Unverified fields (`practicality`, `efficiency`, Apple Silicon throughput) remain `null` / `Unknown`.
+            - Promote verified models into `public/data/models.json` only after reviewing architecture specs, licenses, and Apple Silicon runtime compatibility.
+          branch: chore/model-discovery-staging
+          add-paths: public/data/discovery-candidates.json
