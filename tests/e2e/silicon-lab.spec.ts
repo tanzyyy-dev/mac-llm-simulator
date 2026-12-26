@@ -14,16 +14,20 @@ test.describe('Silicon Lab — Phase 3 Full Interactive Simulation, Race & Video
     await expect(page.getByTestId('race-lane-b')).toBeVisible();
     await expect(page.getByTestId('race-speedup-badge')).toBeVisible();
 
-    // Start race at 10x speed and verify progress advances smoothly
+    // Start race at 10x speed and toggle stereo fan audio ON *mid-playback* to verify zero hang/freeze!
     await page.getByTestId('race-speed-10').click();
     await page.getByTestId('race-play-btn').click();
-    await page.waitForTimeout(850);
-    await page.getByTestId('race-play-btn').click(); // Pause
+    await page.waitForTimeout(350);
 
-    // Toggle stereo fan audio ON and back OFF
+    // Toggle stereo fan audio ON while actively playing (previously triggered infinite Map hot-swap loop!)
     await page.getByTestId('race-audio-toggle').click();
     await expect(page.getByTestId('race-audio-toggle')).toContainText(/ON/);
+    await page.waitForTimeout(700);
+
+    // Toggle audio back OFF & pause — UI must remain completely responsive
     await page.getByTestId('race-audio-toggle').click();
+    await expect(page.getByTestId('race-audio-toggle')).not.toContainText(/ON/);
+    await page.getByTestId('race-play-btn').click(); // Pause
 
     // Switch to Memory Stress preset & verify honest OOM / stress handling
     await page.getByTestId('race-preset-select').selectOption('memory-stress-24-vs-64');
@@ -42,10 +46,14 @@ test.describe('Silicon Lab — Phase 3 Full Interactive Simulation, Race & Video
       await page.getByTestId(`sim-3d-view-${v}`).click();
     }
 
-    // Play briefly at 10x, pause, reset
+    // Play briefly at 10x, toggle audio ON mid-playback, verify responsive UI, then stop
     await page.getByTestId('sim-speed-10').click();
     await page.getByTestId('sim-play-btn').click();
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(300);
+    await page.getByTestId('sim-audio-toggle').click();
+    await expect(page.getByTestId('sim-audio-toggle')).toContainText(/ON/);
+    await page.waitForTimeout(450);
+    await page.getByTestId('sim-audio-toggle').click();
     await page.getByTestId('sim-stop-btn').click();
   });
 

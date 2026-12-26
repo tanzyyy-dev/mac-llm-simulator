@@ -258,7 +258,7 @@ export function RaceWorkspace({
     }
     lastEvARef.current = snapA.eventsUpToNow;
     lastEvBRef.current = snapB.eventsUpToNow;
-  }, [race, snapA, snapB, isPlaying]);
+  }, [race, snapA, snapB, isPlaying, simAudioMuted]);
 
   if (!race || !snapA || !snapB) return null;
 
@@ -663,7 +663,11 @@ export function RaceWorkspace({
               <button
                 type="button"
                 data-testid="race-audio-toggle"
-                onClick={() => setSimAudioMuted(!simAudioMuted)}
+                onClick={() => {
+                  const nextMuted = !simAudioMuted;
+                  audioRef.current?.setMuted(nextMuted);
+                  setSimAudioMuted(nextMuted);
+                }}
                 className={cn(
                   'inline-flex items-center gap-1 text-xs font-semibold',
                   simAudioMuted ? 'text-zinc-500' : 'text-emerald-500',

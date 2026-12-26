@@ -245,9 +245,15 @@ export class LiveAcousticController {
   private fanBus: GainNode | null = null;
   private sfxBus: GainNode | null = null;
   private voices = new Map<string, DualLayerFanVoice>();
+  private lastMachineState = new Map<
+    string,
+    { hasFan: boolean; snapshot: TelemetrySnapshot | null; isPlaying: boolean; pan: number }
+  >();
   private fanBuffersLoaded = false;
   private fanLowBuf: AudioBuffer | null = null;
   private fanHighBuf: AudioBuffer | null = null;
+  private fallbackBuf: AudioBuffer | null = null;
+  private disposed = false;
   private muted = true;
   private volume = 0.65;
 
@@ -260,10 +266,13 @@ export class LiveAcousticController {
   }
 
   public setMuted(muted: boolean): void {
+    if (this.disposed) return;
     this.muted = muted;
     if (!muted) {
       this.ensureContext();
       void this.preloadLiveAssets();
+    } else {
+      this.silenceAll();
     }
     if (this.masterGain && this.ctx) {
       this.masterGain.gain.setTargetAtTime(muted ? 0 : this.volume, this.ctx.currentTime, 0.05);
@@ -278,7 +287,7 @@ export class LiveAcousticController {
   }
 
   private ensureContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null;
+    if (this.disposed || typeof window === 'undefined') return null;
     if (!this.ctx) {
       const AudioCtx =
         window.AudioContext ||
@@ -304,7 +313,7 @@ export class LiveAcousticController {
   }
 
   private async preloadLiveAssets(): Promise<void> {
-    if (this.fanBuffersLoaded) return;
+    if (this.fanBuffersLoaded || this.disposed) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
     this.fanBuffersLoaded = true;
@@ -312,16 +321,23 @@ export class LiveAcousticController {
       loadDecodedAudio(ctx, getFanLoopAssetPath('fan_low_loop')),
       loadDecodedAudio(ctx, getFanLoopAssetPath('fan_high_loop')),
     ]);
+    if (this.disposed || this.ctx !== ctx) return;
     this.fanLowBuf = low;
     this.fanHighBuf = high;
 
-    // Hot-swap already-created voices onto real mastered fan loops if loaded after first tick
+    // Hot-swap already-created voices onto real mastered fan loops if loaded after first tick.
+    // Snapshot entries first: deleting & re-inserting keys during live Map iteration causes an infinite loop!
     if (low || high) {
-      for (const [id, oldVoice] of this.voices.entries()) {
+      const existingVoices = Array.from(this.voices.entries());
+      for (const [id, oldVoice] of existingVoices) {
         const currentPan = oldVoice.panner.pan.value;
         this.destroyVoice(oldVoice);
         this.voices.delete(id);
         this.getOrCreateVoice(id, currentPan);
+        const prev = this.lastMachineState.get(id);
+        if (prev && !this.muted) {
+          this.updateMachine(id, prev.hasFan, prev.snapshot, prev.isPlaying, prev.pan);
+        }
       }
     }
   }
@@ -348,13 +364,17 @@ export class LiveAcousticController {
       return existing;
     }
 
-    const fallback = createSmoothAirflowFallbackBuffer(ctx, 2.5);
+    const needFallback = !this.fanLowBuf || !this.fanHighBuf;
+    if (needFallback && !this.fallbackBuf) {
+      this.fallbackBuf = createSmoothAirflowFallbackBuffer(ctx, 2.5);
+    }
+
     const lowSource = ctx.createBufferSource();
-    lowSource.buffer = this.fanLowBuf ?? fallback;
+    lowSource.buffer = this.fanLowBuf ?? this.fallbackBuf!;
     lowSource.loop = true;
 
     const highSource = ctx.createBufferSource();
-    highSource.buffer = this.fanHighBuf ?? fallback;
+    highSource.buffer = this.fanHighBuf ?? this.fallbackBuf!;
     highSource.loop = true;
 
     const lowGain = ctx.createGain();
@@ -404,11 +424,25 @@ export class LiveAcousticController {
     isPlaying: boolean,
     pan = 0,
   ): void {
-    if (this.muted || !this.ctx) return;
+    this.lastMachineState.set(id, { hasFan, snapshot, isPlaying, pan });
+    if (this.disposed || this.muted || !this.ctx) return;
+
+    // Never allocate audio voices for fanless Macs (strictly silent)
+    if (!hasFan) {
+      const existing = this.voices.get(id);
+      if (existing) {
+        const now = this.ctx.currentTime;
+        existing.voiceGain.gain.setTargetAtTime(0, now, 0.06);
+        existing.lowGain.gain.setTargetAtTime(0, now, 0.06);
+        existing.highGain.gain.setTargetAtTime(0, now, 0.06);
+      }
+      return;
+    }
+
     const voice = this.getOrCreateVoice(id, pan);
     if (!voice) return;
     const now = this.ctx.currentTime;
-    if (!isPlaying || !snapshot || !hasFan) {
+    if (!isPlaying || !snapshot) {
       voice.voiceGain.gain.setTargetAtTime(0, now, 0.08);
       voice.lowGain.gain.setTargetAtTime(0, now, 0.08);
       voice.highGain.gain.setTargetAtTime(0, now, 0.08);
@@ -424,12 +458,12 @@ export class LiveAcousticController {
   }
 
   public playSfx(sfxId: SfxId, pan = 0, gainScale = 0.5): void {
-    if (this.muted) return;
+    if (this.disposed || this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.sfxBus) return;
     const sfxBus = this.sfxBus;
     void loadDecodedAudio(ctx, getSfxAssetPath(sfxId)).then((buf) => {
-      if (this.muted || !this.ctx) return;
+      if (this.disposed || this.muted || this.ctx !== ctx) return;
       if (buf) {
         scheduleBufferOneShot(ctx, sfxBus, buf, ctx.currentTime + 0.01, gainScale, pan);
       } else {
@@ -453,10 +487,13 @@ export class LiveAcousticController {
   }
 
   public dispose(): void {
+    this.disposed = true;
     for (const v of this.voices.values()) {
       this.destroyVoice(v);
     }
     this.voices.clear();
+    this.lastMachineState.clear();
+    this.fallbackBuf = null;
     if (this.ctx) {
       void this.ctx.close();
       this.ctx = null;

@@ -21,7 +21,7 @@ import {
   getStateAtTime,
   RACE_PRESETS,
 } from '@/sim';
-import { computeFanAcousticParams } from '@/audio/acousticEngine';
+import { computeFanAcousticParams, LiveAcousticController } from '@/audio/acousticEngine';
 import { buildVideoStoryboard, evaluateStoryboardAtTime } from '@/video/director';
 import { resolveVideoDimensions } from '@/video/types';
 import type { WorkloadItem } from '@/types';
@@ -380,5 +380,112 @@ describe('Phase 3 Race Mode & Video Storyboard Integrity', () => {
     expect(high.highMix).toBeGreaterThan(low.highMix);
     expect(high.gain).toBeGreaterThan(low.gain);
     expect(computeFanAcousticParams(false, 90, 4200).gain).toBe(0);
+  });
+
+  it('hot-swaps active fan voices once without infinite loop when unmuted mid-simulation', async () => {
+    let bufferSourcesCreated = 0;
+    const makeParam = (initial = 0) => ({
+      value: initial,
+      setValueAtTime: () => undefined,
+      setTargetAtTime: () => undefined,
+    });
+    const fakeAudioBuffer = {
+      duration: 2,
+      sampleRate: 48000,
+      getChannelData: () => new Float32Array(256),
+    } as unknown as AudioBuffer;
+
+    class MockAudioContext {
+      public sampleRate = 48000;
+      public currentTime = 0;
+      public state = 'running';
+      public destination = {};
+      public resume = async () => undefined;
+      public close = async () => undefined;
+      public createGain = () => ({ gain: makeParam(1), connect: () => undefined, disconnect: () => undefined });
+      public createDynamicsCompressor = () => ({
+        threshold: makeParam(-5),
+        knee: makeParam(9),
+        ratio: makeParam(10),
+        attack: makeParam(0.003),
+        release: makeParam(0.14),
+        connect: () => undefined,
+      });
+      public createBiquadFilter = () => ({
+        type: 'lowpass',
+        frequency: makeParam(2400),
+        connect: () => undefined,
+      });
+      public createStereoPanner = () => ({
+        pan: makeParam(0),
+        connect: () => undefined,
+        disconnect: () => undefined,
+      });
+      public createBuffer = () => fakeAudioBuffer;
+      public createBufferSource = () => {
+        bufferSourcesCreated += 1;
+        return {
+          buffer: null,
+          loop: false,
+          playbackRate: makeParam(1),
+          connect: () => undefined,
+          disconnect: () => undefined,
+          start: () => undefined,
+          stop: () => undefined,
+        };
+      };
+      public decodeAudioData = async () => fakeAudioBuffer;
+    }
+
+    const origWindow = (globalThis as Record<string, unknown>).window;
+    const origFetch = globalThis.fetch;
+    (globalThis as Record<string, unknown>).window = { AudioContext: MockAudioContext };
+    let resolveFetch!: () => void;
+    const fetchGate = new Promise<void>((r) => {
+      resolveFetch = r;
+    });
+    globalThis.fetch = (async () => {
+      await fetchGate;
+      return {
+        ok: true,
+        arrayBuffer: async () => new Uint8Array(128).buffer,
+      } as unknown as Response;
+    }) as typeof fetch;
+
+    try {
+      const studio = getConfig('mac-studio-current', 'm5-max-18-40', 64, 1000);
+      const tl = buildSimulationTimeline({
+        machineId: 'studio',
+        ...studio,
+        items: [makeItem('phi-4-14b', { quantization: 'mlx_4bit', backend: 'mlx' })],
+        mode: 'resident',
+        modelsById,
+        socsById,
+        benchmarks,
+        systemMemory: DEFAULT_SYSTEM_MEMORY,
+        thresholds: DEFAULT_THRESHOLDS,
+        dataVersion: metadata.lastUpdatedAt,
+        simConfig: { seed: 1, scenarioId: 'coding_agent' },
+      });
+      const midSnap = getStateAtTime(tl, tl.totalDurationSec * 0.5);
+
+      const ctrl = new LiveAcousticController();
+      // Unmute mid-playback: preloadLiveAssets starts fetching asynchronously
+      ctrl.setMuted(false);
+      // Playback tick registers voices BEFORE MP3 buffers resolve
+      ctrl.updateMachine('race-a', false, midSnap, true, -0.72); // fanless -> 0 voices created
+      ctrl.updateMachine('race-b', true, midSnap, true, 0.72); // active fan -> 1 dual-layer voice (2 sources)
+      expect(bufferSourcesCreated).toBe(2);
+
+      // Now MP3 fetch/decode resolves: must hot-swap 'race-b' ONCE (2 new sources -> total 4), never infinite loop!
+      resolveFetch();
+      await new Promise((r) => setTimeout(r, 20));
+      expect(bufferSourcesCreated).toBe(4);
+
+      ctrl.dispose();
+    } finally {
+      (globalThis as Record<string, unknown>).window = origWindow;
+      globalThis.fetch = origFetch;
+    }
   });
 });

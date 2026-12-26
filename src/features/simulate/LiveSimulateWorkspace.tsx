@@ -223,7 +223,7 @@ export function LiveSimulateWorkspace({
       if (latestEv) ctrl.playEventSfx(latestEv.type, 0);
     }
     lastEventCountRef.current = snapshot.eventsUpToNow;
-  }, [snapshot, isPlaying, timeline.macFamily.hasFan, timeline.events]);
+  }, [snapshot, isPlaying, simAudioMuted, timeline.macFamily.hasFan, timeline.events]);
 
   // Compute streamed text + active code diff + terminal log up to current step
   const activeStep = timeline.agentSteps[snapshot.activeStepIndex] ?? null;
@@ -410,7 +410,11 @@ export function LiveSimulateWorkspace({
               <button
                 type="button"
                 data-testid="sim-audio-toggle"
-                onClick={() => setSimAudioMuted(!simAudioMuted)}
+                onClick={() => {
+                  const nextMuted = !simAudioMuted;
+                  audioRef.current?.setMuted(nextMuted);
+                  setSimAudioMuted(nextMuted);
+                }}
                 className={cn(
                   'inline-flex items-center gap-1 text-xs font-semibold',
                   simAudioMuted ? 'text-zinc-500' : 'text-emerald-500',
