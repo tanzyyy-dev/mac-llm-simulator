@@ -69,7 +69,7 @@ test.describe('Silicon Lab — Phase 3 Full Interactive Simulation, Race & Video
 
     // Trigger real video export & wait for playable <video> output
     await page.getByTestId('video-export-btn').click();
-    await expect(page.getByTestId('video-export-result')).toBeVisible({ timeout: 45_000 });
+    await expect(page.getByTestId('video-export-result')).toBeVisible({ timeout: 60_000 });
     await expect(page.getByTestId('video-download-btn')).toBeVisible();
 
     const videoMeta = await page.evaluate(async () => {

@@ -1,6 +1,7 @@
-import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
+import { detectSoftwareWebGL } from '@/hooks/useEnvironment';
 import type { Currency, LandscapePoint, Locale, WorkloadSimulationResult, WorkspaceView } from '@/types';
 import type { TelemetrySnapshot } from '@/sim';
 import { MacProductViewer, type HardwareViewMode } from './MacProductViewer';
@@ -60,6 +61,7 @@ export default function SiliconWorkspace3D({
 }: SceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inViewport, setInViewport] = useState(true);
+  const softwareWebGL = useMemo(() => detectSoftwareWebGL(), []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -88,11 +90,11 @@ export default function SiliconWorkspace3D({
     <div ref={containerRef} className="h-full w-full">
       <SceneErrorBoundary onError={onWebGLError}>
         <Canvas
-          shadows
-          dpr={[1, 2]}
-          frameloop={documentVisible && inViewport ? 'always' : 'never'}
+          shadows={!softwareWebGL}
+          dpr={softwareWebGL ? 1 : [1, 2]}
+          frameloop={documentVisible && inViewport ? (softwareWebGL ? 'demand' : 'always') : 'never'}
         camera={{ position: cameraPos, fov: 34, near: 0.1, far: 50 }}
-        gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
+        gl={{ antialias: !softwareWebGL, powerPreference: 'high-performance', alpha: false }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', (e) => {
             e.preventDefault();
@@ -105,18 +107,19 @@ export default function SiliconWorkspace3D({
         <fog attach="fog" args={[bg, 8.5, 19]} />
 
         {/* Calibrated 3-Point Apple Hardware Studio Lighting */}
-        <ambientLight intensity={theme === 'dark' ? 0.55 : 1.18} />
+        <ambientLight intensity={softwareWebGL ? (theme === 'dark' ? 0.95 : 1.45) : (theme === 'dark' ? 0.55 : 1.18)} />
         <directionalLight
           position={[4.5, 7.5, 5.5]}
           intensity={theme === 'dark' ? 1.65 : 1.9}
-          castShadow
+          castShadow={!softwareWebGL}
           shadow-mapSize={[1024, 1024]}
           shadow-bias={-0.0004}
         />
         <directionalLight position={[-5, 3.5, -2.5]} intensity={0.95} color="#DBEAFE" />
         <directionalLight position={[0, 2.5, -6]} intensity={0.7} color="#E0E7FF" />
 
-        {/* 100% Procedural Multi-Softbox Studio Environment (Zero external CDN HDRI) */}
+        {/* 100% Procedural Multi-Softbox Studio Environment (Hardware GPU only; skipped on CPU SwiftShader) */}
+        {!softwareWebGL && (
         <Environment resolution={256} frames={1}>
           {/* Broad Overhead Softbox */}
           <Lightformer
@@ -154,6 +157,7 @@ export default function SiliconWorkspace3D({
             scale={[4, 4, 1]}
           />
         </Environment>
+        )}
 
         <Suspense fallback={null}>
           {view === 'mac3d' && (

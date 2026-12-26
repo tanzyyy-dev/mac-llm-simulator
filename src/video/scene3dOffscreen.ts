@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
+import { detectSoftwareWebGL } from '@/hooks/useEnvironment';
 import type { MacFamily, SocSpec } from '@/schemas';
 import type { TelemetrySnapshot } from '@/sim';
 import type {
@@ -60,13 +61,14 @@ function createBeveledBlock(
     d - safeBevel * 2,
     Math.max(0.01, radius - safeBevel),
   );
+  const softWebGL = detectSoftwareWebGL();
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth: Math.max(0.014, h - safeBevel * 2),
     bevelEnabled: true,
     bevelThickness: safeBevel,
     bevelSize: safeBevel,
-    bevelSegments: 5,
-    curveSegments: 14,
+    bevelSegments: softWebGL ? 2 : 5,
+    curveSegments: softWebGL ? 6 : 14,
   });
   geo.rotateX(Math.PI / 2);
   geo.center();
@@ -685,17 +687,23 @@ export class OffscreenVideo3DStage {
     socB?: SocSpec | null;
     storyboard?: VideoStoryboard;
   }) {
+    const softWebGL = detectSoftwareWebGL();
+    const renderW = softWebGL ? Math.max(320, Math.round((opts.width * 0.45) / 2) * 2) : opts.width;
+    const renderH = softWebGL ? Math.max(180, Math.round((opts.height * 0.45) / 2) * 2) : opts.height;
     this.canvas = document.createElement('canvas');
-    this.canvas.width = opts.width;
-    this.canvas.height = opts.height;
+    this.canvas.width = renderW;
+    this.canvas.height = renderH;
     this.isVertical = opts.aspectRatio === '9:16';
 
     const isLight = opts.background === 'silver_gallery';
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(32, opts.width / Math.max(1, opts.height), 0.1, 45);
+    this.camera = new THREE.PerspectiveCamera(32, renderW / Math.max(1, renderH), 0.1, 45);
 
     // 3-Point Apple Product Studio Lighting
-    const ambient = new THREE.AmbientLight(isLight ? 0xffffff : 0xcbd5e1, isLight ? 0.9 : 0.42);
+    const ambient = new THREE.AmbientLight(
+      isLight ? 0xffffff : 0xcbd5e1,
+      softWebGL ? (isLight ? 1.35 : 0.95) : (isLight ? 0.9 : 0.42),
+    );
     const key = new THREE.DirectionalLight(0xffffff, 2.35);
     key.position.set(4.5, 7.5, 5.2);
     const fill = new THREE.DirectionalLight(0xbfdbfe, 1.15);
@@ -923,19 +931,21 @@ export class OffscreenVideo3DStage {
     try {
       this.renderer = new THREE.WebGLRenderer({
         canvas: this.canvas,
-        antialias: true,
+        antialias: !softWebGL,
         alpha: true,
         preserveDrawingBuffer: true,
         powerPreference: 'high-performance',
       });
-      this.renderer.setSize(opts.width, opts.height, false);
+      this.renderer.setSize(renderW, renderH, false);
       this.renderer.setPixelRatio(1);
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = isLight ? 1.08 : 1.18;
 
-      // Bake multi-softbox studio reflections offline (zero external HDRI!)
-      this.envRT = createStudioEnvironmentMap(this.renderer, isLight);
-      this.scene.environment = this.envRT.texture;
+      // Bake multi-softbox studio reflections offline on hardware GPUs (skip heavy PMREM convolution on CPU SwiftShader)
+      if (!softWebGL) {
+        this.envRT = createStudioEnvironmentMap(this.renderer, isLight);
+        this.scene.environment = this.envRT.texture;
+      }
     } catch {
       this.renderer = null;
     }

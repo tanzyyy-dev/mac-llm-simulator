@@ -8,6 +8,7 @@ import {
   WebMOutputFormat,
 } from 'mediabunny';
 import { renderOfflineSoundtrack } from '@/audio/acousticEngine';
+import { detectSoftwareWebGL } from '@/hooks/useEnvironment';
 import { getStateAtTime } from '@/sim';
 import { detectVideoCapabilities } from './capabilities';
 import { evaluateStoryboardAtTime } from './director';
@@ -152,10 +153,12 @@ export async function exportSimulationVideo(
 
       const output = new Output({ format, target });
       const bitrateBps = Math.max(1_500_000, Math.round(settings.bitrateMbps * 1_000_000));
+      const useRealtimeLatency = detectSoftwareWebGL() || videoCodec === 'av1';
       const videoSource = new CanvasSource(compositeCanvas, {
         codec: videoCodec,
         quality: new Quality({ bitrate: bitrateBps, bitrateMode: 'variable' }),
         keyFrameInterval: 2,
+        latencyMode: useRealtimeLatency ? 'realtime' : 'quality',
       });
       output.addVideoTrack(videoSource, { frameRate: fps });
 
