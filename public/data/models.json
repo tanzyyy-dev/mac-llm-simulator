@@ -1,16 +1,23 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-28",
   "models": [
     {
       "id": "qwen3-8b",
       "name": "Qwen3 8B",
       "shortName": "Qwen3 8B",
+      "modelFamily": "Qwen3",
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-04",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
       ],
       "tasks": [
         "chat",
@@ -51,26 +58,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Runs comfortably on 16GB Macs in 4-bit (~5.6 GB memory per Apple MLX M5 research). Native context 40,960 tokens in config.json (131K with YaRN).",
-      "appleSiliconNotesJa": "Apple公式MLX M5検証で4-bit約5.6 GB消費と報告。16GB搭載Macでも快適に動作します（config.jsonネイティブ上限40,960トークン、YaRN適用で131K）。",
-      "description": "Compact dense reasoning & multilingual LLM with strong Japanese/English quality for 16GB+ Macs.",
-      "descriptionJa": "16GB以上のMacで軽快に動作する、日本語・推論性能に優れた8Bクラスのデンスモデル。",
-      "huggingfaceRepo": "Qwen/Qwen3-8B",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
-        "sourceName": "Hugging Face — Qwen/Qwen3-8B",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Qwen3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -88,17 +75,38 @@
         "japaneseUtility": 9,
         "documentation": 5,
         "rationale": "Verified in Apple ML Research M5 MLX benchmark (5.61 GB memory); widely used 8B multilingual baseline."
+      },
+      "appleSiliconNotes": "Runs comfortably on 16GB Macs in 4-bit (~5.6 GB memory per Apple MLX M5 research). Native context 40,960 tokens in config.json (131K with YaRN).",
+      "appleSiliconNotesJa": "Apple公式MLX M5検証で4-bit約5.6 GB消費と報告。16GB搭載Macでも快適に動作します（config.jsonネイティブ上限40,960トークン、YaRN適用で131K）。",
+      "description": "Compact dense reasoning & multilingual LLM with strong Japanese/English quality for 16GB+ Macs.",
+      "descriptionJa": "16GB以上のMacで軽快に動作する、日本語・推論性能に優れた8Bクラスのデンスモデル。",
+      "huggingfaceRepo": "Qwen/Qwen3-8B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
+        "sourceName": "Hugging Face — Qwen/Qwen3-8B",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "qwen3-30b-a3b",
       "name": "Qwen3 30B-A3B (MoE)",
       "shortName": "Qwen3 30B-A3B",
+      "modelFamily": "Qwen3",
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-04",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
       ],
       "tasks": [
         "chat",
@@ -138,27 +146,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "All 30.5B weights reside in unified memory (~17.3 GB in 4-bit MLX per Apple ML Research), while only 3.3B active params stream per token. Native context 40,960 tokens.",
-      "appleSiliconNotesJa": "Apple公式MLX M5検証で4-bit約17.3 GB消費と報告。全30.5Bをメモリ保持しつつ3.3Bのみ稼働するMoE構造で、24GB〜32GB以上のMacで高速動作します（ネイティブ40,960トークン）。",
-      "description": "Sparse Mixture-of-Experts LLM combining 30B knowledge capacity with 3B-class decode speed.",
-      "descriptionJa": "30Bクラスの知識量と3Bクラスの生成速度を両立するスパースMoEモデル。Apple Siliconとの相性が抜群。",
-      "huggingfaceRepo": "Qwen/Qwen3-30B-A3B",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
-        "sourceName": "Hugging Face — Qwen/Qwen3-30B-A3B",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Qwen3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding",
-        "agent"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -175,17 +162,37 @@
         "japaneseUtility": 9,
         "documentation": 5,
         "rationale": "Verified in Apple ML Research M5 MLX benchmark (17.31 GB memory); flagship 24–32GB sparse MoE workhorse."
+      },
+      "appleSiliconNotes": "All 30.5B weights reside in unified memory (~17.3 GB in 4-bit MLX per Apple ML Research), while only 3.3B active params stream per token. Native context 40,960 tokens.",
+      "appleSiliconNotesJa": "Apple公式MLX M5検証で4-bit約17.3 GB消費と報告。全30.5Bをメモリ保持しつつ3.3Bのみ稼働するMoE構造で、24GB〜32GB以上のMacで高速動作します（ネイティブ40,960トークン）。",
+      "description": "Sparse Mixture-of-Experts LLM combining 30B knowledge capacity with 3B-class decode speed.",
+      "descriptionJa": "30Bクラスの知識量と3Bクラスの生成速度を両立するスパースMoEモデル。Apple Siliconとの相性が抜群。",
+      "huggingfaceRepo": "Qwen/Qwen3-30B-A3B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+        "sourceName": "Hugging Face — Qwen/Qwen3-30B-A3B",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "qwen3-32b",
       "name": "Qwen3 32B",
       "shortName": "Qwen3 32B",
+      "modelFamily": "Qwen3",
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-04",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
       ],
       "tasks": [
         "coding",
@@ -225,26 +232,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Sweet-spot dense coding model for 36GB–64GB M4/M5 Pro & Max Macs (native 40,960 context in config.json; 131K with YaRN).",
-      "appleSiliconNotesJa": "36GB〜64GBのM4/M5 Pro・Max搭載Macにおけるローカルコーディングの定番デンスモデル（ネイティブ上限40,960トークン）。",
-      "description": "High-accuracy 32B dense model favored for local software engineering, reasoning, and bilingual analysis.",
-      "descriptionJa": "高精度なローカルコーディング・推論で広く利用される32BクラスのデンスLLM。",
-      "huggingfaceRepo": "Qwen/Qwen3-32B",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-32B",
-        "sourceName": "Hugging Face — Qwen/Qwen3-32B",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Qwen3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -261,17 +248,37 @@
         "japaneseUtility": 9,
         "documentation": 5,
         "rationale": "Popular dense 32B coding and multilingual model across mlx-lm, llama.cpp, and Ollama."
+      },
+      "appleSiliconNotes": "Sweet-spot dense coding model for 36GB–64GB M4/M5 Pro & Max Macs (native 40,960 context in config.json; 131K with YaRN).",
+      "appleSiliconNotesJa": "36GB〜64GBのM4/M5 Pro・Max搭載Macにおけるローカルコーディングの定番デンスモデル（ネイティブ上限40,960トークン）。",
+      "description": "High-accuracy 32B dense model favored for local software engineering, reasoning, and bilingual analysis.",
+      "descriptionJa": "高精度なローカルコーディング・推論で広く利用される32BクラスのデンスLLM。",
+      "huggingfaceRepo": "Qwen/Qwen3-32B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-32B",
+        "sourceName": "Hugging Face — Qwen/Qwen3-32B",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "phi-4-14b",
       "name": "Phi-4 14B",
       "shortName": "Phi-4 14B",
+      "modelFamily": "Phi-4",
       "developer": "Microsoft",
       "releaseDate": "2024-12",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
       ],
       "tasks": [
         "reasoning",
@@ -310,26 +317,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Fits well in 16GB–24GB Macs at 4-bit (~8.4 GiB weights) with strong STEM performance.",
-      "appleSiliconNotesJa": "4-bit量子化で約8.4 GiBに収まり、16GB〜24GBのMacで高い数学・推論性能を発揮。",
-      "description": "Compact 14.7B dense STEM and reasoning model trained on curated synthetic and academic datasets.",
-      "descriptionJa": "数学・論理推論に特化したコンパクトな14.7Bデンスモデル（MITライセンス）。",
-      "huggingfaceRepo": "microsoft/phi-4",
-      "license": "MIT",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
-        "sourceName": "Hugging Face — microsoft/phi-4",
-        "retrievedAt": "2026-12-25",
-        "license": "MIT",
-        "confidence": "official"
-      },
-      "modelFamily": "Phi-4",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -346,17 +333,38 @@
         "japaneseUtility": 5,
         "documentation": 5,
         "rationale": "Compact MIT-licensed 14.7B STEM/reasoning baseline for 16–24GB Macs."
+      },
+      "appleSiliconNotes": "Fits well in 16GB–24GB Macs at 4-bit (~8.4 GiB weights) with strong STEM performance.",
+      "appleSiliconNotesJa": "4-bit量子化で約8.4 GiBに収まり、16GB〜24GBのMacで高い数学・推論性能を発揮。",
+      "description": "Compact 14.7B dense STEM and reasoning model trained on curated synthetic and academic datasets.",
+      "descriptionJa": "数学・論理推論に特化したコンパクトな14.7Bデンスモデル（MITライセンス）。",
+      "huggingfaceRepo": "microsoft/phi-4",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "sourceName": "Hugging Face — microsoft/phi-4",
+        "retrievedAt": "2026-12-28",
+        "license": "MIT",
+        "confidence": "official"
       }
     },
     {
       "id": "gpt-oss-20b",
       "name": "gpt-oss-20b (MoE)",
       "shortName": "gpt-oss-20b",
+      "modelFamily": "gpt-oss",
       "developer": "OpenAI",
       "releaseDate": "2025-08",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
       ],
       "tasks": [
         "chat",
@@ -394,27 +402,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Designed for 16GB–24GB+ consumer systems in MXFP4/4-bit (~12 GiB weights) with fast 3.6B active decode.",
-      "appleSiliconNotesJa": "4-bit（MXFP4相当）で約12 GiBに収まり、3.6Bアクティブの高速推論が可能なOpenAI公開MoEモデル。",
-      "description": "Open-weight reasoning MoE model from OpenAI optimized for laptop and desktop local inference.",
-      "descriptionJa": "ノートPCやデスクトップでのローカル実行を見据えて設計されたOpenAI製オープンウェイトMoEモデル。",
-      "huggingfaceRepo": "openai/gpt-oss-20b",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
-        "sourceName": "Hugging Face — openai/gpt-oss-20b",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "gpt-oss",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding",
-        "agent"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -431,17 +418,38 @@
         "japaneseUtility": 7,
         "documentation": 5,
         "rationale": "Verified in Apple ML Research M5 MLX paper (12.08 GB memory, MXFP4/4-bit) with strong agentic tool use."
+      },
+      "appleSiliconNotes": "Designed for 16GB–24GB+ consumer systems in MXFP4/4-bit (~12 GiB weights) with fast 3.6B active decode.",
+      "appleSiliconNotesJa": "4-bit（MXFP4相当）で約12 GiBに収まり、3.6Bアクティブの高速推論が可能なOpenAI公開MoEモデル。",
+      "description": "Open-weight reasoning MoE model from OpenAI optimized for laptop and desktop local inference.",
+      "descriptionJa": "ノートPCやデスクトップでのローカル実行を見据えて設計されたOpenAI製オープンウェイトMoEモデル。",
+      "huggingfaceRepo": "openai/gpt-oss-20b",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
+        "sourceName": "Hugging Face — openai/gpt-oss-20b",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "gpt-oss-120b",
       "name": "gpt-oss-120b (MoE)",
       "shortName": "gpt-oss-120b",
+      "modelFamily": "gpt-oss",
       "developer": "OpenAI",
       "releaseDate": "2025-08",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding",
+        "agent"
       ],
       "tasks": [
         "reasoning",
@@ -478,27 +486,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Requires ~63–68 GiB for all 117B weights at 4-bit (needs 96GB–128GB+ Mac), but streams only 5.1B active params per token.",
-      "appleSiliconNotesJa": "全117Bウェイトの保持に4-bitで約63〜68 GiB（96GB〜128GB以上のMac推奨）を要するが、アクティブ5.1Bにより極めて高速。",
-      "description": "High-capacity 117B MoE reasoning model that delivers fast local decode on 96GB/128GB Apple Silicon.",
-      "descriptionJa": "96GB/128GB搭載Macで実用速度のローカルフロンティア推論を実現する117B MoEモデル。",
-      "huggingfaceRepo": "openai/gpt-oss-120b",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
-        "sourceName": "Hugging Face — openai/gpt-oss-120b",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "gpt-oss",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding",
-        "agent"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -515,17 +502,36 @@
         "japaneseUtility": 7,
         "documentation": 5,
         "rationale": "Apache-2.0 117B-A5.1B sparse MoE ideal for 96–128GB Mac Studio/MacBook Pro."
+      },
+      "appleSiliconNotes": "Requires ~63–68 GiB for all 117B weights at 4-bit (needs 96GB–128GB+ Mac), but streams only 5.1B active params per token.",
+      "appleSiliconNotesJa": "全117Bウェイトの保持に4-bitで約63〜68 GiB（96GB〜128GB以上のMac推奨）を要するが、アクティブ5.1Bにより極めて高速。",
+      "description": "High-capacity 117B MoE reasoning model that delivers fast local decode on 96GB/128GB Apple Silicon.",
+      "descriptionJa": "96GB/128GB搭載Macで実用速度のローカルフロンティア推論を実現する117B MoEモデル。",
+      "huggingfaceRepo": "openai/gpt-oss-120b",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
+        "sourceName": "Hugging Face — openai/gpt-oss-120b",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "llama-3.3-70b",
       "name": "Llama 3.3 70B Instruct",
       "shortName": "Llama 3.3 70B",
+      "modelFamily": "Llama 3.3",
       "developer": "Meta",
       "releaseDate": "2024-12",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "coding"
       ],
       "tasks": [
         "chat",
@@ -564,25 +570,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Widely benchmarked 70B dense reference; requires 64GB+ (recommended 96GB/128GB) and high memory bandwidth (Max/Ultra).",
-      "appleSiliconNotesJa": "豊富な実測ベンチマークが存在する70Bデンス基準モデル。64GB以上（推奨96/128GB）およびMax/Ultra帯域が必須。",
-      "description": "Well-benchmarked 70B dense multilingual instruction model serving as a standard Apple Silicon memory-bandwidth benchmark.",
-      "descriptionJa": "Apple Siliconのメモリ帯域幅ベンチマーク基準としても広く用いられる70Bクラスの定番デンスLLM。",
-      "huggingfaceRepo": "meta-llama/Llama-3.3-70B-Instruct",
-      "license": "Llama 3.3 Community License",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
-        "sourceName": "Hugging Face — meta-llama/Llama-3.3-70B-Instruct",
-        "retrievedAt": "2026-12-25",
-        "license": "Llama 3.3 Community License",
-        "confidence": "official"
-      },
-      "modelFamily": "Llama 3.3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "coding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -599,17 +586,37 @@
         "japaneseUtility": 5,
         "documentation": 5,
         "rationale": "Reference dense 70B architecture useful for 64GB+ bandwidth benchmarking."
+      },
+      "appleSiliconNotes": "Widely benchmarked 70B dense reference; requires 64GB+ (recommended 96GB/128GB) and high memory bandwidth (Max/Ultra).",
+      "appleSiliconNotesJa": "豊富な実測ベンチマークが存在する70Bデンス基準モデル。64GB以上（推奨96/128GB）およびMax/Ultra帯域が必須。",
+      "description": "Well-benchmarked 70B dense multilingual instruction model serving as a standard Apple Silicon memory-bandwidth benchmark.",
+      "descriptionJa": "Apple Siliconのメモリ帯域幅ベンチマーク基準としても広く用いられる70Bクラスの定番デンスLLM。",
+      "huggingfaceRepo": "meta-llama/Llama-3.3-70B-Instruct",
+      "license": "Llama 3.3 Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+        "sourceName": "Hugging Face — meta-llama/Llama-3.3-70B-Instruct",
+        "retrievedAt": "2026-12-28",
+        "license": "Llama 3.3 Community License",
+        "confidence": "official"
       }
     },
     {
       "id": "deepseek-r1-671b",
       "name": "DeepSeek-R1 (671B-A37B MoE/MLA)",
       "shortName": "DeepSeek-R1 671B",
+      "modelFamily": "DeepSeek-R1",
       "developer": "DeepSeek",
       "releaseDate": "2025-01",
+      "deploymentType": "local",
       "primaryCategory": "language",
       "categories": [
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "coding"
       ],
       "tasks": [
         "deep-reasoning",
@@ -648,26 +655,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Requires 512GB Mac Studio (M3 Ultra / M5 Ultra) at 4-bit (~360–385 GiB weights), or 256GB at aggressive 2-bit IQ2_XXS. Multi-head Latent Attention (MLA) keeps KV cache remarkably compact.",
-      "appleSiliconNotesJa": "4-bit実行には約360〜385 GiB（512GB Mac Studio M3/M5 Ultra）が必要。MLA構造によりKVキャッシュは極めて省メモリ。",
-      "description": "Frontier 671B MoE reasoning model utilizing Multi-head Latent Attention (MLA); signature workload for 512GB Mac Studio Ultra.",
-      "descriptionJa": "MLA採用の671Bフロンティア推論モデル。512GB Mac Studio Ultraの真価を測る代表的ワークロード。",
-      "huggingfaceRepo": "deepseek-ai/DeepSeek-R1",
-      "license": "MIT",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
-        "sourceName": "Hugging Face — deepseek-ai/DeepSeek-R1",
-        "retrievedAt": "2026-12-25",
-        "license": "MIT",
-        "confidence": "official"
-      },
-      "modelFamily": "DeepSeek-R1",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "coding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -684,18 +671,38 @@
         "japaneseUtility": 8,
         "documentation": 5,
         "rationale": "Canonical 671B MLA MoE stress test for 512GB M3/M5 Ultra Mac Studio."
+      },
+      "appleSiliconNotes": "Requires 512GB Mac Studio (M3 Ultra / M5 Ultra) at 4-bit (~360–385 GiB weights), or 256GB at aggressive 2-bit IQ2_XXS. Multi-head Latent Attention (MLA) keeps KV cache remarkably compact.",
+      "appleSiliconNotesJa": "4-bit実行には約360〜385 GiB（512GB Mac Studio M3/M5 Ultra）が必要。MLA構造によりKVキャッシュは極めて省メモリ。",
+      "description": "Frontier 671B MoE reasoning model utilizing Multi-head Latent Attention (MLA); signature workload for 512GB Mac Studio Ultra.",
+      "descriptionJa": "MLA採用の671Bフロンティア推論モデル。512GB Mac Studio Ultraの真価を測る代表的ワークロード。",
+      "huggingfaceRepo": "deepseek-ai/DeepSeek-R1",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+        "sourceName": "Hugging Face — deepseek-ai/DeepSeek-R1",
+        "retrievedAt": "2026-12-28",
+        "license": "MIT",
+        "confidence": "official"
       }
     },
     {
       "id": "gemma-3-27b-it",
       "name": "Gemma 3 27B IT (Multimodal)",
       "shortName": "Gemma 3 27B",
+      "modelFamily": "Gemma 3",
       "developer": "Google",
       "releaseDate": "2025-03",
+      "deploymentType": "local",
       "primaryCategory": "vision_multimodal",
       "categories": [
         "vision_multimodal",
         "language"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "vlm",
+        "document_parsing"
       ],
       "tasks": [
         "vision-qa",
@@ -736,26 +743,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Integrated SigLIP vision encoder (~0.85 GiB FP16) + 27B language backbone; runs smoothly on 32GB–48GB+ Macs.",
-      "appleSiliconNotesJa": "SigLIP視覚エンコーダ（FP16約0.85 GiB）を統合。32GB〜48GB以上のMacでテキスト＋画像理解が安定動作。",
-      "description": "Multimodal text & vision model with 128K context and strong multilingual document understanding.",
-      "descriptionJa": "128Kコンテキストと高い多言語・画像文書理解を備えた27Bマルチモーダルモデル。",
-      "huggingfaceRepo": "google/gemma-3-27b-it",
-      "license": "Gemma Terms of Use",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/google/gemma-3-27b-it",
-        "sourceName": "Hugging Face — google/gemma-3-27b-it",
-        "retrievedAt": "2026-12-25",
-        "license": "Gemma Terms of Use",
-        "confidence": "official"
-      },
-      "modelFamily": "Gemma 3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "vlm",
-        "document_parsing"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -772,19 +759,40 @@
         "japaneseUtility": 7,
         "documentation": 5,
         "rationale": "Mature single-machine 27B multimodal VLM with wide MLX/llama.cpp support."
+      },
+      "appleSiliconNotes": "Integrated SigLIP vision encoder (~0.85 GiB FP16) + 27B language backbone; runs smoothly on 32GB–48GB+ Macs.",
+      "appleSiliconNotesJa": "SigLIP視覚エンコーダ（FP16約0.85 GiB）を統合。32GB〜48GB以上のMacでテキスト＋画像理解が安定動作。",
+      "description": "Multimodal text & vision model with 128K context and strong multilingual document understanding.",
+      "descriptionJa": "128Kコンテキストと高い多言語・画像文書理解を備えた27Bマルチモーダルモデル。",
+      "huggingfaceRepo": "google/gemma-3-27b-it",
+      "license": "Gemma Terms of Use",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/google/gemma-3-27b-it",
+        "sourceName": "Hugging Face — google/gemma-3-27b-it",
+        "retrievedAt": "2026-12-28",
+        "license": "Gemma Terms of Use",
+        "confidence": "official"
       }
     },
     {
       "id": "gemma-4-31b-it",
       "name": "Gemma 4 31B Multimodal",
       "shortName": "Gemma 4 31B",
+      "modelFamily": "Gemma 4",
       "developer": "Google",
       "releaseDate": "2026-04",
+      "deploymentType": "local",
       "primaryCategory": "vision_multimodal",
       "categories": [
         "vision_multimodal",
         "language",
         "audio_speech"
+      ],
+      "capabilityTags": [
+        "general_llm",
+        "reasoning",
+        "vlm",
+        "document_parsing"
       ],
       "tasks": [
         "vision-qa",
@@ -824,28 +832,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Apache-2.0 native multimodal (text, vision, audio) model verified via google/gemma-4-31B-it config.json (60 layers, head_dim=256, 256K max context).",
-      "appleSiliconNotesJa": "google/gemma-4-31B-itのconfig.jsonで確認済みのApache-2.0ネイティブマルチモーダルモデル（60層・head_dim=256・最大262Kコンテキスト）。",
-      "description": "Next-generation Apache-2.0 multimodal Gemma model supporting text, image, and audio understanding locally.",
-      "descriptionJa": "Apache-2.0ライセンスで提供される次世代Gemma 4ネイティブマルチモーダルモデル。",
-      "huggingfaceRepo": "google/gemma-4-31B-it",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it",
-        "sourceName": "Hugging Face — google/gemma-4-31B-it",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official",
-        "notes": "Verified directly against live Hugging Face config.json (num_hidden_layers=60, hidden_size=5376, num_key_value_heads=16, head_dim=256, max_position_embeddings=262144)."
-      },
-      "modelFamily": "Gemma 4",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "general_llm",
-        "reasoning",
-        "vlm",
-        "document_parsing"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -862,18 +848,39 @@
         "japaneseUtility": 8,
         "documentation": 5,
         "rationale": "Apache-2.0 31B multimodal successor to Gemma 3 with 256K context and native mlx-vlm/llama.cpp support."
+      },
+      "appleSiliconNotes": "Apache-2.0 native multimodal (text, vision, audio) model verified via google/gemma-4-31B-it config.json (60 layers, head_dim=256, 256K max context).",
+      "appleSiliconNotesJa": "google/gemma-4-31B-itのconfig.jsonで確認済みのApache-2.0ネイティブマルチモーダルモデル（60層・head_dim=256・最大262Kコンテキスト）。",
+      "description": "Next-generation Apache-2.0 multimodal Gemma model supporting text, image, and audio understanding locally.",
+      "descriptionJa": "Apache-2.0ライセンスで提供される次世代Gemma 4ネイティブマルチモーダルモデル。",
+      "huggingfaceRepo": "google/gemma-4-31B-it",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it",
+        "sourceName": "Hugging Face — google/gemma-4-31B-it",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official",
+        "notes": "Verified directly against live Hugging Face config.json (num_hidden_layers=60, hidden_size=5376, num_key_value_heads=16, head_dim=256, max_position_embeddings=262144)."
       }
     },
     {
       "id": "qwen2.5-vl-7b",
       "name": "Qwen2.5-VL 7B Instruct",
       "shortName": "Qwen2.5-VL 7B",
+      "modelFamily": "Qwen2.5-VL",
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-01",
+      "deploymentType": "local",
       "primaryCategory": "vision_multimodal",
       "categories": [
         "vision_multimodal",
         "language"
+      ],
+      "capabilityTags": [
+        "vlm",
+        "ocr",
+        "document_parsing"
       ],
       "tasks": [
         "ocr",
@@ -912,26 +919,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Excellent OCR, chart reading, and GUI grounding on 16GB+ Macs via mlx-vlm.",
-      "appleSiliconNotesJa": "mlx-vlm経由で16GB以上のMacでも動作する高精度OCR・UI認識・図表解析向けVLM。",
-      "description": "Dynamic-resolution vision-language model specialized in OCR, diagrams, and screen understanding.",
-      "descriptionJa": "動的解像度に対応し、OCR・図表解析・画面理解に強い7BクラスVLM。",
-      "huggingfaceRepo": "Qwen/Qwen2.5-VL-7B-Instruct",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
-        "sourceName": "Hugging Face — Qwen/Qwen2.5-VL-7B-Instruct",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Qwen2.5-VL",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "vlm",
-        "ocr",
-        "document_parsing"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -948,18 +935,39 @@
         "japaneseUtility": 8,
         "documentation": 5,
         "rationale": "Lightweight 8.3B VLM suitable for 16GB Macs."
+      },
+      "appleSiliconNotes": "Excellent OCR, chart reading, and GUI grounding on 16GB+ Macs via mlx-vlm.",
+      "appleSiliconNotesJa": "mlx-vlm経由で16GB以上のMacでも動作する高精度OCR・UI認識・図表解析向けVLM。",
+      "description": "Dynamic-resolution vision-language model specialized in OCR, diagrams, and screen understanding.",
+      "descriptionJa": "動的解像度に対応し、OCR・図表解析・画面理解に強い7BクラスVLM。",
+      "huggingfaceRepo": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+        "sourceName": "Hugging Face — Qwen/Qwen2.5-VL-7B-Instruct",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "qwen3-vl-32b",
       "name": "Qwen3-VL 32B Instruct",
       "shortName": "Qwen3-VL 32B",
+      "modelFamily": "Qwen3-VL",
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-10",
+      "deploymentType": "local",
       "primaryCategory": "vision_multimodal",
       "categories": [
         "vision_multimodal",
         "language"
+      ],
+      "capabilityTags": [
+        "vlm",
+        "ocr",
+        "document_parsing",
+        "reasoning"
       ],
       "tasks": [
         "vision-qa",
@@ -996,27 +1004,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "High-accuracy multimodal flagship verified via Qwen/Qwen3-VL-32B-Instruct config.json (64 layers, 262K max context).",
-      "appleSiliconNotesJa": "Qwen/Qwen3-VL-32B-Instructのconfig.jsonで確認済みの高精度マルチモーダル上位モデル（48GB〜64GB以上推奨）。",
-      "description": "High-precision 32B vision-language model for complex document workflows and multimodal coding.",
-      "descriptionJa": "複雑なドキュメント解析や画面からのコード生成に適した32Bクラスの高性能VLM。",
-      "huggingfaceRepo": "Qwen/Qwen3-VL-32B-Instruct",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct",
-        "sourceName": "Hugging Face — Qwen/Qwen3-VL-32B-Instruct",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Qwen3-VL",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "vlm",
-        "ocr",
-        "document_parsing",
-        "reasoning"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1033,16 +1020,34 @@
         "japaneseUtility": 9,
         "documentation": 5,
         "rationale": "High-accuracy multilingual VLM and OCR backbone (also used truncated inside MiniMax H3)."
+      },
+      "appleSiliconNotes": "High-accuracy multimodal flagship verified via Qwen/Qwen3-VL-32B-Instruct config.json (64 layers, 262K max context).",
+      "appleSiliconNotesJa": "Qwen/Qwen3-VL-32B-Instructのconfig.jsonで確認済みの高精度マルチモーダル上位モデル（48GB〜64GB以上推奨）。",
+      "description": "High-precision 32B vision-language model for complex document workflows and multimodal coding.",
+      "descriptionJa": "複雑なドキュメント解析や画面からのコード生成に適した32Bクラスの高性能VLM。",
+      "huggingfaceRepo": "Qwen/Qwen3-VL-32B-Instruct",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct",
+        "sourceName": "Hugging Face — Qwen/Qwen3-VL-32B-Instruct",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "flux-1-schnell",
       "name": "FLUX.1 [schnell]",
       "shortName": "FLUX.1 schnell",
+      "modelFamily": "FLUX.1",
       "developer": "Black Forest Labs",
       "releaseDate": "2024-08",
+      "deploymentType": "local",
       "primaryCategory": "image_generation",
       "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
         "image_generation"
       ],
       "tasks": [
@@ -1056,6 +1061,7 @@
       "activeParamsB": 12,
       "auxiliaryWeightsGiBFp16": 9.8,
       "imageConfig": {
+        "subtype": "generation",
         "defaultWidth": 1024,
         "defaultHeight": 1024,
         "defaultSteps": 4,
@@ -1078,24 +1084,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Includes 12B DiT + T5-XXL (4.7B) + CLIP-L + VAE (~12–14 GiB in 4-bit MLX / mflux; ~24–28 GiB in BF16). 4 steps deliver fast iteration.",
-      "appleSiliconNotesJa": "12B DiT＋T5-XXL＋CLIP＋VAE構成。MLX（mflux）4-bitで約12〜14 GiBに収まり4ステップで高速生成可能。",
-      "description": "4-step distilled Apache-2.0 Diffusion Transformer for rapid local 1024px image generation with crisp text.",
-      "descriptionJa": "わずか4ステップで高品質な1024px画像をローカル生成できるApache-2.0の高速DiTモデル。",
-      "huggingfaceRepo": "black-forest-labs/FLUX.1-schnell",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
-        "sourceName": "Hugging Face — black-forest-labs/FLUX.1-schnell & mflux",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "FLUX.1",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "image_generation"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1113,16 +1101,34 @@
         "japaneseUtility": 6,
         "documentation": 5,
         "rationale": "Apache-2.0 4-step distilled DiT image generator with mature mflux 4-bit/8-bit Apple Silicon support."
+      },
+      "appleSiliconNotes": "Includes 12B DiT + T5-XXL (4.7B) + CLIP-L + VAE (~12–14 GiB in 4-bit MLX / mflux; ~24–28 GiB in BF16). 4 steps deliver fast iteration.",
+      "appleSiliconNotesJa": "12B DiT＋T5-XXL＋CLIP＋VAE構成。MLX（mflux）4-bitで約12〜14 GiBに収まり4ステップで高速生成可能。",
+      "description": "4-step distilled Apache-2.0 Diffusion Transformer for rapid local 1024px image generation with crisp text.",
+      "descriptionJa": "わずか4ステップで高品質な1024px画像をローカル生成できるApache-2.0の高速DiTモデル。",
+      "huggingfaceRepo": "black-forest-labs/FLUX.1-schnell",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "sourceName": "Hugging Face — black-forest-labs/FLUX.1-schnell & mflux",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "flux-1-dev",
       "name": "FLUX.1 [dev]",
       "shortName": "FLUX.1 dev",
+      "modelFamily": "FLUX.1",
       "developer": "Black Forest Labs",
       "releaseDate": "2024-08",
+      "deploymentType": "local",
       "primaryCategory": "image_generation",
       "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
         "image_generation"
       ],
       "tasks": [
@@ -1136,6 +1142,7 @@
       "activeParamsB": 12,
       "auxiliaryWeightsGiBFp16": 9.8,
       "imageConfig": {
+        "subtype": "generation",
         "defaultWidth": 1024,
         "defaultHeight": 1024,
         "defaultSteps": 24,
@@ -1158,24 +1165,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Guidance-distilled 12B DiT requiring 20–28 steps (~30–45s on M4/M5 Max at 1024x1024 via mflux). Non-commercial weights license.",
-      "appleSiliconNotesJa": "20〜28ステップの高品質生成向け（mflux / M4・M5 Maxで1024px約30〜45秒）。ウェイトは非商用ライセンス。",
-      "description": "High-fidelity 12B open-weight image generation backbone with rich LoRA and ControlNet ecosystem.",
-      "descriptionJa": "高精細な表現とLoRA互換性でローカル画像生成の標準となった12B DiTモデル。",
-      "huggingfaceRepo": "black-forest-labs/FLUX.1-dev",
-      "license": "FLUX.1-dev Non-Commercial License",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
-        "sourceName": "Hugging Face — black-forest-labs/FLUX.1-dev",
-        "retrievedAt": "2026-12-25",
-        "license": "FLUX.1-dev Non-Commercial License",
-        "confidence": "official"
-      },
-      "modelFamily": "FLUX.1",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "image_generation"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1192,16 +1181,34 @@
         "japaneseUtility": 6,
         "documentation": 5,
         "rationale": "Referenced in Apple ML Research M5 post; standard 20-step 12B DiT reference."
+      },
+      "appleSiliconNotes": "Guidance-distilled 12B DiT requiring 20–28 steps (~30–45s on M4/M5 Max at 1024x1024 via mflux). Non-commercial weights license.",
+      "appleSiliconNotesJa": "20〜28ステップの高品質生成向け（mflux / M4・M5 Maxで1024px約30〜45秒）。ウェイトは非商用ライセンス。",
+      "description": "High-fidelity 12B open-weight image generation backbone with rich LoRA and ControlNet ecosystem.",
+      "descriptionJa": "高精細な表現とLoRA互換性でローカル画像生成の標準となった12B DiTモデル。",
+      "huggingfaceRepo": "black-forest-labs/FLUX.1-dev",
+      "license": "FLUX.1-dev Non-Commercial License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+        "sourceName": "Hugging Face — black-forest-labs/FLUX.1-dev",
+        "retrievedAt": "2026-12-28",
+        "license": "FLUX.1-dev Non-Commercial License",
+        "confidence": "official"
       }
     },
     {
       "id": "sdxl-base-1.0",
       "name": "Stable Diffusion XL 1.0",
       "shortName": "SDXL 1.0",
+      "modelFamily": "Stable Diffusion XL",
       "developer": "Stability AI",
       "releaseDate": "2023-07",
+      "deploymentType": "local",
       "primaryCategory": "image_generation",
       "categories": [
+        "image_generation"
+      ],
+      "capabilityTags": [
         "image_generation"
       ],
       "tasks": [
@@ -1215,6 +1222,7 @@
       "activeParamsB": 2.6,
       "auxiliaryWeightsGiBFp16": 1.9,
       "imageConfig": {
+        "subtype": "generation",
         "defaultWidth": 1024,
         "defaultHeight": 1024,
         "defaultSteps": 25,
@@ -1236,24 +1244,6 @@
       ],
       "defaultBackend": "core_ml",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Mature Core ML (with Neural Engine split-einsum option) and MLX support; runs cleanly on 16GB Macs.",
-      "appleSiliconNotesJa": "Core MLおよびMLXでの成熟した最適化により、16GB Macでも安定して1024px画像を生成可能。",
-      "description": "Lightweight 2.6B UNet image generator with mature Core ML and Apple Silicon ecosystem support.",
-      "descriptionJa": "16GB環境でも扱いやすく、Core ML最適化も成熟した2.6B UNet画像生成モデル。",
-      "huggingfaceRepo": "stabilityai/stable-diffusion-xl-base-1.0",
-      "license": "CreativeML Open RAIL++-M",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-        "sourceName": "Hugging Face — stabilityai/stable-diffusion-xl-base-1.0",
-        "retrievedAt": "2026-12-25",
-        "license": "CreativeML Open RAIL++-M",
-        "confidence": "official"
-      },
-      "modelFamily": "Stable Diffusion XL",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "image_generation"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1270,16 +1260,34 @@
         "japaneseUtility": 7,
         "documentation": 5,
         "rationale": "Legacy 2.6B UNet baseline useful for comparing older 16GB/Core ML workflows against modern DiTs."
+      },
+      "appleSiliconNotes": "Mature Core ML (with Neural Engine split-einsum option) and MLX support; runs cleanly on 16GB Macs.",
+      "appleSiliconNotesJa": "Core MLおよびMLXでの成熟した最適化により、16GB Macでも安定して1024px画像を生成可能。",
+      "description": "Lightweight 2.6B UNet image generator with mature Core ML and Apple Silicon ecosystem support.",
+      "descriptionJa": "16GB環境でも扱いやすく、Core ML最適化も成熟した2.6B UNet画像生成モデル。",
+      "huggingfaceRepo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "license": "CreativeML Open RAIL++-M",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+        "sourceName": "Hugging Face — stabilityai/stable-diffusion-xl-base-1.0",
+        "retrievedAt": "2026-12-28",
+        "license": "CreativeML Open RAIL++-M",
+        "confidence": "official"
       }
     },
     {
       "id": "ltx-video-2b",
       "name": "LTX-Video 2B (0.9.x)",
       "shortName": "LTX-Video 2B",
+      "modelFamily": "LTX-Video",
       "developer": "Lightricks",
       "releaseDate": "2025-03",
+      "deploymentType": "local",
       "primaryCategory": "video_generation",
       "categories": [
+        "video_generation"
+      ],
+      "capabilityTags": [
         "video_generation"
       ],
       "tasks": [
@@ -1292,6 +1300,8 @@
       "activeParamsB": 2,
       "auxiliaryWeightsGiBFp16": 9.5,
       "videoConfig": {
+        "supportsAudio": false,
+        "isComputeBound": false,
         "defaultWidth": 768,
         "defaultHeight": 512,
         "defaultDurationSec": 4,
@@ -1313,24 +1323,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "2B DiT + T5-XXL + 3D VAE; most accessible local video model on 24GB–36GB+ Apple Silicon Macs.",
-      "appleSiliconNotesJa": "2B DiT＋T5-XXL＋3D VAE構成。24GB〜36GB以上のMacでも試しやすいローカル動画生成モデル。",
-      "description": "Efficient 2B DiT video generator capable of rapid local text-to-video and image-to-video previews.",
-      "descriptionJa": "軽量な2B DiTによりApple Silicon上でも現実的な時間で生成できる動画生成モデル。",
-      "huggingfaceRepo": "Lightricks/LTX-Video",
-      "license": "LTX-Video Open Weights License",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Lightricks/LTX-Video",
-        "sourceName": "Hugging Face — Lightricks/LTX-Video",
-        "retrievedAt": "2026-12-25",
-        "license": "LTX-Video Open Weights License",
-        "confidence": "official"
-      },
-      "modelFamily": "LTX-Video",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "video_generation"
-      ],
       "compatibilityStatus": "supported",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1346,16 +1338,34 @@
         "japaneseUtility": 5,
         "documentation": 4,
         "rationale": "Compact 2B video DiT for entry-level 24–32GB local video experiments (superseded for AV by LTX-2.5)."
+      },
+      "appleSiliconNotes": "2B DiT + T5-XXL + 3D VAE; most accessible local video model on 24GB–36GB+ Apple Silicon Macs.",
+      "appleSiliconNotesJa": "2B DiT＋T5-XXL＋3D VAE構成。24GB〜36GB以上のMacでも試しやすいローカル動画生成モデル。",
+      "description": "Efficient 2B DiT video generator capable of rapid local text-to-video and image-to-video previews.",
+      "descriptionJa": "軽量な2B DiTによりApple Silicon上でも現実的な時間で生成できる動画生成モデル。",
+      "huggingfaceRepo": "Lightricks/LTX-Video",
+      "license": "LTX-Video Open Weights License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Lightricks/LTX-Video",
+        "sourceName": "Hugging Face — Lightricks/LTX-Video",
+        "retrievedAt": "2026-12-28",
+        "license": "LTX-Video Open Weights License",
+        "confidence": "official"
       }
     },
     {
       "id": "wan-2.1-t2v-14b",
       "name": "Wan 2.1 T2V 14B",
       "shortName": "Wan 2.1 14B",
+      "modelFamily": "Wan 2.1",
       "developer": "Alibaba Wan-AI",
       "releaseDate": "2025-02",
+      "deploymentType": "local",
       "primaryCategory": "video_generation",
       "categories": [
+        "video_generation"
+      ],
+      "capabilityTags": [
         "video_generation"
       ],
       "tasks": [
@@ -1368,6 +1378,8 @@
       "activeParamsB": 14,
       "auxiliaryWeightsGiBFp16": 11.4,
       "videoConfig": {
+        "supportsAudio": false,
+        "isComputeBound": false,
         "defaultWidth": 832,
         "defaultHeight": 480,
         "defaultDurationSec": 5,
@@ -1390,24 +1402,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "partial",
-      "appleSiliconNotes": "14B DiT + umT5-XXL + 3D VAE; requires 48GB–64GB+ unified memory and high-GPU-core Max/Ultra silicon for multi-minute clips.",
-      "appleSiliconNotesJa": "14B DiT＋umT5-XXL＋3D VAE。48GB〜64GB以上と高コアGPU（Max/Ultra）を要し、1クリップあたり数分〜十数分かかる高負荷モデル。",
-      "description": "Cinematic 14B Apache-2.0 video diffusion transformer demanding heavy GPU compute and unified memory.",
-      "descriptionJa": "高品質なモーション表現を持つ14B動画生成モデル。大容量メモリと長時間持続冷却が重要。",
-      "huggingfaceRepo": "Wan-AI/Wan2.1-T2V-14B",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
-        "sourceName": "Hugging Face — Wan-AI/Wan2.1-T2V-14B",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Wan 2.1",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "video_generation"
-      ],
       "compatibilityStatus": "community_port",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1423,16 +1417,34 @@
         "japaneseUtility": 6,
         "documentation": 4,
         "rationale": "Widely adopted 14B open video DiT on ComfyUI/MPS; heavy 64GB+ memory footprint."
+      },
+      "appleSiliconNotes": "14B DiT + umT5-XXL + 3D VAE; requires 48GB–64GB+ unified memory and high-GPU-core Max/Ultra silicon for multi-minute clips.",
+      "appleSiliconNotesJa": "14B DiT＋umT5-XXL＋3D VAE。48GB〜64GB以上と高コアGPU（Max/Ultra）を要し、1クリップあたり数分〜十数分かかる高負荷モデル。",
+      "description": "Cinematic 14B Apache-2.0 video diffusion transformer demanding heavy GPU compute and unified memory.",
+      "descriptionJa": "高品質なモーション表現を持つ14B動画生成モデル。大容量メモリと長時間持続冷却が重要。",
+      "huggingfaceRepo": "Wan-AI/Wan2.1-T2V-14B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
+        "sourceName": "Hugging Face — Wan-AI/Wan2.1-T2V-14B",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "hunyuan-video-13b",
       "name": "HunyuanVideo 13B (Unverified on Apple Silicon)",
       "shortName": "HunyuanVideo 13B",
+      "modelFamily": "HunyuanVideo",
       "developer": "Tencent",
       "releaseDate": "2024-12",
+      "deploymentType": "local",
       "primaryCategory": "video_generation",
       "categories": [
+        "video_generation"
+      ],
+      "capabilityTags": [
         "video_generation"
       ],
       "tasks": [
@@ -1444,6 +1456,8 @@
       "activeParamsB": 13,
       "auxiliaryWeightsGiBFp16": 16,
       "videoConfig": {
+        "supportsAudio": false,
+        "isComputeBound": false,
         "defaultWidth": 960,
         "defaultHeight": 544,
         "defaultDurationSec": 5,
@@ -1464,25 +1478,6 @@
       ],
       "defaultBackend": "pytorch_mps",
       "appleSiliconStatus": "unverified",
-      "appleSiliconNotes": "Official implementation targets NVIDIA CUDA/FlashAttention; native Apple Silicon MLX/MPS stability and reproducible throughput benchmarks are unverified. Performance is reported as Unknown.",
-      "appleSiliconNotesJa": "公式実装はNVIDIA CUDA / FlashAttention前提。Apple Silicon（MPS/MLX）での安定動作および再現可能な実測データが不足しているため未検証（性能推定不能）として扱います。",
-      "description": "13B open-weight video generator (CUDA-first). Included transparently to demonstrate honest Unverified handling.",
-      "descriptionJa": "CUDA前提で開発された13B動画生成モデル。Apple Silicon未検証モデルの誠実な判定表示のため収録。",
-      "huggingfaceRepo": "tencent/HunyuanVideo",
-      "license": "Tencent Hunyuan Community License",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/tencent/HunyuanVideo",
-        "sourceName": "Hugging Face — tencent/HunyuanVideo",
-        "retrievedAt": "2026-12-25",
-        "license": "Tencent Hunyuan Community License",
-        "confidence": "unknown",
-        "notes": "No reliable standardized Apple Silicon benchmark dataset available; simulation intentionally outputs Unverified / Unknown."
-      },
-      "modelFamily": "HunyuanVideo",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "video_generation"
-      ],
       "compatibilityStatus": "unknown",
       "simulationSupport": "unverified_metadata_only",
       "runtimeCompatibility": {
@@ -1497,18 +1492,37 @@
         "japaneseUtility": 5,
         "documentation": 4,
         "rationale": "Cataloged intentionally with Unverified status to demonstrate honest Unknown handling without CUDA extrapolation."
+      },
+      "appleSiliconNotes": "Official implementation targets NVIDIA CUDA/FlashAttention; native Apple Silicon MLX/MPS stability and reproducible throughput benchmarks are unverified. Performance is reported as Unknown.",
+      "appleSiliconNotesJa": "公式実装はNVIDIA CUDA / FlashAttention前提。Apple Silicon（MPS/MLX）での安定動作および再現可能な実測データが不足しているため未検証（性能推定不能）として扱います。",
+      "description": "13B open-weight video generator (CUDA-first). Included transparently to demonstrate honest Unverified handling.",
+      "descriptionJa": "CUDA前提で開発された13B動画生成モデル。Apple Silicon未検証モデルの誠実な判定表示のため収録。",
+      "huggingfaceRepo": "tencent/HunyuanVideo",
+      "license": "Tencent Hunyuan Community License",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/tencent/HunyuanVideo",
+        "sourceName": "Hugging Face — tencent/HunyuanVideo",
+        "retrievedAt": "2026-12-28",
+        "license": "Tencent Hunyuan Community License",
+        "confidence": "unknown",
+        "notes": "No reliable standardized Apple Silicon benchmark dataset available; simulation intentionally outputs Unverified / Unknown."
       }
     },
     {
       "id": "ace-step-v1-3.5b",
       "name": "ACE-Step v1 3.5B",
       "shortName": "ACE-Step 3.5B",
+      "modelFamily": "ACE-Step",
       "developer": "ACE Studio & StepFun",
       "releaseDate": "2025-05",
+      "deploymentType": "local",
       "primaryCategory": "music_generation",
       "categories": [
         "music_generation",
         "audio_speech"
+      ],
+      "capabilityTags": [
+        "music_generation"
       ],
       "tasks": [
         "text-to-music",
@@ -1521,6 +1535,7 @@
       "activeParamsB": 3.5,
       "auxiliaryWeightsGiBFp16": 1.1,
       "musicConfig": {
+        "subtype": "music",
         "defaultDurationSec": 60,
         "defaultSampleRateHz": 48000,
         "maxDurationSec": 240,
@@ -1539,24 +1554,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Flow-matching music foundation model generating full vocal/instrumental tracks faster than real-time (~6–10 GiB memory) on Apple Silicon.",
-      "appleSiliconNotesJa": "ボーカル入り楽曲もリアルタイム以上の速度で生成できるFlow-Matching音楽生成モデル（消費メモリ約6〜10 GiB）。",
-      "description": "Open-source Apache-2.0 music generation foundation model supporting lyrics, styles, and up to 4-minute tracks.",
-      "descriptionJa": "歌詞・ジャンル指定と最大4分のフル楽曲生成に対応したApache-2.0の音楽生成基盤モデル。",
-      "huggingfaceRepo": "ACE-Music/ACE-Step-v1-3.5B",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
-        "sourceName": "Hugging Face — ACE-Music/ACE-Step-v1-3.5B",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "ACE-Step",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "music_generation"
-      ],
       "compatibilityStatus": "supported",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1572,16 +1569,34 @@
         "japaneseUtility": 7,
         "documentation": 4,
         "rationale": "Apache-2.0 3.5B flow-matching song generator; predecessor to ACE Music V1 Flash."
+      },
+      "appleSiliconNotes": "Flow-matching music foundation model generating full vocal/instrumental tracks faster than real-time (~6–10 GiB memory) on Apple Silicon.",
+      "appleSiliconNotesJa": "ボーカル入り楽曲もリアルタイム以上の速度で生成できるFlow-Matching音楽生成モデル（消費メモリ約6〜10 GiB）。",
+      "description": "Open-source Apache-2.0 music generation foundation model supporting lyrics, styles, and up to 4-minute tracks.",
+      "descriptionJa": "歌詞・ジャンル指定と最大4分のフル楽曲生成に対応したApache-2.0の音楽生成基盤モデル。",
+      "huggingfaceRepo": "ACE-Music/ACE-Step-v1-3.5B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
+        "sourceName": "Hugging Face — ACE-Music/ACE-Step-v1-3.5B",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "musicgen-medium-1.5b",
       "name": "MusicGen Medium 1.5B",
       "shortName": "MusicGen 1.5B",
+      "modelFamily": "MusicGen",
       "developer": "Meta",
       "releaseDate": "2023-06",
+      "deploymentType": "local",
       "primaryCategory": "music_generation",
       "categories": [
+        "music_generation"
+      ],
+      "capabilityTags": [
         "music_generation"
       ],
       "tasks": [
@@ -1594,6 +1609,7 @@
       "activeParamsB": 1.5,
       "auxiliaryWeightsGiBFp16": 1,
       "musicConfig": {
+        "subtype": "music",
         "defaultDurationSec": 30,
         "defaultSampleRateHz": 32000,
         "maxDurationSec": 120,
@@ -1612,24 +1628,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Runs reliably on 16GB Macs via mlx-examples / Audiocraft MPS (~6–9 GiB peak).",
-      "appleSiliconNotesJa": "mlx-examplesおよびMPSで16GB Macでも安定動作する定番BGM生成モデル。",
-      "description": "Autoregressive stereo/mono music generator widely supported across MLX and PyTorch MPS.",
-      "descriptionJa": "MLXおよびPyTorch MPSで広くサポートされている1.5B自己回帰型BGM生成モデル。",
-      "huggingfaceRepo": "facebook/musicgen-medium",
-      "license": "CC-BY-NC-4.0 (weights) / MIT (code)",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/facebook/musicgen-medium",
-        "sourceName": "Hugging Face — facebook/musicgen-medium",
-        "retrievedAt": "2026-12-25",
-        "license": "CC-BY-NC-4.0",
-        "confidence": "official"
-      },
-      "modelFamily": "MusicGen",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "music_generation"
-      ],
       "compatibilityStatus": "supported",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1645,17 +1643,35 @@
         "japaneseUtility": 5,
         "documentation": 5,
         "rationale": "Classic 1.5B autoregressive music baseline for comparison with modern staged DiT music models."
+      },
+      "appleSiliconNotes": "Runs reliably on 16GB Macs via mlx-examples / Audiocraft MPS (~6–9 GiB peak).",
+      "appleSiliconNotesJa": "mlx-examplesおよびMPSで16GB Macでも安定動作する定番BGM生成モデル。",
+      "description": "Autoregressive stereo/mono music generator widely supported across MLX and PyTorch MPS.",
+      "descriptionJa": "MLXおよびPyTorch MPSで広くサポートされている1.5B自己回帰型BGM生成モデル。",
+      "huggingfaceRepo": "facebook/musicgen-medium",
+      "license": "CC-BY-NC-4.0 (weights) / MIT (code)",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/facebook/musicgen-medium",
+        "sourceName": "Hugging Face — facebook/musicgen-medium",
+        "retrievedAt": "2026-12-28",
+        "license": "CC-BY-NC-4.0",
+        "confidence": "official"
       }
     },
     {
       "id": "whisper-large-v3-turbo",
       "name": "Whisper Large v3 Turbo",
       "shortName": "Whisper v3 Turbo",
+      "modelFamily": "Whisper",
       "developer": "OpenAI",
       "releaseDate": "2024-10",
+      "deploymentType": "local",
       "primaryCategory": "audio_speech",
       "categories": [
         "audio_speech"
+      ],
+      "capabilityTags": [
+        "asr"
       ],
       "tasks": [
         "speech-to-text",
@@ -1690,24 +1706,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Exceeds 20–30x real-time transcription speed via mlx-whisper (~1.8–2.5 GiB memory). Supports chunked streaming.",
-      "appleSiliconNotesJa": "mlx-whisperで約1.8〜2.5 GiBの省メモリかつ実時間の20〜30倍速以上で高精度文字起こしが可能。",
-      "description": "Fast 809M multilingual automatic speech recognition model with near-Large-v3 accuracy.",
-      "descriptionJa": "Large-v3に迫る精度と超高速文字起こしを両立する809M多言語ASRのデファクトスタンダード。",
-      "huggingfaceRepo": "openai/whisper-large-v3-turbo",
-      "license": "MIT",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/openai/whisper-large-v3-turbo",
-        "sourceName": "Hugging Face — openai/whisper-large-v3-turbo & mlx-whisper",
-        "retrievedAt": "2026-12-25",
-        "license": "MIT",
-        "confidence": "official"
-      },
-      "modelFamily": "Whisper",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "asr"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1726,17 +1724,35 @@
         "japaneseUtility": 10,
         "documentation": 5,
         "rationale": "MIT 809M multilingual ASR staple; verified locally in MLX cache (1.5 GB fp16 / 442 MB q4) with strong Japanese accuracy."
+      },
+      "appleSiliconNotes": "Exceeds 20–30x real-time transcription speed via mlx-whisper (~1.8–2.5 GiB memory). Supports chunked streaming.",
+      "appleSiliconNotesJa": "mlx-whisperで約1.8〜2.5 GiBの省メモリかつ実時間の20〜30倍速以上で高精度文字起こしが可能。",
+      "description": "Fast 809M multilingual automatic speech recognition model with near-Large-v3 accuracy.",
+      "descriptionJa": "Large-v3に迫る精度と超高速文字起こしを両立する809M多言語ASRのデファクトスタンダード。",
+      "huggingfaceRepo": "openai/whisper-large-v3-turbo",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/openai/whisper-large-v3-turbo",
+        "sourceName": "Hugging Face — openai/whisper-large-v3-turbo & mlx-whisper",
+        "retrievedAt": "2026-12-28",
+        "license": "MIT",
+        "confidence": "official"
       }
     },
     {
       "id": "kokoro-82m",
       "name": "Kokoro-82M (TTS)",
       "shortName": "Kokoro-82M",
+      "modelFamily": "Kokoro",
       "developer": "hexgrad",
       "releaseDate": "2025-01",
+      "deploymentType": "local",
       "primaryCategory": "audio_speech",
       "categories": [
         "audio_speech"
+      ],
+      "capabilityTags": [
+        "tts"
       ],
       "tasks": [
         "text-to-speech",
@@ -1769,24 +1785,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Ultra-lightweight 82M TTS (< 1 GiB footprint) delivering sub-300ms time-to-first-audio and native streaming via mlx-audio.",
-      "appleSiliconNotesJa": "わずか82Mパラメータ（消費1 GiB未満）で300ms未満の低遅延ネイティブストリーミング音声合成に対応。",
-      "description": "Expressive 82M Apache-2.0 text-to-speech model ideal for real-time local voice assistant pipelines.",
-      "descriptionJa": "ローカル音声アシスタントに最適な、超軽量・高品質なApache-2.0音声合成モデル。",
-      "huggingfaceRepo": "hexgrad/Kokoro-82M",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
-        "sourceName": "Hugging Face — hexgrad/Kokoro-82M & mlx-audio",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Kokoro",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "tts"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1804,17 +1802,35 @@
         "japaneseUtility": 6,
         "documentation": 4,
         "rationale": "Apache-2.0 82M ultra-lightweight TTS widely used in mlx-audio and ONNX pipelines."
+      },
+      "appleSiliconNotes": "Ultra-lightweight 82M TTS (< 1 GiB footprint) delivering sub-300ms time-to-first-audio and native streaming via mlx-audio.",
+      "appleSiliconNotesJa": "わずか82Mパラメータ（消費1 GiB未満）で300ms未満の低遅延ネイティブストリーミング音声合成に対応。",
+      "description": "Expressive 82M Apache-2.0 text-to-speech model ideal for real-time local voice assistant pipelines.",
+      "descriptionJa": "ローカル音声アシスタントに最適な、超軽量・高品質なApache-2.0音声合成モデル。",
+      "huggingfaceRepo": "hexgrad/Kokoro-82M",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
+        "sourceName": "Hugging Face — hexgrad/Kokoro-82M & mlx-audio",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "qwen3-embedding-8b",
       "name": "Qwen3-Embedding 8B",
       "shortName": "Qwen3-Embed 8B",
+      "modelFamily": "Qwen3-Embedding",
       "developer": "Alibaba Qwen",
       "releaseDate": "2025-06",
+      "deploymentType": "local",
       "primaryCategory": "embedding_reranking",
       "categories": [
         "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "embedding"
       ],
       "tasks": [
         "dense-retrieval",
@@ -1851,24 +1867,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Top-tier multilingual & code retrieval quality; ~8.5 GiB in 8-bit or ~4.6 GiB in 4-bit via MLX/llama.cpp.",
-      "appleSiliconNotesJa": "多言語・コード検索で最高峰の精度を誇る8B埋め込みモデル。8-bit約8.5 GiB、4-bit約4.6 GiB。",
-      "description": "High-accuracy 7.6B multilingual embedding model for local codebases and private RAG pipelines.",
-      "descriptionJa": "ローカルコードベース検索や高品質RAGパイプライン向けの7.6B多言語埋め込みモデル。",
-      "huggingfaceRepo": "Qwen/Qwen3-Embedding-8B",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
-        "sourceName": "Hugging Face — Qwen/Qwen3-Embedding-8B",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "Qwen3-Embedding",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "embedding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1886,17 +1884,35 @@
         "japaneseUtility": 9,
         "documentation": 5,
         "rationale": "Apache-2.0 7.57B high-accuracy multilingual embedding model."
+      },
+      "appleSiliconNotes": "Top-tier multilingual & code retrieval quality; ~8.5 GiB in 8-bit or ~4.6 GiB in 4-bit via MLX/llama.cpp.",
+      "appleSiliconNotesJa": "多言語・コード検索で最高峰の精度を誇る8B埋め込みモデル。8-bit約8.5 GiB、4-bit約4.6 GiB。",
+      "description": "High-accuracy 7.6B multilingual embedding model for local codebases and private RAG pipelines.",
+      "descriptionJa": "ローカルコードベース検索や高品質RAGパイプライン向けの7.6B多言語埋め込みモデル。",
+      "huggingfaceRepo": "Qwen/Qwen3-Embedding-8B",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
+        "sourceName": "Hugging Face — Qwen/Qwen3-Embedding-8B",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
       "id": "bge-m3",
       "name": "BGE-M3 (568M)",
       "shortName": "BGE-M3",
+      "modelFamily": "BGE-M3",
       "developer": "BAAI",
       "releaseDate": "2024-02",
+      "deploymentType": "local",
       "primaryCategory": "embedding_reranking",
       "categories": [
         "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "embedding"
       ],
       "tasks": [
         "dense-retrieval",
@@ -1932,24 +1948,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Lightweight 568M multi-functionality embedder (~1.4 GiB FP16) ideal for always-resident private RAG.",
-      "appleSiliconNotesJa": "FP16約1.4 GiBの軽量モデルで、常駐型プライベートRAGのインデックス生成・検索に最適。",
-      "description": "Fast 568M multilingual embedding model supporting dense, lexical, and multi-vector retrieval up to 8192 tokens.",
-      "descriptionJa": "8192トークン・100言語以上に対応し、高速・省メモリで常駐しやすい定番埋め込みモデル。",
-      "huggingfaceRepo": "BAAI/bge-m3",
-      "license": "MIT",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/BAAI/bge-m3",
-        "sourceName": "Hugging Face — BAAI/bge-m3",
-        "retrievedAt": "2026-12-25",
-        "license": "MIT",
-        "confidence": "official"
-      },
-      "modelFamily": "BGE-M3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "embedding"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -1967,17 +1965,35 @@
         "japaneseUtility": 8,
         "documentation": 5,
         "rationale": "MIT 568M dense+sparse multilingual RAG embedding standard."
+      },
+      "appleSiliconNotes": "Lightweight 568M multi-functionality embedder (~1.4 GiB FP16) ideal for always-resident private RAG.",
+      "appleSiliconNotesJa": "FP16約1.4 GiBの軽量モデルで、常駐型プライベートRAGのインデックス生成・検索に最適。",
+      "description": "Fast 568M multilingual embedding model supporting dense, lexical, and multi-vector retrieval up to 8192 tokens.",
+      "descriptionJa": "8192トークン・100言語以上に対応し、高速・省メモリで常駐しやすい定番埋め込みモデル。",
+      "huggingfaceRepo": "BAAI/bge-m3",
+      "license": "MIT",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/BAAI/bge-m3",
+        "sourceName": "Hugging Face — BAAI/bge-m3",
+        "retrievedAt": "2026-12-28",
+        "license": "MIT",
+        "confidence": "official"
       }
     },
     {
       "id": "bge-reranker-v2-m3",
       "name": "BGE-Reranker v2-M3 (568M)",
       "shortName": "BGE-Reranker v2",
+      "modelFamily": "BGE-M3",
       "developer": "BAAI",
       "releaseDate": "2024-03",
+      "deploymentType": "local",
       "primaryCategory": "embedding_reranking",
       "categories": [
         "embedding_reranking"
+      ],
+      "capabilityTags": [
+        "reranking"
       ],
       "tasks": [
         "reranking",
@@ -2010,24 +2026,6 @@
       ],
       "defaultBackend": "mlx",
       "appleSiliconStatus": "verified",
-      "appleSiliconNotes": "Compact 568M multilingual cross-encoder (~1.4 GiB FP16) pairing cleanly with BGE-M3 in RAG pipelines.",
-      "appleSiliconNotesJa": "BGE-M3と組み合わせてRAGの検索精度を大幅に高める軽量568M多言語リランカー。",
-      "description": "Multilingual cross-encoder reranker boosting retrieval precision before LLM context injection.",
-      "descriptionJa": "LLMに渡す前の候補文書を高精度に並び替える多言語クロスエンコーダ・リランカー。",
-      "huggingfaceRepo": "BAAI/bge-reranker-v2-m3",
-      "license": "Apache-2.0",
-      "provenance": {
-        "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
-        "sourceName": "Hugging Face — BAAI/bge-reranker-v2-m3",
-        "retrievedAt": "2026-12-25",
-        "license": "Apache-2.0",
-        "confidence": "official"
-      },
-      "modelFamily": "BGE-M3",
-      "deploymentType": "local",
-      "capabilityTags": [
-        "reranking"
-      ],
       "compatibilityStatus": "verified",
       "simulationSupport": "full_estimated",
       "runtimeCompatibility": {
@@ -2044,6 +2042,19 @@
         "japaneseUtility": 8,
         "documentation": 5,
         "rationale": "Apache-2.0 568M multilingual cross-encoder reranker."
+      },
+      "appleSiliconNotes": "Compact 568M multilingual cross-encoder (~1.4 GiB FP16) pairing cleanly with BGE-M3 in RAG pipelines.",
+      "appleSiliconNotesJa": "BGE-M3と組み合わせてRAGの検索精度を大幅に高める軽量568M多言語リランカー。",
+      "description": "Multilingual cross-encoder reranker boosting retrieval precision before LLM context injection.",
+      "descriptionJa": "LLMに渡す前の候補文書を高精度に並び替える多言語クロスエンコーダ・リランカー。",
+      "huggingfaceRepo": "BAAI/bge-reranker-v2-m3",
+      "license": "Apache-2.0",
+      "provenance": {
+        "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+        "sourceName": "Hugging Face — BAAI/bge-reranker-v2-m3",
+        "retrievedAt": "2026-12-28",
+        "license": "Apache-2.0",
+        "confidence": "official"
       }
     },
     {
@@ -2165,7 +2176,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "sourceName": "Hugging Face — Qwen/Qwen4-35B-A3B & mlx-community/Qwen4-35B-A3B-4bit",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -2249,7 +2260,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "sourceName": "Hugging Face — nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "NVIDIA Open Model License",
         "confidence": "official"
       }
@@ -2358,7 +2369,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "sourceName": "Hugging Face — deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "MIT",
         "confidence": "official"
       }
@@ -2440,7 +2451,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/pfnet/plamo-3-translate-8b",
         "sourceName": "Hugging Face — pfnet/plamo-3-translate-8b & pfnet/plamo-3-translate-8b-GGUF",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "PLaMo Community License",
         "confidence": "official"
       }
@@ -2521,7 +2532,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/zai-org/GLM-OCR",
         "sourceName": "Hugging Face — zai-org/GLM-OCR & mlx-community/GLM-OCR-8bit",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "MIT",
         "confidence": "official"
       }
@@ -2602,7 +2613,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL",
         "sourceName": "Hugging Face — PaddlePaddle/PaddleOCR-VL",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -2681,7 +2692,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
         "sourceName": "Hugging Face — deepseek-ai/DeepSeek-OCR-2",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -2789,7 +2800,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
         "sourceName": "Hugging Face — black-forest-labs/FLUX.2-klein-4B",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -2868,7 +2879,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
         "sourceName": "Hugging Face — black-forest-labs/flux-3-image-klein",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "BFL Non-Commercial License",
         "confidence": "official"
       }
@@ -2976,7 +2987,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
         "sourceName": "Hugging Face — Qwen/Qwen-Image-2.1 & mlx-community/Qwen-Image-2.1-mflux-q4",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Qwen Model License",
         "confidence": "official"
       }
@@ -3055,7 +3066,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
         "sourceName": "Hugging Face — Tongyi-MAI/Z-Image-Turbo",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -3135,7 +3146,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
         "sourceName": "Hugging Face — ByteDance-Seed/SeedVR2-3B & mlx-community/SeedVR2-3B-mlx-int8",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -3269,7 +3280,7 @@
       "provenance": {
         "sourceUrl": "https://arxiv.org/abs/2611.00843",
         "sourceName": "arXiv:2611.00843v2 & pipenetwork/MiniMax-H3-MLX-4bit",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "measuredAt": "2026-10-12",
         "license": "CC BY 4.0 (report) / MiniMax H3 Community License (weights)",
         "confidence": "measured"
@@ -3379,7 +3390,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
         "sourceName": "Hugging Face — Lightricks/LTX-2.5 & mlx-community/ltx-2.5-mlx-q8",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "LTX Community License",
         "confidence": "official"
       }
@@ -3459,7 +3470,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
         "sourceName": "Hugging Face — Wan-AI/Wan2.2-TI2V-5B",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -3579,7 +3590,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
         "sourceName": "Hugging Face — ACE-Music/ACE-Music-V1-Flash & Apple M5 24GB Pure MLX Measurement",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "measuredAt": "2026-12-12",
         "license": "ACE-Music Community License",
         "confidence": "measured"
@@ -3690,7 +3701,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
         "sourceName": "Hugging Face — stabilityai/stable-audio-3-small-sfx & Apple M5 24GB MLX Measurement",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "measuredAt": "2026-12-14",
         "license": "Stability AI Community License",
         "confidence": "measured"
@@ -3815,7 +3826,7 @@
       "provenance": {
         "sourceUrl": "https://github.com/Aratako/Irodori-TTS",
         "sourceName": "GitHub — Aratako/Irodori-TTS & mlx-community/Irodori-TTS-v5-Small-fp16 (M5 Live Measurement)",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "measuredAt": "2026-12-26",
         "license": "MIT",
         "confidence": "measured"
@@ -3921,7 +3932,7 @@
       "provenance": {
         "sourceUrl": "https://github.com/Aratako/Irodori-TTS",
         "sourceName": "GitHub — Aratako/Irodori-TTS & mlx-community/Irodori-TTS-v5-Small-MF-8bit (M5 Live Measurement)",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "measuredAt": "2026-12-26",
         "license": "MIT",
         "confidence": "measured"
@@ -4003,7 +4014,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
         "sourceName": "Hugging Face — Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -4110,7 +4121,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
         "sourceName": "Hugging Face — fishaudio/drama-3 & mlx-community/fish-audio-drama-3-4bit",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Fish Audio Research / Community License",
         "confidence": "official"
       }
@@ -4189,7 +4200,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
         "sourceName": "Hugging Face — nvidia/parakeet-tdt-0.6b-v3 & mlx-community/parakeet-tdt-0.6b-v3",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "CC-BY-4.0",
         "confidence": "official"
       }
@@ -4280,7 +4291,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/adefossez/HTDemucs",
         "sourceName": "Hugging Face — adefossez/HTDemucs & facebookresearch/demucs",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "MIT",
         "confidence": "official"
       }
@@ -4356,7 +4367,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/facebook/sam-audio-large",
         "sourceName": "Hugging Face — facebook/sam-audio-large & mlx-community/sam-audio-large-fp16",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "SAM License",
         "confidence": "official"
       }
@@ -4429,7 +4440,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Plachta/Seed-VC",
         "sourceName": "Hugging Face — Plachta/Seed-VC",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "GPL-3.0",
         "confidence": "official"
       }
@@ -4509,7 +4520,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/cl-nagoya/ruri-v3-310m",
         "sourceName": "Hugging Face — cl-nagoya/ruri-v3-310m",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -4587,7 +4598,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/cl-nagoya/ruri-v3-reranker-310m",
         "sourceName": "Hugging Face — cl-nagoya/ruri-v3-reranker-310m",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -4669,7 +4680,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
         "sourceName": "Hugging Face — google/embeddinggemma-2 & mlx-community/embeddinggemma-2-8bit",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
@@ -4752,7 +4763,7 @@
       "provenance": {
         "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Reranker-4B",
         "sourceName": "Hugging Face — Qwen/Qwen3-Reranker-4B",
-        "retrievedAt": "2026-12-26",
+        "retrievedAt": "2026-12-28",
         "license": "Apache-2.0",
         "confidence": "official"
       }
