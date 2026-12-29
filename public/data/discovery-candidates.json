@@ -1,49 +1,49 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-26T02:31:32.430Z",
+  "generatedAt": "2026-12-29T10:25:26.294Z",
   "policy": "STAGING_ONLY_NEVER_AUTO_MERGE_TO_MODELS_JSON",
   "summary": {
-    "totalDiscoveredRepos": 186,
+    "totalDiscoveredRepos": 185,
     "alreadyInProductionCatalog": 35,
-    "communityQuantRepacksSkipped": 28,
+    "communityQuantRepacksSkipped": 33,
     "novelCandidatesStaged": 24
   },
   "runtimeReleases": [
     {
       "repo": "ml-explore/mlx-lm",
-      "latestTag": "v0.32.2",
-      "publishedAt": "2026-10-16T02:49:02Z",
-      "url": "https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2"
+      "latestTag": "unknown",
+      "publishedAt": null,
+      "url": "https://github.com/ml-explore/mlx-lm/releases"
     },
     {
       "repo": "Blaizzy/mlx-vlm",
-      "latestTag": "v0.8.6",
-      "publishedAt": "2026-12-21T17:10:01Z",
-      "url": "https://github.com/Neywa-Labs/mlx-vlm/releases/tag/v0.8.6"
+      "latestTag": "unknown",
+      "publishedAt": null,
+      "url": "https://github.com/Blaizzy/mlx-vlm/releases"
     },
     {
       "repo": "Blaizzy/mlx-audio",
-      "latestTag": "v0.6.13",
-      "publishedAt": "2026-12-21T16:36:45Z",
-      "url": "https://github.com/Neywa-Labs/mlx-audio/releases/tag/v0.6.13"
+      "latestTag": "unknown",
+      "publishedAt": null,
+      "url": "https://github.com/Blaizzy/mlx-audio/releases"
     },
     {
       "repo": "filipstrand/mflux",
-      "latestTag": "v.0.25.0",
-      "publishedAt": "2026-12-18T16:48:43Z",
-      "url": "https://github.com/mflux-community/mflux/releases/tag/v.0.25.0"
+      "latestTag": "unknown",
+      "publishedAt": null,
+      "url": "https://github.com/filipstrand/mflux/releases"
     },
     {
       "repo": "ggml-org/llama.cpp",
-      "latestTag": "v1.2.0",
-      "publishedAt": "2026-12-16T10:52:54Z",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+      "latestTag": "unknown",
+      "publishedAt": null,
+      "url": "https://github.com/ggml-org/llama.cpp/releases"
     },
     {
       "repo": "comfyanonymous/ComfyUI",
-      "latestTag": "v0.50.0",
-      "publishedAt": "2026-12-23T23:44:35Z",
-      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+      "latestTag": "unknown",
+      "publishedAt": null,
+      "url": "https://github.com/comfyanonymous/ComfyUI/releases"
     }
   ],
   "candidates": [
@@ -59,8 +59,8 @@
         "hf-trending:text-generation"
       ],
       "releaseDate": "2024-04",
-      "downloads": 487722,
-      "likes": 8100,
+      "downloads": 416951,
+      "likes": 8389,
       "license": "llama3",
       "safetensorsParamsB": 8.03,
       "weightGB": 32.12,
@@ -70,7 +70,7 @@
       "mlxPorts": [
         {
           "repo": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
-          "downloads": 2662
+          "downloads": 2969
         },
         {
           "repo": "mlx-community/Meta-Llama-3-8B-4bit",
@@ -78,37 +78,37 @@
         },
         {
           "repo": "mlx-community/Meta-Llama-3-8B-Instruct-8bit",
-          "downloads": 117
+          "downloads": 121
         },
         {
           "repo": "mlx-community/Meta-Llama-3-8B-8bit",
-          "downloads": 56
+          "downloads": 55
         },
         {
           "repo": "mlx-community/Meta-Llama-3-70B-Instruct-8bit",
-          "downloads": 151
+          "downloads": 146
         }
       ],
       "ggufPorts": [
         {
           "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
-          "downloads": 339210
-        },
-        {
-          "repo": "MaziyarPanahi/Meta-Llama-3-8B-Instruct-GGUF",
-          "downloads": 59339
-        },
-        {
-          "repo": "MaziyarPanahi/Meta-Llama-3.1-8B-Instruct-GGUF",
-          "downloads": 48193
-        },
-        {
-          "repo": "lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF",
-          "downloads": 40314
+          "downloads": 332255
         },
         {
           "repo": "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
-          "downloads": 36478
+          "downloads": 38688
+        },
+        {
+          "repo": "MaziyarPanahi/Meta-Llama-3-8B-Instruct-GGUF",
+          "downloads": 37766
+        },
+        {
+          "repo": "lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF",
+          "downloads": 35668
+        },
+        {
+          "repo": "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+          "downloads": 28613
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -127,7 +127,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "pyannote/speaker-diarization-community-1",
@@ -141,8 +141,8 @@
         "hf-trending:automatic-speech-recognition"
       ],
       "releaseDate": "2025-04",
-      "downloads": 4914395,
-      "likes": 6450,
+      "downloads": 4816159,
+      "likes": 6643,
       "license": "cc-by-4.0",
       "safetensorsParamsB": null,
       "weightGB": 0.03,
@@ -172,7 +172,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "pyannote/speaker-diarization-3.1",
@@ -186,8 +186,8 @@
         "hf-trending:automatic-speech-recognition"
       ],
       "releaseDate": "2023-11",
-      "downloads": 5454941,
-      "likes": 6292,
+      "downloads": 5170241,
+      "likes": 6350,
       "license": "mit",
       "safetensorsParamsB": null,
       "weightGB": null,
@@ -212,7 +212,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "black-forest-labs/flux-3-image-klein-comfy",
@@ -226,8 +226,8 @@
         "hf-trending:image-to-image"
       ],
       "releaseDate": "2026-10",
-      "downloads": 1142575,
-      "likes": 5846,
+      "downloads": 1201732,
+      "likes": 6206,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 93.71,
@@ -238,23 +238,23 @@
       "ggufPorts": [
         {
           "repo": "webmp3/Sakura-FLUX.3-Image-Klein-Comfy-GGUF",
-          "downloads": 2850
+          "downloads": 2935
         },
         {
           "repo": "Chungulus/flux-3-image-klein-comfy-Q4_K_M-GGUF",
-          "downloads": 917
-        },
-        {
-          "repo": "Chungulus/flux-3-image-klein-comfy-Q6_K-GGUF",
-          "downloads": 684
+          "downloads": 941
         },
         {
           "repo": "Chungulus/flux-3-image-klein-comfy-Q8_0-GGUF",
-          "downloads": 607
+          "downloads": 821
         },
         {
-          "repo": "Chungulus/flux-3-image-klein-comfy-Q5_K_M-GGUF",
-          "downloads": 161
+          "repo": "Chungulus/flux-3-image-klein-comfy-Q6_K-GGUF",
+          "downloads": 698
+        },
+        {
+          "repo": "Chungulus/flux-3-image-klein-comfy-Q3_K_M-GGUF",
+          "downloads": 170
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -273,7 +273,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -287,8 +287,8 @@
         "hf-trending:text-to-image"
       ],
       "releaseDate": "2026-09",
-      "downloads": 316043,
-      "likes": 5753,
+      "downloads": 351143,
+      "likes": 5802,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 91.38,
@@ -313,7 +313,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "nvidia/personaplex-7b-v1",
@@ -328,8 +328,8 @@
         "hf-trending:audio-to-audio"
       ],
       "releaseDate": "2025-12",
-      "downloads": 291313,
-      "likes": 3110,
+      "downloads": 281576,
+      "likes": 3127,
       "license": "other",
       "safetensorsParamsB": 8.37,
       "weightGB": 17.13,
@@ -340,15 +340,15 @@
       "ggufPorts": [
         {
           "repo": "Codes4Fun/personaplex-7b-v1-q4_k-GGUF",
-          "downloads": 7460
+          "downloads": 9112
         },
         {
           "repo": "adenladine/personaplex-7b-v1-q4_k-GGUF",
-          "downloads": 295
+          "downloads": 311
         },
         {
           "repo": "nickjamesbtch/personaplex-7b-v1-q4_k-GGUF",
-          "downloads": 181
+          "downloads": 200
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -367,7 +367,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/nvidia/personaplex-7b-v1",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -381,8 +381,8 @@
         "hf-trending:image-text-to-text"
       ],
       "releaseDate": "2026-12",
-      "downloads": 47052,
-      "likes": 2781,
+      "downloads": 55069,
+      "likes": 3115,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 63.29,
@@ -392,37 +392,37 @@
       "mlxPorts": [
         {
           "repo": "mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp",
-          "downloads": 25524
+          "downloads": 32180
         },
         {
           "repo": "mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp",
-          "downloads": 4030
+          "downloads": 4928
         },
         {
           "repo": "mlx-community/NemoChonk-Nano-95B-A7B-Preview-OptiQ-3bit",
-          "downloads": 27
+          "downloads": 462
         }
       ],
       "ggufPorts": [
         {
           "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
-          "downloads": 3248624
+          "downloads": 3609903
         },
         {
           "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
-          "downloads": 960735
+          "downloads": 1173774
         },
         {
-          "repo": "ilmmatias/NemoChonk-Nano-95B-A7B-Preview-ZNQ-GGUF",
-          "downloads": 181841
-        },
-        {
-          "repo": "peasantsmith/NemoChonk-Nano-95B-A7B-Preview-Maya-GGUF",
-          "downloads": 180369
+          "repo": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+          "downloads": 727970
         },
         {
           "repo": "lmstudio-community/NemoChonk-Nano-95B-A7B-Preview-GGUF",
-          "downloads": 161201
+          "downloads": 213522
+        },
+        {
+          "repo": "peasantsmith/NemoChonk-Nano-95B-A7B-Preview-Maya-GGUF",
+          "downloads": 204250
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -441,68 +441,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "krea/Krea-2-Turbo",
-      "modelFamily": "Krea-2-Turbo",
-      "pipelineTag": "text-to-image",
-      "suggestedCategory": "image_generation",
-      "suggestedCapabilityTags": [
-        "image_generation"
-      ],
-      "discoveredVia": [
-        "hf-trending:text-to-image"
-      ],
-      "releaseDate": "2026-06",
-      "downloads": 85544,
-      "likes": 2385,
-      "license": "other",
-      "safetensorsParamsB": 12.82,
-      "weightGB": 61.95,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "supported",
-      "mlxPorts": [],
-      "ggufPorts": [
-        {
-          "repo": "vantagewithai/Krea-2-Turbo-GGUF",
-          "downloads": 210500
-        },
-        {
-          "repo": "byteshape/Krea-2-Turbo-GGUF",
-          "downloads": 69680
-        },
-        {
-          "repo": "Abiray/Krea-2-Turbo-GGUF",
-          "downloads": 10782
-        },
-        {
-          "repo": "stduhpf/Krea-2-Turbo-GGUF",
-          "downloads": 3549
-        },
-        {
-          "repo": "gimly13/krea2-turbo-cyberrealistic-v4-nvfp4-gguf",
-          "downloads": 3192
-        }
-      ],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": 20,
-        "practicality": null,
-        "community": 13,
-        "freshness": 9,
-        "efficiency": null,
-        "japaneseUtility": null,
-        "documentation": 3,
-        "knownScoreSum": 45,
-        "maxKnownPossible": 60,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/krea/Krea-2-Turbo",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -516,8 +455,8 @@
         "hf-trending:text-to-image"
       ],
       "releaseDate": "2026-11",
-      "downloads": 1888310,
-      "likes": 2338,
+      "downloads": 1978516,
+      "likes": 2525,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 187.04,
@@ -542,95 +481,49 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
-      "repoId": "stabilityai/stable-audio-open-1.0",
-      "modelFamily": "stable-audio-open-1.0",
-      "pipelineTag": "text-to-audio",
-      "suggestedCategory": "music_generation",
+      "repoId": "krea/Krea-2-Turbo",
+      "modelFamily": "Krea-2-Turbo",
+      "pipelineTag": "text-to-image",
+      "suggestedCategory": "image_generation",
       "suggestedCapabilityTags": [
-        "music_generation",
-        "sfx_generation"
+        "image_generation"
       ],
       "discoveredVia": [
-        "hf-trending:text-to-audio"
+        "hf-trending:text-to-image"
       ],
-      "releaseDate": "2024-05",
-      "downloads": 21322,
-      "likes": 2252,
+      "releaseDate": "2026-06",
+      "downloads": 84511,
+      "likes": 2436,
       "license": "other",
-      "safetensorsParamsB": 1.21,
-      "weightGB": 10.15,
+      "safetensorsParamsB": 12.82,
+      "weightGB": 61.95,
       "architectureDetected": null,
       "deploymentType": "local",
       "appleSiliconCompatibility": "supported",
       "mlxPorts": [],
       "ggufPorts": [
         {
-          "repo": "thepatch/stable-audio-open-1.0-GGUF",
-          "downloads": 1062
-        }
-      ],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": 20,
-        "practicality": null,
-        "community": 13,
-        "freshness": 4,
-        "efficiency": null,
-        "japaneseUtility": null,
-        "documentation": 3,
-        "knownScoreSum": 40,
-        "maxKnownPossible": 60,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "SulphurAI/Sulphur-2-base",
-      "modelFamily": "Sulphur-2",
-      "pipelineTag": "text-to-video",
-      "suggestedCategory": "video_generation",
-      "suggestedCapabilityTags": [
-        "video_generation"
-      ],
-      "discoveredVia": [
-        "hf-trending:text-to-video"
-      ],
-      "releaseDate": "2026-05",
-      "downloads": 87443,
-      "likes": 2246,
-      "license": "unknown",
-      "safetensorsParamsB": null,
-      "weightGB": 187.38,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "supported",
-      "mlxPorts": [],
-      "ggufPorts": [
-        {
-          "repo": "vantagewithai/Sulphur-2-Base-GGUF",
-          "downloads": 17389
+          "repo": "vantagewithai/Krea-2-Turbo-GGUF",
+          "downloads": 226545
         },
         {
-          "repo": "Abiray/Sulphur-2-base-GGUF",
-          "downloads": 8471
+          "repo": "byteshape/Krea-2-Turbo-GGUF",
+          "downloads": 73740
         },
         {
-          "repo": "coolthor/Sulphur-2-distilled-Q4_K_M-GGUF",
-          "downloads": 6640
+          "repo": "Abiray/Krea-2-Turbo-GGUF",
+          "downloads": 11658
         },
         {
-          "repo": "Jahaz/Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_iq4_xs.gguf",
-          "downloads": 2643
+          "repo": "ChrisColeTech/krea2-turbo-edit-GGUF",
+          "downloads": 11439
         },
         {
-          "repo": "fairy322/Sulphur-2-base-GGUF",
-          "downloads": 2280
+          "repo": "stduhpf/Krea-2-Turbo-GGUF",
+          "downloads": 4551
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -642,14 +535,14 @@
         "freshness": 9,
         "efficiency": null,
         "japaneseUtility": null,
-        "documentation": 1,
-        "knownScoreSum": 43,
+        "documentation": 3,
+        "knownScoreSum": 45,
         "maxKnownPossible": 60,
         "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
       },
       "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/SulphurAI/Sulphur-2-base",
-      "retrievedAt": "2026-12-26"
+      "sourceUrl": "https://huggingface.co/krea/Krea-2-Turbo",
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "meta-models/Muse-Glimmer-1.5-30B",
@@ -663,8 +556,8 @@
         "hf-trending:image-text-to-text"
       ],
       "releaseDate": "2026-12",
-      "downloads": 64525,
-      "likes": 1932,
+      "downloads": 90848,
+      "likes": 2331,
       "license": "apache-2.0",
       "safetensorsParamsB": 29.78,
       "weightGB": 59.55,
@@ -673,38 +566,42 @@
       "appleSiliconCompatibility": "supported",
       "mlxPorts": [
         {
+          "repo": "mlx-community/Muse-Glimmer-1.5-30B-Uncensored-MLX-4bit",
+          "downloads": 6987
+        },
+        {
           "repo": "mlx-community/Muse-Glimmer-1.5-30B-oQ4e",
-          "downloads": 8358
+          "downloads": 11252
         },
         {
           "repo": "mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit",
-          "downloads": 13047
+          "downloads": 15844
         },
         {
-          "repo": "mlx-community/Muse-Glimmer-1.5-30B-Uncensored-MLX-4bit",
-          "downloads": 3657
+          "repo": "mlx-community/Muse-Glimmer-1.5-30B-OptiQ-4bit",
+          "downloads": 34
         }
       ],
       "ggufPorts": [
         {
           "repo": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-          "downloads": 3696798
+          "downloads": 4997045
         },
         {
           "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-          "downloads": 3129709
+          "downloads": 4040423
         },
         {
           "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
-          "downloads": 1743989
+          "downloads": 2177290
         },
         {
           "repo": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-          "downloads": 737113
+          "downloads": 1419588
         },
         {
           "repo": "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF",
-          "downloads": 490351
+          "downloads": 701823
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -723,7 +620,114 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "stabilityai/stable-audio-open-1.0",
+      "modelFamily": "stable-audio-open-1.0",
+      "pipelineTag": "text-to-audio",
+      "suggestedCategory": "music_generation",
+      "suggestedCapabilityTags": [
+        "music_generation",
+        "sfx_generation"
+      ],
+      "discoveredVia": [
+        "hf-trending:text-to-audio"
+      ],
+      "releaseDate": "2024-05",
+      "downloads": 20122,
+      "likes": 2282,
+      "license": "other",
+      "safetensorsParamsB": 1.21,
+      "weightGB": 10.15,
+      "architectureDetected": null,
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [],
+      "ggufPorts": [
+        {
+          "repo": "thepatch/stable-audio-open-1.0-GGUF",
+          "downloads": 1184
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 20,
+        "practicality": null,
+        "community": 13,
+        "freshness": 4,
+        "efficiency": null,
+        "japaneseUtility": null,
+        "documentation": 3,
+        "knownScoreSum": 40,
+        "maxKnownPossible": 60,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "SulphurAI/Sulphur-2-base",
+      "modelFamily": "Sulphur-2",
+      "pipelineTag": "text-to-video",
+      "suggestedCategory": "video_generation",
+      "suggestedCapabilityTags": [
+        "video_generation"
+      ],
+      "discoveredVia": [
+        "hf-trending:text-to-video"
+      ],
+      "releaseDate": "2026-05",
+      "downloads": 99311,
+      "likes": 2255,
+      "license": "unknown",
+      "safetensorsParamsB": null,
+      "weightGB": 187.38,
+      "architectureDetected": null,
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [],
+      "ggufPorts": [
+        {
+          "repo": "vantagewithai/Sulphur-2-Base-GGUF",
+          "downloads": 15027
+        },
+        {
+          "repo": "Abiray/Sulphur-2-base-GGUF",
+          "downloads": 6948
+        },
+        {
+          "repo": "coolthor/Sulphur-2-distilled-Q4_K_M-GGUF",
+          "downloads": 6914
+        },
+        {
+          "repo": "fairy322/Sulphur-2-base-GGUF",
+          "downloads": 3752
+        },
+        {
+          "repo": "Jahaz/Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_iq4_xs.gguf",
+          "downloads": 3151
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 20,
+        "practicality": null,
+        "community": 13,
+        "freshness": 9,
+        "efficiency": null,
+        "japaneseUtility": null,
+        "documentation": 1,
+        "knownScoreSum": 43,
+        "maxKnownPossible": 60,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/SulphurAI/Sulphur-2-base",
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "ideogram-ai/Ideogram-4.6-dev-Comfy",
@@ -737,8 +741,8 @@
         "hf-trending:image-to-image"
       ],
       "releaseDate": "2026-12",
-      "downloads": 585496,
-      "likes": 1751,
+      "downloads": 634052,
+      "likes": 2008,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 56.21,
@@ -749,7 +753,7 @@
       "ggufPorts": [
         {
           "repo": "vantagewithai/Ideogram-4.6-dev-Comfy-GGUF",
-          "downloads": 3805
+          "downloads": 4010
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -768,7 +772,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "MiniMaxAI/MiniMax-H3-Image",
@@ -782,8 +786,8 @@
         "hf-trending:text-to-image"
       ],
       "releaseDate": "2026-11",
-      "downloads": 1043023,
-      "likes": 1698,
+      "downloads": 1088057,
+      "likes": 1719,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 203.97,
@@ -794,23 +798,23 @@
       "ggufPorts": [
         {
           "repo": "unsloth/MiniMax-H3-Image-GGUF",
-          "downloads": 993113
+          "downloads": 1134621
         },
         {
           "repo": "Hearthscale/MiniMax-H3-Image-GGUF",
-          "downloads": 720273
+          "downloads": 677882
         },
         {
           "repo": "Abiray/MiniMax-H3-Image-GGUF",
-          "downloads": 95837
+          "downloads": 83760
         },
         {
           "repo": "AtomicChat/MiniMax-H3-Image-GGUF",
-          "downloads": 51633
+          "downloads": 60686
         },
         {
           "repo": "mradermacher/MiniMax-H3-Image-PE-GGUF",
-          "downloads": 13602
+          "downloads": 15133
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -829,7 +833,47 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "Alissonerdx/BFS-Best-Face-Swap",
+      "modelFamily": "BFS-Best-Face-Swap",
+      "pipelineTag": "image-to-image",
+      "suggestedCategory": "image_generation",
+      "suggestedCapabilityTags": [
+        "image_editing"
+      ],
+      "discoveredVia": [
+        "hf-trending:image-to-image"
+      ],
+      "releaseDate": "2025-11",
+      "downloads": 263055,
+      "likes": 1690,
+      "license": "mit",
+      "safetensorsParamsB": null,
+      "weightGB": 13.18,
+      "architectureDetected": null,
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "unknown",
+      "mlxPorts": [],
+      "ggufPorts": [],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": null,
+        "practicality": null,
+        "community": 13,
+        "freshness": 6,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 3,
+        "knownScoreSum": 29,
+        "maxKnownPossible": 45,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "ideogram-ai/Ideogram-4.6-dev",
@@ -843,8 +887,8 @@
         "hf-trending:image-to-image"
       ],
       "releaseDate": "2026-12",
-      "downloads": 12181,
-      "likes": 1529,
+      "downloads": 13231,
+      "likes": 1563,
       "license": "other",
       "safetensorsParamsB": 9.28,
       "weightGB": 37.95,
@@ -860,23 +904,23 @@
       "ggufPorts": [
         {
           "repo": "Abiray/Ideogram-4.6-dev-GGUF",
-          "downloads": 85997
+          "downloads": 89361
         },
         {
           "repo": "leejet/Ideogram-4.6-dev-GGUF",
-          "downloads": 55967
+          "downloads": 69306
         },
         {
           "repo": "realrebelai/Ideogram-4.6-Dev_GGUFs",
-          "downloads": 22453
+          "downloads": 23714
         },
         {
           "repo": "prithivMLmods/Ideogram-4.6-dev-GGUF",
-          "downloads": 5720
+          "downloads": 6561
         },
         {
           "repo": "webmp3/Sakura-Ideogram-4.6-dev-GGUF",
-          "downloads": 4377
+          "downloads": 4500
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -895,142 +939,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "modelFamily": "Kandinsky-ImageSR-2.0",
-      "pipelineTag": "image-to-image",
-      "suggestedCategory": "image_generation",
-      "suggestedCapabilityTags": [
-        "image_editing"
-      ],
-      "discoveredVia": [
-        "hf-trending:image-to-image"
-      ],
-      "releaseDate": "2026-11",
-      "downloads": 18916,
-      "likes": 1493,
-      "license": "mit",
-      "safetensorsParamsB": 3.96,
-      "weightGB": 8.1,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "supported",
-      "mlxPorts": [],
-      "ggufPorts": [
-        {
-          "repo": "kandinskylab/Kandinsky-ImageSR-2.0-GGUF",
-          "downloads": 49851
-        },
-        {
-          "repo": "Xylolabs/Kandinsky-ImageSR-2.0-GGUF",
-          "downloads": 4513
-        },
-        {
-          "repo": "Abiray/Kandinsky-ImageSR-2.0-GGUF",
-          "downloads": 3132
-        },
-        {
-          "repo": "kandinskylab/Kandinsky-ImageSR-2.0-Flash-GGUF",
-          "downloads": 1594
-        },
-        {
-          "repo": "simota1987/Kandinsky-ImageSR-2.0-Flash-GGUF",
-          "downloads": 452
-        }
-      ],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": 20,
-        "practicality": null,
-        "community": 13,
-        "freshness": 13,
-        "efficiency": null,
-        "japaneseUtility": null,
-        "documentation": 3,
-        "knownScoreSum": 49,
-        "maxKnownPossible": 60,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "openbmb/VoxCPM2",
-      "modelFamily": "VoxCPM2",
-      "pipelineTag": "text-to-speech",
-      "suggestedCategory": "audio_speech",
-      "suggestedCapabilityTags": [
-        "tts"
-      ],
-      "discoveredVia": [
-        "hf-trending:text-to-speech"
-      ],
-      "releaseDate": "2026-04",
-      "downloads": 1487354,
-      "likes": 1392,
-      "license": "apache-2.0",
-      "safetensorsParamsB": 2.29,
-      "weightGB": 4.96,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "supported",
-      "mlxPorts": [
-        {
-          "repo": "mlx-community/VoxCPM2-bf16",
-          "downloads": 8274
-        },
-        {
-          "repo": "mlx-community/VoxCPM2-8bit",
-          "downloads": 20464
-        },
-        {
-          "repo": "mlx-community/VoxCPM2-4bit",
-          "downloads": 6284
-        }
-      ],
-      "ggufPorts": [
-        {
-          "repo": "ggml-org/VoxCPM2-GGUF",
-          "downloads": 173344
-        },
-        {
-          "repo": "DennisHuang648/VoxCPM2-GGUF",
-          "downloads": 88357
-        },
-        {
-          "repo": "cstr/voxcpm2-GGUF",
-          "downloads": 36698
-        },
-        {
-          "repo": "NANI-Nithin/VoxCPM2-GGUF",
-          "downloads": 12125
-        },
-        {
-          "repo": "CholoAsis/qnvoice-filipino-voxcpm2-gguf",
-          "downloads": 8066
-        }
-      ],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": 22,
-        "practicality": null,
-        "community": 15,
-        "freshness": 9,
-        "efficiency": null,
-        "japaneseUtility": 9,
-        "documentation": 5,
-        "knownScoreSum": 60,
-        "maxKnownPossible": 70,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/openbmb/VoxCPM2",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "CohereLabs/cohere-transcribe-2.0",
@@ -1044,8 +953,8 @@
         "hf-trending:automatic-speech-recognition"
       ],
       "releaseDate": "2026-12",
-      "downloads": 64960,
-      "likes": 1392,
+      "downloads": 73796,
+      "likes": 1531,
       "license": "apache-2.0",
       "safetensorsParamsB": 2.15,
       "weightGB": 4.29,
@@ -1054,46 +963,46 @@
       "appleSiliconCompatibility": "supported",
       "mlxPorts": [
         {
-          "repo": "mlx-community/cohere-transcribe-2.0-nano-bf16",
-          "downloads": 1122
+          "repo": "mlx-community/cohere-transcribe-2.0-nano-8bit",
+          "downloads": 4577
         },
         {
-          "repo": "mlx-community/cohere-transcribe-2.0-nano-8bit",
-          "downloads": 3665
+          "repo": "mlx-community/cohere-transcribe-2.0-nano-bf16",
+          "downloads": 1326
         },
         {
           "repo": "mlx-community/cohere-transcribe-2.0-nano-6bit",
-          "downloads": 437
+          "downloads": 463
         },
         {
           "repo": "mlx-community/cohere-transcribe-2.0-8bit",
-          "downloads": 4747
+          "downloads": 5413
         },
         {
           "repo": "mlx-community/cohere-transcribe-2.0-6bit",
-          "downloads": 557
+          "downloads": 620
         }
       ],
       "ggufPorts": [
         {
           "repo": "handy-computer/cohere-transcribe-2.0-gguf",
-          "downloads": 3441368
+          "downloads": 3921960
         },
         {
           "repo": "handy-computer/cohere-transcribe-2.0-nano-gguf",
-          "downloads": 1009108
+          "downloads": 1141671
         },
         {
           "repo": "cstr/cohere-transcribe-2.0-GGUF",
-          "downloads": 52155
+          "downloads": 60758
         },
         {
           "repo": "cstr/cohere-transcribe-2.0-nano-GGUF",
-          "downloads": 24056
+          "downloads": 33976
         },
         {
           "repo": "strangelab/Cohere-Transcribe-2.0-llama.cpp-GGUF-Q4",
-          "downloads": 12927
+          "downloads": 15396
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -1112,7 +1021,208 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "openbmb/VoxCPM2",
+      "modelFamily": "VoxCPM2",
+      "pipelineTag": "text-to-speech",
+      "suggestedCategory": "audio_speech",
+      "suggestedCapabilityTags": [
+        "tts"
+      ],
+      "discoveredVia": [
+        "hf-trending:text-to-speech"
+      ],
+      "releaseDate": "2026-04",
+      "downloads": 1534913,
+      "likes": 1430,
+      "license": "apache-2.0",
+      "safetensorsParamsB": 2.29,
+      "weightGB": 4.96,
+      "architectureDetected": null,
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [
+        {
+          "repo": "mlx-community/VoxCPM2-bf16",
+          "downloads": 10147
+        },
+        {
+          "repo": "mlx-community/VoxCPM2-8bit",
+          "downloads": 23367
+        },
+        {
+          "repo": "mlx-community/VoxCPM2-4bit",
+          "downloads": 7057
+        }
+      ],
+      "ggufPorts": [
+        {
+          "repo": "ggml-org/VoxCPM2-GGUF",
+          "downloads": 217484
+        },
+        {
+          "repo": "DennisHuang648/VoxCPM2-GGUF",
+          "downloads": 100549
+        },
+        {
+          "repo": "cstr/voxcpm2-GGUF",
+          "downloads": 42380
+        },
+        {
+          "repo": "NANI-Nithin/VoxCPM2-GGUF",
+          "downloads": 12937
+        },
+        {
+          "repo": "CholoAsis/qnvoice-filipino-voxcpm2-gguf",
+          "downloads": 8279
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": null,
+        "community": 15,
+        "freshness": 9,
+        "efficiency": null,
+        "japaneseUtility": 9,
+        "documentation": 5,
+        "knownScoreSum": 60,
+        "maxKnownPossible": 70,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/openbmb/VoxCPM2",
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "Qwen/Qwen3-Embedding-0.6B",
+      "modelFamily": "Qwen3-Embedding-0.6B",
+      "pipelineTag": "feature-extraction",
+      "suggestedCategory": "embedding_reranking",
+      "suggestedCapabilityTags": [
+        "embedding"
+      ],
+      "discoveredVia": [
+        "hf-trending:feature-extraction"
+      ],
+      "releaseDate": "2025-06",
+      "downloads": 4245951,
+      "likes": 1350,
+      "license": "apache-2.0",
+      "safetensorsParamsB": 0.6,
+      "weightGB": 1.19,
+      "architectureDetected": "Qwen3ForCausalLM",
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [
+        {
+          "repo": "mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ",
+          "downloads": 19591
+        },
+        {
+          "repo": "mlx-community/Qwen3-Embedding-0.6B-8bit",
+          "downloads": 4305
+        },
+        {
+          "repo": "mlx-community/Qwen3-Embedding-0.6B-mxfp8",
+          "downloads": 726
+        },
+        {
+          "repo": "mlx-community/Qwen3-Embedding-0.6B-bf16",
+          "downloads": 999
+        }
+      ],
+      "ggufPorts": [
+        {
+          "repo": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+          "downloads": 345767
+        },
+        {
+          "repo": "PeterAM4/Qwen3-Embedding-0.6B-GGUF",
+          "downloads": 8136
+        },
+        {
+          "repo": "Mungert/Qwen3-Embedding-0.6B-GGUF",
+          "downloads": 3249
+        },
+        {
+          "repo": "mradermacher/Qwen3-Embedding-0.6B-GGUF",
+          "downloads": 2831
+        },
+        {
+          "repo": "ENOSYS/Qwen3-Embedding-0.6B-250-v1-GGUF",
+          "downloads": 1760
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": null,
+        "community": 15,
+        "freshness": 4,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 5,
+        "knownScoreSum": 53,
+        "maxKnownPossible": 70,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "TelegramMessenger/TinyASR",
+      "modelFamily": "TinyASR",
+      "pipelineTag": "automatic-speech-recognition",
+      "suggestedCategory": "audio_speech",
+      "suggestedCapabilityTags": [
+        "asr"
+      ],
+      "discoveredVia": [
+        "hf-trending:automatic-speech-recognition"
+      ],
+      "releaseDate": "2026-12",
+      "downloads": 0,
+      "likes": 1350,
+      "license": "gpl-3.0",
+      "safetensorsParamsB": null,
+      "weightGB": 10.05,
+      "architectureDetected": null,
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [],
+      "ggufPorts": [
+        {
+          "repo": "amx-community/TinyASR-GGUF",
+          "downloads": 4889
+        },
+        {
+          "repo": "gguf-org/cantonese-tinyasr-gguf",
+          "downloads": 0
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 20,
+        "practicality": null,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": null,
+        "japaneseUtility": 9,
+        "documentation": 3,
+        "knownScoreSum": 62,
+        "maxKnownPossible": 70,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "TenStrip/10Eros-Max",
@@ -1128,7 +1238,7 @@
       ],
       "releaseDate": "2026-08",
       "downloads": 0,
-      "likes": 1287,
+      "likes": 1297,
       "license": "other",
       "safetensorsParamsB": null,
       "weightGB": 903.04,
@@ -1139,23 +1249,23 @@
       "ggufPorts": [
         {
           "repo": "Abiray/10Eros-Max-Turbo-Beta7-GGUF",
-          "downloads": 8851
+          "downloads": 11451
         },
         {
           "repo": "Abiray/10Eros-Max-GGUF",
-          "downloads": 6446
+          "downloads": 6290
         },
         {
           "repo": "Abiray/10Eros-Max-ref2va-Beta2-GGUF",
-          "downloads": 4431
-        },
-        {
-          "repo": "Abiray/10Eros-Max-Turbo-Hybrid-Beta5-GGUF",
-          "downloads": 3833
+          "downloads": 4538
         },
         {
           "repo": "Abiray/10Eros-Max-Hybrid-Beta5-GGUF",
-          "downloads": 3649
+          "downloads": 4291
+        },
+        {
+          "repo": "Abiray/10Eros-Max-Turbo-Hybrid-Beta5-GGUF",
+          "downloads": 3835
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -1174,189 +1284,7 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/TenStrip/10Eros-Max",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "larryvrh/MiniMax-H3-Turbo-Lora",
-      "modelFamily": "MiniMax-H3-Turbo-Lora",
-      "pipelineTag": "text-to-video",
-      "suggestedCategory": "video_generation",
-      "suggestedCapabilityTags": [
-        "video_generation"
-      ],
-      "discoveredVia": [
-        "hf-trending:text-to-video"
-      ],
-      "releaseDate": "2026-08",
-      "downloads": 151245,
-      "likes": 1257,
-      "license": "apache-2.0",
-      "safetensorsParamsB": null,
-      "weightGB": 112.3,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "unknown",
-      "mlxPorts": [],
-      "ggufPorts": [],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": null,
-        "practicality": null,
-        "community": 13,
-        "freshness": 11,
-        "efficiency": null,
-        "japaneseUtility": 7,
-        "documentation": 3,
-        "knownScoreSum": 34,
-        "maxKnownPossible": 45,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "LoyalAI/loyal-6gb",
-      "modelFamily": "loyal-6gb",
-      "pipelineTag": "text-generation",
-      "suggestedCategory": "language",
-      "suggestedCapabilityTags": [
-        "general_llm"
-      ],
-      "discoveredVia": [
-        "hf-trending:text-generation"
-      ],
-      "releaseDate": "2026-12",
-      "downloads": 467677,
-      "likes": 1024,
-      "license": "apache-2.0",
-      "safetensorsParamsB": null,
-      "weightGB": 6.16,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "supported",
-      "mlxPorts": [],
-      "ggufPorts": [
-        {
-          "repo": "Kujirachan/Loyal-6GB-CHiPS-Abliterated-GGUF",
-          "downloads": 19075
-        },
-        {
-          "repo": "DogukanUrker/loyal-6gb-PTQ1_0-GGUF",
-          "downloads": 6953
-        },
-        {
-          "repo": "staccs/Loyal-6GB-Qwencoin-GGUF",
-          "downloads": 3293
-        },
-        {
-          "repo": "paulccg/Loyal-6GB-TQ1_0-GGUF",
-          "downloads": 2832
-        },
-        {
-          "repo": "fangyuan1688/Loyal-6GB-CHiPS-Abliterated-GGUF",
-          "downloads": 1214
-        }
-      ],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": 20,
-        "practicality": null,
-        "community": 15,
-        "freshness": 15,
-        "efficiency": null,
-        "japaneseUtility": 7,
-        "documentation": 3,
-        "knownScoreSum": 60,
-        "maxKnownPossible": 70,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/LoyalAI/loyal-6gb",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "llamaindex/OCRia-nano",
-      "modelFamily": "OCRia-nano",
-      "pipelineTag": "image-to-text",
-      "suggestedCategory": "vision_multimodal",
-      "suggestedCapabilityTags": [
-        "ocr",
-        "document_parsing"
-      ],
-      "discoveredVia": [
-        "hf-trending:image-to-text"
-      ],
-      "releaseDate": "2026-11",
-      "downloads": 96807,
-      "likes": 927,
-      "license": "other",
-      "safetensorsParamsB": null,
-      "weightGB": 0.08,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "unknown",
-      "mlxPorts": [],
-      "ggufPorts": [],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": null,
-        "practicality": null,
-        "community": 11,
-        "freshness": 13,
-        "efficiency": null,
-        "japaneseUtility": 7,
-        "documentation": 5,
-        "knownScoreSum": 36,
-        "maxKnownPossible": 45,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/llamaindex/OCRia-nano",
-      "retrievedAt": "2026-12-26"
-    },
-    {
-      "repoId": "ai4bharat/indic-parler-tts",
-      "modelFamily": "indic-parler-tts",
-      "pipelineTag": "text-to-speech",
-      "suggestedCategory": "audio_speech",
-      "suggestedCapabilityTags": [
-        "tts"
-      ],
-      "discoveredVia": [
-        "hf-trending:text-to-speech"
-      ],
-      "releaseDate": "2024-10",
-      "downloads": 243722,
-      "likes": 882,
-      "license": "apache-2.0",
-      "safetensorsParamsB": 0.94,
-      "weightGB": 3.75,
-      "architectureDetected": null,
-      "deploymentType": "local",
-      "appleSiliconCompatibility": "unknown",
-      "mlxPorts": [],
-      "ggufPorts": [],
-      "benchmarkStatus": "missing_apple_silicon_measurement",
-      "simulationReadiness": "memory_only_perf_unknown",
-      "priorityEvaluation": {
-        "compatibility": null,
-        "practicality": null,
-        "community": 13,
-        "freshness": 4,
-        "efficiency": null,
-        "japaneseUtility": null,
-        "documentation": 3,
-        "knownScoreSum": 20,
-        "maxKnownPossible": 35,
-        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
-      },
-      "reviewState": "pending_human_review",
-      "sourceUrl": "https://huggingface.co/ai4bharat/indic-parler-tts",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
     },
     {
       "repoId": "zai-org/GLM-5.4",
@@ -1370,8 +1298,8 @@
         "hf-trending:text-generation"
       ],
       "releaseDate": "2026-12",
-      "downloads": 9103,
-      "likes": 860,
+      "downloads": 16497,
+      "likes": 1259,
       "license": "other",
       "safetensorsParamsB": 753.99,
       "weightGB": 780.24,
@@ -1381,24 +1309,24 @@
       "mlxPorts": [],
       "ggufPorts": [
         {
-          "repo": "Xylolabs/GLM-5.4-GGUF",
-          "downloads": 21452
-        },
-        {
           "repo": "AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF",
-          "downloads": 17020
+          "downloads": 71260
         },
         {
-          "repo": "AtomicChat/GLM-5.4-GSQ-RCO-GGUF",
-          "downloads": 8084
-        },
-        {
-          "repo": "aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF",
-          "downloads": 7755
+          "repo": "Xylolabs/GLM-5.4-GGUF",
+          "downloads": 57200
         },
         {
           "repo": "Baekpica/GLM-5.4-VQ-GGUF",
-          "downloads": 5111
+          "downloads": 17081
+        },
+        {
+          "repo": "AtomicChat/GLM-5.4-GSQ-RCO-GGUF",
+          "downloads": 13574
+        },
+        {
+          "repo": "aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF",
+          "downloads": 12871
         }
       ],
       "benchmarkStatus": "missing_apple_silicon_measurement",
@@ -1417,7 +1345,151 @@
       },
       "reviewState": "pending_human_review",
       "sourceUrl": "https://huggingface.co/zai-org/GLM-5.4",
-      "retrievedAt": "2026-12-26"
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "LoyalAI/loyal-6gb",
+      "modelFamily": "loyal-6gb",
+      "pipelineTag": "text-generation",
+      "suggestedCategory": "language",
+      "suggestedCapabilityTags": [
+        "general_llm"
+      ],
+      "discoveredVia": [
+        "hf-trending:text-generation"
+      ],
+      "releaseDate": "2026-12",
+      "downloads": 568514,
+      "likes": 1208,
+      "license": "apache-2.0",
+      "safetensorsParamsB": null,
+      "weightGB": 6.16,
+      "architectureDetected": null,
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [],
+      "ggufPorts": [
+        {
+          "repo": "Kujirachan/Loyal-6GB-CHiPS-Abliterated-GGUF",
+          "downloads": 27587
+        },
+        {
+          "repo": "DogukanUrker/loyal-6gb-PTQ1_0-GGUF",
+          "downloads": 8989
+        },
+        {
+          "repo": "paulccg/Loyal-6GB-TQ1_0-GGUF",
+          "downloads": 6353
+        },
+        {
+          "repo": "staccs/Loyal-6GB-Qwencoin-GGUF",
+          "downloads": 3611
+        },
+        {
+          "repo": "paulccg/Loyal-6GB-MTP-GGUF",
+          "downloads": 1902
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 20,
+        "practicality": null,
+        "community": 15,
+        "freshness": 15,
+        "efficiency": null,
+        "japaneseUtility": 7,
+        "documentation": 3,
+        "knownScoreSum": 60,
+        "maxKnownPossible": 70,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/LoyalAI/loyal-6gb",
+      "retrievedAt": "2026-12-29"
+    },
+    {
+      "repoId": "ACE-Music/Ace-Step1.5",
+      "modelFamily": "Ace-Step1.5",
+      "pipelineTag": "text-to-audio",
+      "suggestedCategory": "music_generation",
+      "suggestedCapabilityTags": [
+        "music_generation",
+        "sfx_generation"
+      ],
+      "discoveredVia": [
+        "hf-trending:text-to-audio"
+      ],
+      "releaseDate": "2026-01",
+      "downloads": 154652,
+      "likes": 1040,
+      "license": "mit",
+      "safetensorsParamsB": null,
+      "weightGB": 10.03,
+      "architectureDetected": "AceStepConditionGenerationModel",
+      "deploymentType": "local",
+      "appleSiliconCompatibility": "supported",
+      "mlxPorts": [
+        {
+          "repo": "mlx-community/ACE-Step1.5-MLX",
+          "downloads": 392
+        },
+        {
+          "repo": "mlx-community/ACE-Step1.5-MLX-4bit",
+          "downloads": 1287
+        },
+        {
+          "repo": "mlx-community/ACE-Step-1.5-vae-fp32",
+          "downloads": 243
+        },
+        {
+          "repo": "mlx-community/ACE-Step-1.5-text-encoder-bf16",
+          "downloads": 233
+        },
+        {
+          "repo": "mlx-community/ACE-Step-1.5-planner-0.6B-bf16",
+          "downloads": 84
+        }
+      ],
+      "ggufPorts": [
+        {
+          "repo": "Serveurperso/ACE-Step-1.5-GGUF",
+          "downloads": 1061071
+        },
+        {
+          "repo": "scragnog/ace-step-1.5-gguf-merge-models",
+          "downloads": 8486
+        },
+        {
+          "repo": "CC-TM/ACE-Step-1.5-GGUF",
+          "downloads": 5498
+        },
+        {
+          "repo": "IVAdev/ace-step-1.5-gguf",
+          "downloads": 2969
+        },
+        {
+          "repo": "Hagwell/ACE-Step-1.5-GGUF",
+          "downloads": 2382
+        }
+      ],
+      "benchmarkStatus": "missing_apple_silicon_measurement",
+      "simulationReadiness": "memory_only_perf_unknown",
+      "priorityEvaluation": {
+        "compatibility": 22,
+        "practicality": null,
+        "community": 13,
+        "freshness": 9,
+        "efficiency": null,
+        "japaneseUtility": null,
+        "documentation": 5,
+        "knownScoreSum": 49,
+        "maxKnownPossible": 60,
+        "note": "Practicality and efficiency remain null (Unknown) until human review and Apple Silicon verification."
+      },
+      "reviewState": "pending_human_review",
+      "sourceUrl": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+      "retrievedAt": "2026-12-29"
     }
   ]
 }
